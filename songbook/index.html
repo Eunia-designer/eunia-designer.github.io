@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写歌小本</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  /* 布局：一列到底——工具栏、音符格子、简谱与歌词并排、哼唱识别 */
+  --cream:#FBF3E4; --paper:#FFFBF3; --ink:#4B3A2C; --soft:#8C7663;
+  --honey:#DE9B3F; --honey-deep:#B9772A; --berry:#D98C9C; --berry-soft:#F8E3E3;
+  --line:#EADFC9; --beat:#DDCFB4; --bar:#C4AE8A; --moss:#7F9A6B; --warn:#B8553F;
+  --round:"Yuanti SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",ui-rounded,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.6}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--honey-deep);outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+h2{font-size:16px;margin:0 0 8px;text-wrap:balance}
+.hint{color:var(--soft);font-size:13px;margin:0}
+.btn{border:1px solid var(--bar);background:var(--paper);border-radius:999px;padding:5px 14px}
+.btn:hover{background:var(--berry-soft)}
+.btn.main{background:var(--honey);border-color:var(--honey-deep);color:#fff;font-weight:600}
+.btn.main:hover{background:var(--honey-deep)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-size:26px;margin:0;letter-spacing:.04em}
+header p{margin:2px 0 0;color:var(--soft)}
+.ears{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--honey);box-shadow:.9em 0 0 var(--berry);margin-right:1.3em;vertical-align:.15em}
+</style>
+<header>
+  <h1><span class="ears" aria-hidden="true"></span>写歌小本</h1>
+  <p>点格子写旋律，配和弦和歌词，按播放听一听。三首小样都可以随便改。</p>
+</header>
+
+<style>
+.bar1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.f{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--soft)}
+.f input,.f select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px 8px;font-size:15px;color:var(--ink)}
+#title{width:170px} #bpm{width:74px}
+.seg{display:inline-flex;border:1px solid var(--bar);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:5px 11px}
+.seg button[aria-pressed="true"]{background:var(--berry);color:#fff}
+.grow{flex:1}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)}
+</style>
+<section class="card bar1" aria-label="歌曲设置">
+  <label class="f">歌名<input id="title" type="text" maxlength="40"></label>
+  <label class="f">小样
+    <select id="demo">
+      <option value="">换一首小样…</option>
+      <option value="0">清晨的雾（温柔）</option>
+      <option value="1">下午茶（轻快）</option>
+      <option value="2">晚风（小调）</option>
+      <option value="blank">空白的一页</option>
+    </select>
+  </label>
+  <label class="f">调（1=）<select id="key"></select></label>
+  <label class="f">速度<input id="bpm" type="number" min="40" max="200" step="1"></label>
+  <div class="f">落笔的音符长度
+    <div class="seg" id="lens">
+      <button type="button" data-l="1">八分</button><button type="button" data-l="2">四分</button><button type="button" data-l="4">二分</button><button type="button" data-l="8">全音</button>
+    </div>
+  </div>
+  <label class="chk"><input id="scaleOnly" type="checkbox">只显示调内的音</label>
+  <span class="grow"></span>
+  <button class="btn" id="undo" type="button">撤销</button>
+  <button class="btn" id="clear" type="button">清空旋律</button>
+  <button class="btn main" id="play" type="button">▶ 播放</button>
+</section>
+
+<style>
+.rollwrap{padding:10px 0 10px 0;overflow:hidden}
+.rollwrap .hint{padding:0 16px 8px}
+.roll{overflow-x:auto;padding-bottom:6px}
+.rollin{display:grid;grid-template-columns:66px max-content}
+.lab{position:sticky;left:0;z-index:3;background:var(--paper);border-right:1px solid var(--bar)}
+.lab div{height:24px;font:12px/24px var(--mono);padding-left:10px;white-space:nowrap;color:var(--soft)}
+.lab div.t{color:var(--honey-deep);font-weight:700}
+.lab .ch{height:38px;line-height:38px;font-family:var(--round)}
+.chords{display:flex;height:38px;align-items:center}
+.chords label{width:240px;padding:0 6px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--soft)}
+.chords select{flex:1;border:1px solid var(--line);border-radius:8px;background:#fff;padding:3px 6px;font-size:14px}
+.lane{position:relative;width:1920px;cursor:crosshair;
+  background-image:linear-gradient(to right,var(--bar) 2px,transparent 2px),linear-gradient(to right,var(--beat) 1px,transparent 1px),linear-gradient(to right,var(--line) 1px,transparent 1px);
+  background-size:240px 100%,60px 100%,30px 100%}
+.row{position:absolute;left:0;right:0;height:24px;border-bottom:1px solid var(--line)}
+.row.t{background:rgba(248,227,227,.55)} .row.x{background:rgba(196,174,138,.14)}
+.note{position:absolute;height:20px;margin:2px 1px;border:1px solid var(--honey-deep);border-radius:7px;background:var(--honey);color:#fff;font:11px/18px var(--mono);padding:0 4px;text-align:left;overflow:hidden;white-space:nowrap}
+.note:hover{background:var(--warn);border-color:var(--warn)}
+#head{position:absolute;top:0;bottom:0;width:2px;background:var(--berry);left:0;display:none;z-index:2;pointer-events:none}
+</style>
+<section class="card rollwrap" aria-label="音符格子">
+  <p class="hint">点空格子落一个音，点已有的音删掉它。一格是八分音符，粗线之间是一小节，共 8 小节。粉色那几行是主音 1。</p>
+  <div class="roll" id="roll"><div class="rollin">
+    <div class="lab" id="lab"></div>
+    <div>
+      <div class="chords" id="chords"></div>
+      <div class="lane" id="lane"><div id="head"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.two>.card{min-width:0;display:flex;flex-direction:column;gap:8px}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;resize:vertical}
+#jp{font-family:var(--mono);font-size:14px;min-height:130px}
+#lyrics{min-height:130px}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg{font-size:13px;color:var(--moss);min-height:1.3em;margin:0}
+.msg.bad{color:var(--warn)}
+code{font-family:var(--mono);background:var(--berry-soft);border-radius:5px;padding:0 4px}
+</style>
+<div class="two">
+  <section class="card" aria-label="简谱">
+    <h2>简谱</h2>
+    <textarea id="jp" spellcheck="false" aria-label="简谱文本"></textarea>
+    <div class="rowb">
+      <button class="btn main" id="jpApply" type="button">把简谱填进格子</button>
+      <button class="btn" id="jpCopy" type="button">复制简谱</button>
+    </div>
+    <p class="msg" id="jpMsg" role="status"></p>
+    <p class="hint">写法：<code>1</code>–<code>7</code> 是一拍，<code>0</code> 是休止；后面加 <code>_</code> 变半拍（<code>5_</code>）；<code>-</code> 把前一个音延长一拍，<code>.</code> 延长半拍；<code>1'</code> 高八度，<code>6,</code> 低八度；<code>#4</code> 升半音。<code>|</code> 只是小节线，写不写都行。</p>
+  </section>
+  <section class="card" aria-label="歌词">
+    <h2>歌词</h2>
+    <textarea id="lyrics" aria-label="歌词"></textarea>
+    <div class="rowb">
+      <button class="btn" id="dict" type="button" hidden>🎙 说出歌词</button>
+      <button class="btn" id="songCopy" type="button">复制整首歌（贴进 Notion）</button>
+    </div>
+    <p class="msg" id="lyMsg" role="status"></p>
+    <p class="hint">一个字对一个音最好唱。先改歌词里的几个词，再改旋律里的一两个音，就是你自己的歌了。</p>
+  </section>
+</div>
+
+<style>
+.hum{display:flex;flex-direction:column;gap:8px}
+details summary{cursor:pointer;color:var(--honey-deep)}
+#songIn{font-family:var(--mono);font-size:13px;min-height:110px;margin-top:8px}
+</style>
+<section class="card hum" aria-label="哼唱识别">
+  <h2>哼出来，变成音符</h2>
+  <p class="hint">点“开始哼”，用“啦”或“嗯”一个音一个音哼清楚，哼完点“哼完了”，认出的音高会填进格子（最长 60 秒）。也可以把手机里录好的录音文件选进来。</p>
+  <div class="rowb">
+    <button class="btn main" id="humRec" type="button">🎙 开始哼</button>
+    <input id="humFile" type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm" aria-label="选择哼唱录音">
+    <label class="chk"><input id="humSnap" type="checkbox" checked>对齐到调内的音</label>
+    <button class="btn" id="humAgain" type="button" hidden>按现在的速度重新识别</button>
+  </div>
+  <p class="msg" id="humMsg" role="status"></p>
+  <p class="hint">识别按上面的“速度”切格子。哼得比它快或慢，音会挤在一起或拉得太长，这时改一下速度再点“重新识别”。连着哼的同一个音会并成一个长音，自己再点开就好。</p>
+  <details>
+    <summary>读入以前复制的整首歌</summary>
+    <textarea id="songIn" spellcheck="false" aria-label="粘贴整首歌的文本" placeholder="把“复制整首歌”得到的文本贴在这里"></textarea>
+    <div class="rowb" style="margin-top:8px"><button class="btn" id="songLoad" type="button">读入</button><span class="msg" id="inMsg" role="status"></span></div>
+  </details>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var STEPS=64, CW=30, RH=24, LS='songbook.v1';
+var KEYS=[{n:'C',pc:0},{n:'D',pc:2},{n:'E♭',pc:3,flat:1},{n:'E',pc:4},{n:'F',pc:5,flat:1},{n:'G',pc:7},{n:'A',pc:9},{n:'B♭',pc:10,flat:1}];
+var SHARP=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'], FLAT=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+var SC=[0,2,4,5,7,9,11], DEG=['1','#1','2','#2','3','4','#4','5','#5','6','#6','7'], QUAL=['','m','m','','','m','dim'];
+var DEMOS=[
+ {title:'清晨的雾',key:0,bpm:76,chords:[0,5,3,4,0,5,4,0],
+  jp:"3 3 5 3 | 2 1 6, - | 4 4 6 5 | 5 - 2 - | 3 3 5 1' | 6 5 3 - | 4 3 2 7, | 1 - - -",
+  lyrics:"清晨的雾 轻轻走\n踮着脚的 小猫\n今天的事 写下来\n一件一件做"},
+ {title:'下午茶',key:0,bpm:112,chords:[0,4,5,3,0,4,3,0],
+  jp:"5_ 5_ 3 5_ 6_ 5 | 2_ 2_ 3 2 - | 1_ 1_ 6, 1_ 2_ 3 | 2 1 1 - | 5_ 5_ 3 5_ 6_ 1' | 7_ 6_ 5 5 - | 6_ 5_ 3 2_ 3_ 2 | 1 - - 0",
+  lyrics:"小熊烤了面包 香香甜甜\n兔子泡了一壶 红茶来\n窗外下起小雨 滴滴答答\n我们慢慢地吃 吧"},
+ {title:'晚风',key:0,bpm:84,chords:[5,3,0,4,5,3,4,5],
+  jp:"6, 1 3 2 | 1 - 6, - | 5, 1 3 5 | 3 2 2 - | 6 5 3 2 | 1 - 6, 1 | 2 3 2 7, | 6, - - -",
+  lyrics:"晚风吹过 屋顶\n远处有人 在唱歌\n我把今天 折成船\n轻轻放进 河"}
+];
+var S, undoStack=[], frames=null;
+var $=function(i){return document.getElementById(i)};
+
+function tonic(k){var pc=KEYS[k].pc;return pc<=5?60+pc:48+pc}
+function names(){return KEYS[S.key].flat?FLAT:SHARP}
+function noteName(m){return names()[((m%12)+12)%12]+(Math.floor(m/12)-1)}
+function jpOf(m){var d=m-tonic(S.key),o=Math.floor(d/12),r=((d%12)+12)%12;return DEG[r]+(o>0?"'".repeat(o):",".repeat(-o))}
+function chordName(d){return names()[(KEYS[S.key].pc+SC[d])%12]+QUAL[d]}
+function inScale(m){return SC.indexOf((((m-tonic(S.key))%12)+12)%12)>=0}
+
+function parseJp(text,ton){
+  var pos=0,last=null,notes=[],bad=[];
+  text.replace(/[|｜]/g,' ').split(/\s+/).filter(Boolean).forEach(function(tok){
+    if(tok==='-'||tok==='—'||tok==='－'){if(last)last.l+=2;pos+=2;return}
+    if(tok==='.'||tok==='·'){if(last)last.l+=1;pos+=1;return}
+    var m=/^([#b]?)([0-7])([',’，]*)(_?)$/.exec(tok);
+    if(!m){bad.push(tok);return}
+    var l=m[4]?1:2;
+    if(m[2]==='0'){last=null;pos+=l;return}
+    var up=(m[3].match(/['’]/g)||[]).length, dn=(m[3].match(/[,，]/g)||[]).length;
+    last={s:pos,l:l,m:ton+SC[+m[2]-1]+(m[1]==='#'?1:m[1]==='b'?-1:0)+12*(up-dn)};
+    notes.push(last);pos+=l;
+  });
+  var over=pos>STEPS;
+  notes=notes.filter(function(n){return n.s<STEPS});
+  notes.forEach(function(n){n.l=Math.min(n.l,STEPS-n.s)});
+  return {notes:notes,bad:bad,over:over};
+}
+function toJp(){
+  var ns=S.notes.slice().sort(function(a,b){return a.s-b.s}),out=[],pos=0;
+  function bar(){if(pos%8===0)out.push(pos%16===0?'|\n':'|')}
+  ns.forEach(function(n){
+    while(pos<n.s){if(pos%2===0&&n.s-pos>=2){out.push('0');pos+=2}else{out.push('0_');pos+=1}bar()}
+    var rem=n.l,first=true;
+    while(rem>0){
+      var u=(pos%2===0&&rem>=2)?2:1;
+      out.push(first?jpOf(n.m)+(u===2?'':'_'):(u===2?'-':'.'));
+      pos+=u;rem-=u;first=false;bar();
+    }
+  });
+  while(out.length&&out[out.length-1][0]==='|')out.pop();
+  return out.join(' ').replace(/\n /g,'\n');
+}
+
+function blank(){return {title:'我的新歌',key:0,bpm:90,len:2,scaleOnly:true,notes:[],chords:[0,-1,-1,-1,-1,-1,-1,-1],lyrics:''}}
+function fromDemo(i){var d=DEMOS[i];return {title:d.title,key:d.key,bpm:d.bpm,len:2,scaleOnly:true,notes:parseJp(d.jp,tonic(d.key)).notes,chords:d.chords.slice(),lyrics:d.lyrics}}
+function clean(o){
+  var b=blank();if(!o||typeof o!=='object')return null;
+  b.title=String(o.title||b.title).slice(0,40);
+  b.key=(o.key>=0&&o.key<KEYS.length)?o.key|0:0;
+  b.bpm=Math.min(200,Math.max(40,+o.bpm||90));
+  b.len=[1,2,4,8].indexOf(+o.len)>=0?+o.len:2;
+  b.scaleOnly=o.scaleOnly!==false;
+  b.lyrics=String(o.lyrics||'');
+  if(Array.isArray(o.chords))b.chords=b.chords.map(function(_,i){var c=o.chords[i];return(c>=0&&c<7)?c|0:-1});
+  if(Array.isArray(o.notes))b.notes=o.notes.filter(function(n){return n&&n.s>=0&&n.s<STEPS&&n.l>0&&n.m>20&&n.m<110}).map(function(n){return{s:n.s|0,l:Math.min(n.l|0,STEPS-(n.s|0)),m:n.m|0}});
+  return b;
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function pushUndo(){undoStack.push(JSON.stringify(S.notes));if(undoStack.length>60)undoStack.shift()}
+
+var rows=[];
+function buildRows(){
+  var t=tonic(S.key),lo=t-5,hi=t+19,has={};
+  S.notes.forEach(function(n){has[n.m]=1;if(n.m<lo)lo=n.m;if(n.m>hi)hi=n.m});
+  rows=[];
+  for(var m=hi;m>=lo;m--)if(!S.scaleOnly||inScale(m)||has[m])rows.push(m);
+}
+function render(){
+  buildRows();
+  var t=tonic(S.key),lab=$('lab'),lane=$('lane'),head=$('head');
+  lab.textContent='';
+  var c=document.createElement('div');c.className='ch';c.textContent='和弦';lab.appendChild(c);
+  lane.textContent='';lane.appendChild(head);lane.style.height=rows.length*RH+'px';
+  rows.forEach(function(m,i){
+    var d=document.createElement('div'),isT=(((m-t)%12)+12)%12===0;
+    d.textContent=jpOf(m)+'  '+noteName(m);if(isT)d.className='t';lab.appendChild(d);
+    var r=document.createElement('div');r.className='row'+(isT?' t':(inScale(m)?'':' x'));r.style.top=i*RH+'px';lane.appendChild(r);
+  });
+  S.notes.forEach(function(n){
+    var i=rows.indexOf(n.m);if(i<0)return;
+    var b=document.createElement('button');b.type='button';b.className='note';
+    b.style.left=n.s*CW+'px';b.style.top=i*RH+'px';b.style.width=(n.l*CW-2)+'px';
+    b.textContent=jpOf(n.m);b.setAttribute('aria-label','删除 '+noteName(n.m)+'，第 '+(Math.floor(n.s/8)+1)+' 小节');
+    b.addEventListener('click',function(e){e.stopPropagation();pushUndo();S.notes.splice(S.notes.indexOf(n),1);changed()});
+    lane.appendChild(b);
+  });
+  var ch=$('chords');ch.textContent='';
+  for(var bI=0;bI<8;bI++)(function(bI){
+    var l=document.createElement('label'),s=document.createElement('select');
+    l.appendChild(document.createTextNode(bI+1));s.id='chord'+bI;s.setAttribute('aria-label','第 '+(bI+1)+' 小节和弦');
+    var o=document.createElement('option');o.value='-1';o.textContent='—';s.appendChild(o);
+    for(var d=0;d<7;d++){o=document.createElement('option');o.value=d;o.textContent=chordName(d);s.appendChild(o)}
+    s.value=S.chords[bI];
+    s.addEventListener('change',function(){S.chords[bI]=+s.value;save();if(S.chords[bI]>=0)preview(chordTones(S.chords[bI]),.7,.09)});
+    l.appendChild(s);ch.appendChild(l);
+  })(bI);
+}
+function syncFields(){
+  $('title').value=S.title;$('key').value=S.key;$('bpm').value=S.bpm;$('scaleOnly').checked=S.scaleOnly;$('lyrics').value=S.lyrics;
+  Array.prototype.forEach.call($('lens').children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.l===S.len))});
+}
+function changed(){render();$('jp').value=toJp();save()}
+function loadSong(o){S=o;undoStack=[];syncFields();changed();$('roll').scrollLeft=0}
+
+/* 声音 */
+var ctx=null,playing=null;
+function ac(){if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==='suspended')ctx.resume().catch(function(){});return ctx}
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function voice(a,dest,m,t,dur,type,vol,list){
+  var o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);
+  g.gain.setValueAtTime(vol,Math.max(t+.02,t+dur-.06));g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);if(list)list.push(o);
+}
+function chordTones(d){var base=tonic(S.key)-12,r=[];[0,2,4].forEach(function(k){var i=d+k;r.push(base+SC[i%7]+(i>=7?12:0))});return r}
+function preview(ms,dur,vol){var a=ac();if(!a)return;try{ms.forEach(function(m){voice(a,a.destination,m,a.currentTime+.01,dur,'triangle',vol,null)})}catch(e){}}
+function stop(){
+  if(!playing)return;var p=playing;playing=null;
+  try{p.master.gain.setTargetAtTime(0,ctx.currentTime,.02)}catch(e){}
+  p.list.forEach(function(o){try{o.stop(ctx.currentTime+.1)}catch(e){}});
+  $('head').style.display='none';$('play').textContent='▶ 播放';
+}
+function play(){
+  if(playing){stop();return}
+  var a=ac();if(!a){$('jpMsg').className='msg bad';$('jpMsg').textContent='这个浏览器放不了声音。';return}
+  var end=0;S.notes.forEach(function(n){end=Math.max(end,n.s+n.l)});
+  S.chords.forEach(function(c,i){if(c>=0)end=Math.max(end,(i+1)*8)});
+  if(!end)return;end=Math.ceil(end/8)*8;
+  var sd=30/S.bpm,t0=a.currentTime+.1,master=a.createGain(),list=[];master.connect(a.destination);
+  S.notes.forEach(function(n){voice(a,master,n.m,t0+n.s*sd,n.l*sd,'triangle',.24,list)});
+  for(var b=0;b<end/8;b++)if(S.chords[b]>=0)chordTones(S.chords[b]).forEach(function(m){voice(a,master,m,t0+b*8*sd,8*sd,'sine',.07,list)});
+  playing={master:master,list:list};$('play').textContent='■ 停止';
+  var head=$('head'),roll=$('roll');head.style.display='block';
+  (function tick(){
+    if(!playing||playing.master!==master)return;
+    var x=(a.currentTime-t0)/sd*CW;
+    if(x>=end*CW){stop();return}
+    head.style.left=Math.max(0,x)+'px';
+    if(x>roll.scrollLeft+roll.clientWidth-140||x<roll.scrollLeft)roll.scrollLeft=Math.max(0,x-120);
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* 哼唱识别 */
+function extractPitch(buf){
+  var sr=buf.sampleRate,x=buf.getChannelData(0),f=Math.max(1,Math.floor(sr/11025)),dsr=sr/f;
+  var n=Math.floor(Math.min(x.length,60*sr)/f),d=new Float32Array(n),i,j;
+  for(i=0;i<n;i++){var s=0;for(j=0;j<f;j++)s+=x[i*f+j];d[i]=s/f}
+  var W=512,hop=256,maxT=Math.floor(dsr/75),minT=Math.max(2,Math.floor(dsr/900)),out=[],maxR=0,df=new Float32Array(maxT+1);
+  for(i=0;i+W+maxT<n;i+=hop){
+    var e=0;for(j=0;j<W;j++)e+=d[i+j]*d[i+j];var rms=Math.sqrt(e/W);if(rms>maxR)maxR=rms;
+    var run=0,best=-1,bv=1,tau;
+    for(tau=1;tau<=maxT;tau++){var sum=0;for(j=0;j<W;j++){var q=d[i+j]-d[i+j+tau];sum+=q*q}run+=sum;df[tau]=run?sum*tau/run:1}
+    for(tau=minT;tau<maxT;tau++){if(df[tau]<.15){while(tau+1<maxT&&df[tau+1]<df[tau])tau++;best=tau;bv=df[tau];break}}
+    if(best<0){for(tau=minT;tau<maxT;tau++)if(df[tau]<bv){bv=df[tau];best=tau}}
+    var midi=null;
+    if(best>0&&bv<.25){var a=df[best-1],b=df[best],c=df[best+1],den=a-2*b+c,p=best+(den?(a-c)/(2*den):0);midi=69+12*Math.log(dsr/p/440)/Math.LN2}
+    out.push({t:i/dsr,m:midi,r:rms});
+  }
+  out.forEach(function(o){if(o.r<Math.max(.004,.08*maxR))o.m=null});
+  return {fr:out,hop:hop/dsr};
+}
+function notesFromFrames(){
+  var fr=frames.fr,sd=30/S.bpm,t=tonic(S.key),first=-1,i,all=[];
+  for(i=0;i<fr.length;i++)if(fr[i].m!==null){if(first<0)first=i;all.push(fr[i].m)}
+  if(first<0)return [];
+  all.sort(function(a,b){return a-b});
+  var shift=12*Math.round((t+7-all[all.length>>1])/12),t0=fr[first].t,res=[],last=null;
+  for(var s=0;s<STEPS;s++){
+    var a=t0+s*sd,b=a+sd,v=[],tot=0;
+    for(i=first;i<fr.length&&fr[i].t<b;i++)if(fr[i].t>=a){tot++;if(fr[i].m!==null)v.push(fr[i].m)}
+    if(!tot)break;
+    if(v.length<tot*.5){last=null;continue}
+    v.sort(function(p,q){return p-q});
+    var m=Math.round(v[v.length>>1]+shift);
+    if($('humSnap').checked&&!inScale(m)){var r=v[v.length>>1]+shift;m=inScale(Math.floor(r))?Math.floor(r):(inScale(m-1)&&Math.abs(m-1-r)<=Math.abs(m+1-r)?m-1:m+1)}
+    while(m<t-5)m+=12;while(m>t+19)m-=12;
+    if(last&&last.m===m&&last.s+last.l===s)last.l++;else{last={s:s,l:1,m:m};res.push(last)}
+  }
+  return res;
+}
+function humApply(){
+  var msg=$('humMsg'),ns=notesFromFrames();
+  if(!ns.length){msg.className='msg bad';msg.textContent='没有听出清楚的音高。哼大声一点、离话筒近一点再试试。';return}
+  pushUndo();S.notes=ns;changed();$('roll').scrollLeft=0;
+  msg.className='msg';msg.textContent='认出了 '+ns.length+' 个音，已经填进格子。不满意可以点“撤销”。';
+  $('humAgain').hidden=false;
+}
+function humFile(file){
+  var msg=$('humMsg');msg.className='msg';msg.textContent='正在听这段录音…';
+  var OA=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!OA){msg.className='msg bad';msg.textContent='这个浏览器读不了录音文件。';return}
+  file.arrayBuffer().then(function(ab){
+    var oc=new OA(1,1,44100);
+    return new Promise(function(res,rej){var p=oc.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});
+  }).then(function(buf){
+    setTimeout(function(){try{frames=extractPitch(buf);humApply()}catch(e){msg.className='msg bad';msg.textContent='识别时出错了，换一段录音试试。'}},30);
+  }).catch(function(){msg.className='msg bad';msg.textContent='这个文件打不开。请换成 m4a、mp3 或 wav 格式的录音。'});
+}
+
+/* 整首歌的文本 */
+function songText(){
+  return '歌名: '+S.title+'\n调: 1='+KEYS[S.key].n+'\n速度: '+S.bpm+'\n和弦: '+S.chords.map(function(c){return c<0?'-':chordName(c)}).join(' | ')+'\n简谱:\n'+toJp()+'\n歌词:\n'+S.lyrics;
+}
+function readSong(text){
+  var o=blank(),sec='',jp=[],ly=[],ch='';
+  text.split(/\r?\n/).forEach(function(line){
+    var m=/^\s*(歌名|调|速度|和弦|简谱|歌词)\s*[:：]\s*(.*)$/.exec(line);
+    if(m){sec=m[1];var v=m[2].trim();
+      if(sec==='歌名')o.title=v.slice(0,40)||o.title;
+      else if(sec==='调'){v=v.replace(/^1\s*=\s*/,'').replace(/b$/,'♭');KEYS.forEach(function(k,i){if(k.n===v)o.key=i})}
+      else if(sec==='速度')o.bpm=Math.min(200,Math.max(40,parseInt(v,10)||90));
+      else if(sec==='和弦')ch=v;else if(sec==='简谱'){if(v)jp.push(v)}else if(v)ly.push(v);
+    }else if(sec==='简谱')jp.push(line);else if(sec==='歌词')ly.push(line);
+  });
+  var keep=S;S=o;
+  ch.split('|').slice(0,8).forEach(function(c,i){c=c.trim();o.chords[i]=-1;for(var d=0;d<7;d++)if(chordName(d)===c)o.chords[i]=d});
+  S=keep;
+  var p=parseJp(jp.join(' '),tonic(o.key));o.notes=p.notes;o.lyrics=ly.join('\n').trim();
+  return {song:o,ok:p.notes.length>0||o.lyrics.length>0};
+}
+function copy(text,msgEl,ta){
+  function done(){msgEl.className='msg';msgEl.textContent='已复制。'}
+  function fallback(){if(ta){ta.focus();ta.select()}msgEl.className='msg';msgEl.textContent='没能自动复制，请手动复制上面选中的文字。'}
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+}
+
+/* 事件 */
+function wire(){
+  KEYS.forEach(function(k,i){var o=document.createElement('option');o.value=i;o.textContent=k.n;$('key').appendChild(o)});
+  $('title').addEventListener('input',function(){S.title=this.value;save()});
+  $('lyrics').addEventListener('input',function(){S.lyrics=this.value;save()});
+  $('bpm').addEventListener('change',function(){S.bpm=Math.min(200,Math.max(40,+this.value||90));this.value=S.bpm;save()});
+  $('key').addEventListener('change',function(){var d=tonic(+this.value)-tonic(S.key);S.key=+this.value;S.notes.forEach(function(n){n.m+=d});changed()});
+  $('scaleOnly').addEventListener('change',function(){S.scaleOnly=this.checked;render();save()});
+  $('lens').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.len=+b.dataset.l;syncFields();save()});
+  $('demo').addEventListener('change',function(){var v=this.value;this.value='';if(v==='')return;stop();loadSong(v==='blank'?blank():fromDemo(+v))});
+  $('undo').addEventListener('click',function(){if(!undoStack.length)return;S.notes=JSON.parse(undoStack.pop());changed()});
+  $('clear').addEventListener('click',function(){if(!S.notes.length)return;pushUndo();S.notes=[];changed()});
+  $('play').addEventListener('click',play);
+  $('lane').addEventListener('click',function(e){
+    var r=this.getBoundingClientRect(),s=Math.floor((e.clientX-r.left)/CW),i=Math.floor((e.clientY-r.top)/RH);
+    if(s<0||s>=STEPS||i<0||i>=rows.length)return;
+    var m=rows[i],l=Math.min(S.len,STEPS-s),end=s+l;pushUndo();
+    S.notes=S.notes.filter(function(n){if(n.s>=s&&n.s<end)return false;if(n.s<s&&n.s+n.l>s)n.l=s-n.s;return true});
+    S.notes.push({s:s,l:l,m:m});preview([m],.35,.2);changed();
+  });
+  $('jpApply').addEventListener('click',function(){
+    var p=parseJp($('jp').value,tonic(S.key)),msg=$('jpMsg');
+    if(p.bad.length){msg.className='msg bad';msg.textContent='这几处看不懂：'+p.bad.slice(0,6).join('  ')+'。改好后再填一次。';return}
+    pushUndo();S.notes=p.notes;changed();
+    msg.className='msg';msg.textContent='填好了，共 '+p.notes.length+' 个音。'+(p.over?'超过 8 小节的部分没有放进去。':'');
+  });
+  $('jpCopy').addEventListener('click',function(){copy($('jp').value,$('jpMsg'),$('jp'))});
+  $('songCopy').addEventListener('click',function(){$('songIn').value=songText();copy(songText(),$('lyMsg'),null)});
+  $('songLoad').addEventListener('click',function(){
+    var r=readSong($('songIn').value),msg=$('inMsg');
+    if(!r.ok){msg.className='msg bad';msg.textContent='没有读到简谱或歌词，检查一下贴进来的文本。';return}
+    stop();loadSong(r.song);msg.className='msg';msg.textContent='读入好了。';
+  });
+  $('humFile').addEventListener('change',function(){if(this.files&&this.files[0])humFile(this.files[0])});
+  $('humAgain').addEventListener('click',function(){if(frames)humApply()});
+  $('humSnap').addEventListener('change',function(){if(frames)humApply()});
+  /* 直接哼：用麦克风录一段，再交给同一套识别 */
+  var rec=null,chunks=[],recTimer=null,recBtn=$('humRec');
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder))recBtn.hidden=true;
+  recBtn.addEventListener('click',function(){
+    var msg=$('humMsg');
+    if(rec){rec.stop();return}
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(stream){
+      chunks=[];rec=new MediaRecorder(stream);
+      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+      rec.onstop=function(){
+        clearTimeout(recTimer);stream.getTracks().forEach(function(t){t.stop()});
+        var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});rec=null;recBtn.textContent='🎙 开始哼';
+        if(blob.size)humFile(blob);
+      };
+      rec.start();recBtn.textContent='■ 哼完了';msg.className='msg';msg.textContent='正在听，哼完点“哼完了”。';
+      recTimer=setTimeout(function(){if(rec)rec.stop()},60000);
+    }).catch(function(){msg.className='msg bad';msg.textContent='没有拿到麦克风权限。在浏览器地址栏左边允许麦克风后再点一次，或者选一个录音文件。'});
+  });
+  /* 说出歌词：浏览器自带的语音识别（Chrome、Edge、Safari） */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    var btn=$('dict'),sr=null;btn.hidden=false;
+    btn.addEventListener('click',function(){
+      if(sr){sr.stop();return}
+      sr=new SR();sr.lang='zh-CN';sr.continuous=true;sr.interimResults=false;
+      sr.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){var ta=$('lyrics');ta.value+=(ta.value&&!/\n$/.test(ta.value)?'\n':'')+e.results[i][0].transcript;S.lyrics=ta.value;save()}};
+      sr.onend=function(){sr=null;btn.textContent='🎙 说出歌词'};
+      sr.onerror=function(e){if(e.error==='not-allowed'){$('lyMsg').className='msg bad';$('lyMsg').textContent='没有拿到麦克风权限，先用键盘写吧。'}};
+      try{sr.start();btn.textContent='■ 说完了'}catch(e){sr=null}
+    });
+  }
+}
+function start(d){
+  var o=clean(d&&d.song);
+  if(!o){try{o=clean(JSON.parse(localStorage.getItem(LS)))}catch(e){}}
+  wire();loadSong(o||fromDemo(0));
+}
+start({});
+})();
+</script>
+</body>
+</html>
