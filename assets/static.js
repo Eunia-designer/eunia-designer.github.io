@@ -270,9 +270,10 @@
   function figcap(m){var f=m.querySelector('figcaption');return f?f.textContent.replace(/\s+/g,' ').trim():capOf(m)}
 
   /* 5 · architecture: points on the overall drawing open the detail / render that belongs there */
-  var HS2={'12030629':[[58.4,23.6,'49319077'],[69,33,'78285733'],[47,50.3,'69629093'],[68.7,57.8,'74160037'],[64,75.8,'87837349']],'24150693':[[19,15,'25787301'],[72.8,15.5,'25787301'],[72.8,38,'32768421']]};
-  function hots2(){Object.keys(HS2).forEach(function(k){var m=mi(k);if(!m||m.__zxh2)return;var pts=HS2[k].filter(function(h){return msrc(mi(h[2]))});if(!pts.length)return;m.__zxh2=1;var o=over(m);o.classList.add('zx-h2');
-    pts.forEach(function(h,i){var dm=mi(h[2]),S=msrc(dm),cap=figcap(dm),d=el('button','zx-hs','<i>+</i>');d.type='button';d.style.left=h[0]+'%';d.style.top=h[1]+'%';d.setAttribute('aria-label',cap||'Show detail');
+  var HS2={'12030629':[[58.4,23.6,'49319077'],[69,33,'78285733'],[47,50.3,'69629093'],[68.7,57.8,'74160037'],[64,75.8,'87837349']],'24150693':[[19,15,'25787301'],[72.8,15.5,'25787301'],[72.8,38,'32768421']],
+    '67650725':[[11.3,9.5,null,'Trees to the north shelter the houses from the wind','Planting note on the drawing, translated'],[69,60,null,'Small shrubs stabilise the soil','Planting note on the drawing, translated'],[46,87.7,null,'Trees to the south give shade','Planting note on the drawing, translated']]};
+  function hots2(){Object.keys(HS2).forEach(function(k){var m=mi(k);if(!m||m.__zxh2)return;var pts=HS2[k].filter(function(h){return h[3]||msrc(mi(h[2]))});if(!pts.length)return;m.__zxh2=1;var o=over(m);o.classList.add('zx-h2');
+    pts.forEach(function(h,i){if(h[3]){var d0=el('button','zx-hs','<i>'+(i+1)+'</i>');d0.type='button';d0.style.left=h[0]+'%';d0.style.top=h[1]+'%';d0.setAttribute('aria-label',h[3]);var c0=el('div','zx-hc zx-hct'+(h[0]>55?' l':'')+(h[1]>60?' u':''),'<b>'+h[3]+'</b>'+(h[4]?'<span>'+h[4]+'</span>':''));d0.appendChild(c0);d0.addEventListener('click',function(e){e.stopPropagation();var on=d0.classList.contains('on');document.querySelectorAll('.zx-h2 .zx-hs.on').forEach(function(x){x.classList.remove('on')});if(!on)d0.classList.add('on')});o.appendChild(d0);return}var dm=mi(h[2]),S=msrc(dm),cap=figcap(dm),d=el('button','zx-hs','<i>+</i>');d.type='button';d.style.left=h[0]+'%';d.style.top=h[1]+'%';d.setAttribute('aria-label',cap||'Show detail');
       var c=el('div','zx-hc'+(h[0]>55?' l':'')+(h[1]>60?' u':''),'<img loading="lazy" alt="" src="'+S.s+'">'+(cap?'<b>'+cap+'</b>':'')+'<span>Click to enlarge</span>');d.appendChild(c);
       c.addEventListener('click',function(e){e.stopPropagation();view(S.s)});
       d.addEventListener('click',function(e){e.stopPropagation();var on=d.classList.contains('on');document.querySelectorAll('.zx-h2 .zx-hs.on').forEach(function(x){x.classList.remove('on')});if(!on)d.classList.add('on')});o.appendChild(d)})})}
@@ -297,8 +298,48 @@
     o.querySelector('.zx-vw-x').addEventListener('click',close);o.querySelector('.zx-vw-p').addEventListener('click',function(){show(k-1)});o.querySelector('.zx-vw-n').addEventListener('click',function(){show(k+1)});
     o.querySelectorAll('.zx-vw-z button').forEach(function(b){b.addEventListener('click',function(){var z=+b.getAttribute('data-z');if(!z){s=1;x=y=0;ap(true)}else zoomAt(z>0?1.5:1/1.5)})});
     addEventListener('keydown',key);document.body.appendChild(o);document.body.style.overflow='hidden';show(k);requestAnimationFrame(function(){o.style.opacity=1})}
-  function fx(){try{sliders();shots();hots();hots2();sounds()}catch(e){window.console&&console.warn('zx fx',e)}}
-  function fxLeave(){try{ambStop();if(dock){dock.v.pause();dock.host.remove();dock=null}}catch(e){}}
+
+  /* 7 · magnifying lens on dense drawings (mouse only) */
+  var LENS='86624421 32314021 60814245 87105957 76047269 32312485 74160037 49319077 43966373 38669989 94553509 08666277 28494757 62879397 94337445 54639269 08248741 54205349 96461733 86685349 73374629 82210213 13853349 57068453 96656293 99429797 08981413 73069221'.split(' ');
+  function lenses(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;LENS.forEach(function(k){var m=mi(k);if(!m||m.__zxl)return;var im=m.shadowRoot&&m.shadowRoot.querySelector('img');if(!im)return;m.__zxl=1;
+    var o=over(m),L=el('div','zx-lens'),tag=el('span','zx-lens-tag','Hover to magnify · click to open');o.appendChild(L);o.appendChild(tag);var full=im.getAttribute('src');
+    m.addEventListener('pointerenter',function(){L.style.backgroundImage='url("'+full+'")';o.classList.add('zx-lon')});
+    m.addEventListener('pointerleave',function(){o.classList.remove('zx-lon')});
+    m.addEventListener('pointermove',function(e){var r=im.getBoundingClientRect();if(!r.width)return;var x=e.clientX-r.left,y=e.clientY-r.top;var Z=Math.max(2,Math.min(4,(im.naturalWidth||r.width*2.5)/r.width));
+      L.style.left=x+'px';L.style.top=y+'px';L.style.backgroundSize=(r.width*Z)+'px '+(r.height*Z)+'px';L.style.backgroundPosition=(-(x*Z-L.offsetWidth/2))+'px '+(-(y*Z-L.offsetHeight/2))+'px'})})}
+
+  /* 8 · storyboard as an animatic (THE FINAL DEFENCE) */
+  var ANIM={'63931301':'63931301 73482917 83034533 92586149 02137765 11689381 21240997 30792613 40344229 49895845 59447461 68999077 78550693 88102309'};
+  function animatics(){Object.keys(ANIM).forEach(function(k){var m0=mi(k);if(!m0||m0.__zxan)return;var g=m0.closest('.pp-flow,.pp-gallery');if(!g)return;m0.__zxan=1;
+    var fr=ANIM[k].split(' ').map(function(h){var m=mi(h),S=msrc(m),l=m&&m.closest('.pp-vc,.pp-cell'),lb=l&&l.querySelector('.pp-lbl,.pp-cap-line,p'),gr=m&&m.closest('.pp-fg'),act=gr&&gr.querySelector('.pp-fgl');return S&&{s:S.s,c:(act?act.textContent.trim()+'  ·  ':'')+(lb?lb.textContent.trim():capOf(m))}}).filter(Boolean);if(fr.length<2)return;
+    var b=el('button','zx-anb','<i><svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor"><path d="M0 0l9 5-9 5z"/></svg></i>Play the storyboard as an animatic');b.type='button';g.parentNode.insertBefore(b,g);
+    b.addEventListener('click',function(){playAnim(fr)})})}
+  function playAnim(fr){var o=el('div','zx-an','<div class="zx-an-f"><img alt=""><img alt=""></div><div class="zx-an-b"><span class="zx-an-c"></span><div class="zx-an-p">'+fr.map(function(){return '<i></i>'}).join('')+'</div><button class="pp" aria-label="Pause">❚❚</button><button class="x" aria-label="Close">×</button></div>');
+    var ims=o.querySelectorAll('img'),bars=o.querySelectorAll('.zx-an-p i'),k=-1,cur=0,t=0,play=true,D=1700;
+    fr.forEach(function(f){var i=new Image();i.src=f.s});
+    function show(n){k=(n+fr.length)%fr.length;var nx=ims[1-cur];nx.src=fr[k].s;nx.classList.add('on');ims[cur].classList.remove('on');cur=1-cur;o.querySelector('.zx-an-c').textContent=fr[k].c+'  ·  '+(k+1)+' / '+fr.length;bars.forEach(function(b,i){b.className=i<k?'d':i===k?'a':''});bars[k].style.animationDuration=D+'ms';bars[k].style.animationPlayState=play?'running':'paused';clearTimeout(t);if(play)t=setTimeout(function(){if(k===fr.length-1){play=false;o.querySelector('.pp').textContent='↺';return}show(k+1)},D)}
+    function close(){clearTimeout(t);o.style.opacity=0;setTimeout(function(){o.remove()},250);removeEventListener('keydown',key);document.body.style.overflow=''}
+    function toggle(){if(!play&&k===fr.length-1){play=true;o.querySelector('.pp').textContent='❚❚';show(0);return}play=!play;o.querySelector('.pp').textContent=play?'❚❚':'▶';if(play)show(k);else{clearTimeout(t);bars[k].style.animationPlayState='paused'}}
+    function key(e){if(e.key==='Escape')close();else if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)}
+    o.querySelector('.x').addEventListener('click',close);o.querySelector('.pp').addEventListener('click',toggle);
+    o.querySelector('.zx-an-f').addEventListener('click',function(e){var r=e.currentTarget.getBoundingClientRect();show(e.clientX<r.left+r.width/2?k-1:k+1)});
+    bars.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});
+    addEventListener('keydown',key);document.body.appendChild(o);document.body.style.overflow='hidden';requestAnimationFrame(function(){o.style.opacity=1;show(0)})}
+
+  /* 9 · THE MIST: press F (or the button) to carry the lantern; the page goes dark around the light */
+  var lan=null;
+  function lantern(){if(lan&&lan.b.isConnected)return;if(purl()!=='庄园游戏')return;
+    var v=el('div','zx-lan'),b=el('button','zx-lanb','<i></i><span>Lantern</span><kbd>F</kbd>');b.type='button';b.title='Press F to carry the lantern';document.body.appendChild(v);document.body.appendChild(b);
+    var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0,on=false;
+    function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;v.style.setProperty('--x',x+'px');v.style.setProperty('--y',y+'px');raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(loop):0}
+    function mv(e){var p=e.touches?e.touches[0]:e;if(!p)return;tx=p.clientX;ty=p.clientY;if(!raf)raf=requestAnimationFrame(loop)}
+    function set(s){on=s;v.classList.toggle('on',on);b.classList.toggle('on',on);try{if(on&&window.__zxRec3!==undefined){}}catch(e){}}
+    addEventListener('pointermove',mv,{passive:true});addEventListener('touchmove',mv,{passive:true});
+    b.addEventListener('click',function(e){tx=e.clientX||innerWidth/2;ty=e.clientY||innerHeight/2;x=tx;y=ty;loop();set(!on)});
+    function key(e){if(purl()!=='庄园游戏'||!b.isConnected)return;var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;if(e.key==='f'||e.key==='F'){set(!on)}else if(e.key==='Escape'&&on)set(false)}
+    addEventListener('keydown',key);lan={b:b,v:v,off:function(){removeEventListener('keydown',key);removeEventListener('pointermove',mv);removeEventListener('touchmove',mv);v.remove();b.remove()}}}
+  function fx(){try{sliders();shots();hots();hots2();sounds();lenses();animatics();lantern()}catch(e){window.console&&console.warn('zx fx',e)}}
+  function fxLeave(){try{if(lan){lan.off();lan=null}ambStop();if(dock){dock.v.pause();dock.host.remove();dock=null}}catch(e){}}
   function all(){cols();grids();wire();fx();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
   /* simple slideshow: Cargo's gallery-slideshow shows one slide; let a click move to the next */
