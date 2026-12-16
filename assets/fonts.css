@@ -1,15 +1,15 @@
-@font-face{font-family:"Diatype Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900}
-@font-face{font-family:"Diatype Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900;font-style:italic}
-@font-face{font-family:"Arizona Sans Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900}
-@font-face{font-family:"Arizona Sans Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900;font-style:italic}
-@font-face{font-family:"Arizona Flare Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900}
-@font-face{font-family:"Arizona Flare Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900;font-style:italic}
-@font-face{font-family:"Favorit Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900}
-@font-face{font-family:"Favorit Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900;font-style:italic}
-@font-face{font-family:"Monument Grotesk Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900}
-@font-face{font-family:"Monument Grotesk Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900;font-style:italic}
-@font-face{font-family:"Arizona Mix Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900}
-@font-face{font-family:"Arizona Mix Variable";src:local("Helvetica Neue"),local("Arial"),local("Segoe UI");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Diatype Variable";src:local("Arial"),local("Helvetica");font-weight:100 900}
+@font-face{font-family:"Diatype Variable";src:local("Arial"),local("Helvetica");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Arizona Sans Variable";src:local("Arial"),local("Helvetica");font-weight:100 900}
+@font-face{font-family:"Arizona Sans Variable";src:local("Arial"),local("Helvetica");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Arizona Flare Variable";src:local("Arial"),local("Helvetica");font-weight:100 900}
+@font-face{font-family:"Arizona Flare Variable";src:local("Arial"),local("Helvetica");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Favorit Variable";src:local("Arial"),local("Helvetica");font-weight:100 900}
+@font-face{font-family:"Favorit Variable";src:local("Arial"),local("Helvetica");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Monument Grotesk Variable";src:local("Arial"),local("Helvetica");font-weight:100 900}
+@font-face{font-family:"Monument Grotesk Variable";src:local("Arial"),local("Helvetica");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Arizona Mix Variable";src:local("Arial"),local("Helvetica");font-weight:100 900}
+@font-face{font-family:"Arizona Mix Variable";src:local("Arial"),local("Helvetica");font-weight:100 900;font-style:italic}
 @font-face{font-family:"Monument Grotesk Mono Variable";src:local("Consolas"),local("Menlo"),local("Courier New");font-weight:100 900}
 @font-face{font-family:"Monument Grotesk Mono Variable";src:local("Consolas"),local("Menlo"),local("Courier New");font-weight:100 900;font-style:italic}
 @font-face{font-family:"Typewriter Condensed";src:local("Consolas"),local("Menlo"),local("Courier New");font-weight:100 900}
