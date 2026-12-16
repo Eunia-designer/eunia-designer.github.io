@@ -338,7 +338,80 @@
     b.addEventListener('click',function(e){tx=e.clientX||innerWidth/2;ty=e.clientY||innerHeight/2;x=tx;y=ty;loop();set(!on)});
     function key(e){if(purl()!=='庄园游戏'||!b.isConnected)return;var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;if(e.key==='f'||e.key==='F'){set(!on)}else if(e.key==='Escape'&&on)set(false)}
     addEventListener('keydown',key);lan={b:b,v:v,off:function(){removeEventListener('keydown',key);removeEventListener('pointermove',mv);removeEventListener('touchmove',mv);v.remove();b.remove()}}}
-  function fx(){try{sliders();shots();hots();hots2();sounds();lenses();animatics();lantern()}catch(e){window.console&&console.warn('zx fx',e)}}
+
+  /* crop of a big picture as a CSS background (x,y,w,h in the picture's own pixels) */
+  function crop(src,W,H,c){var d=el('div','zx-crop');d.style.backgroundImage='url("'+src+'")';d.style.aspectRatio=c[2]+' / '+c[3];d.style.backgroundSize=(W/c[2]*100)+'% '+(H/c[3]*100)+'%';d.style.backgroundPosition=(W===c[2]?0:c[0]/(W-c[2])*100)+'% '+(H===c[3]?0:c[1]/(H-c[3])*100)+'%';return d}
+  function full(m){var im=m&&m.shadowRoot&&m.shadowRoot.querySelector('img');return im?{s:im.getAttribute('src'),w:+im.getAttribute('width'),h:+im.getAttribute('height')}:null}
+
+  /* 10 · RECLAIMING ST. JAMES: the six interventions, existing (survey axonometric) next to proposed (the "After" legend); text is the drawing's own */
+  var IV=[['Eliminate Barriers','Fences removed between street and courtyards',[883,75,299,192],[1949,79,166,166]],
+    ['More Public Greenspace','Greenspace added by removing divided lanes and transforming them into linear community gardens for walking, gathering, and local food production',[69,809,299,189],[1949,267,166,165]],
+    ['Singular Road Surface','Traffic-calming coloured pavers, inspired by Jan Gehl’s New Road theory, replace traditional lane markings to create a unified surface that slows vehicles and prioritizes pedestrian movement',[1307,204,286,179],[1949,453,166,165]],
+    ['Elevated Crossing Area','A raised, cross-shaped intersection improves visibility and creates a safer shared zone for pedestrians',[526,877,153,121],[1949,636,166,165]],
+    ['Tree Preservation','Old-growth trees will remain',null,[1949,820,166,152]],
+    ['Add Sidewalk','Larger width by eliminating street parking',[495,134,223,199],[1949,998,166,165]]];
+  function interventions(){var mb=mi('87105957'),ma=mi('32312485');if(!mb||!ma||ma.__zxiv)return;var B=full(mb),A=full(ma);if(!B||!A)return;B.w=2200;B.h=1130;A.w=2200;A.h=1236;ma.__zxiv=1;
+    var host=ma;while(host.parentNode&&host.parentNode.nodeType===1&&!/^(BODYCOPY|COLUMN-UNIT)$/.test(host.parentNode.tagName)&&!host.parentNode.classList.contains('page-content'))host=host.parentNode;
+    var w=el('div','zx-iv','<p class="zx-iv-k"><i></i>Six interventions · click one</p><div class="zx-iv-in"><ol></ol><div class="zx-iv-v"><figure class="e"><figcaption>Existing</figcaption><div class="s"></div></figure><figure class="p"><figcaption>Proposed</figcaption><div class="s"></div></figure><p class="t"></p></div></div>');
+    var ol=w.querySelector('ol');IV.forEach(function(v,i){var li=el('li','','<button type="button"><span>0'+(i+1)+'</span>'+v[0]+'</button>');ol.appendChild(li);li.firstChild.addEventListener('click',function(){pick(i)})});
+    function pick(i){ol.querySelectorAll('button').forEach(function(b,k){b.classList.toggle('on',k===i)});var v=IV[i],e=w.querySelector('.e .s'),p=w.querySelector('.p .s');e.innerHTML='';p.innerHTML='';
+      w.querySelector('.e').classList.toggle('none',!v[2]);if(v[2])e.appendChild(crop(B.s,B.w,B.h,v[2]));else e.appendChild(el('div','zx-iv-na','Not shown in the survey drawing'));p.appendChild(crop(A.s,A.w,A.h,v[3]));w.querySelector('.t').innerHTML='<b>'+v[0]+'</b>'+v[1]+'.'}
+    host.parentNode.insertBefore(w,host.nextSibling);pick(0)}
+
+  /* 11 · NON-STANDARD OUTPUT: walk the first playthrough room by room, visual-novel style */
+  var ROOMS='60200101 15738277 57595301 48690597 24978853 05354661 16009893 13405093 48358565 16054437 36994725 41064357'.split(' ');
+  function rooms(){var m0=mi(ROOMS[0]);if(!m0||m0.__zxrm)return;var g=m0.closest('.pp-gallery,.pp-flow');if(!g)return;
+    var L=ROOMS.map(function(h){var m=mi(h),S=msrc(m);return S&&{s:S.s,c:capOf(m).replace(/[？?]/,'?')}}).filter(Boolean);if(L.length<3)return;m0.__zxrm=1;
+    var b=el('button','zx-anb','<i><svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor"><path d="M0 0l9 5-9 5z"/></svg></i>Walk through the rooms');b.type='button';g.parentNode.insertBefore(b,g);b.addEventListener('click',function(){walk(L)})}
+  function walk(L){var o=el('div','zx-vn','<div class="zx-vn-bg"><img alt=""><img alt=""></div><div class="zx-vn-hud"><span>First playthrough</span><em></em></div><div class="zx-vn-box"><p class="n"></p><p class="q"></p><div class="ch"></div></div><button class="zx-vn-x" aria-label="Close">×</button>');
+    var ims=o.querySelectorAll('img'),cur=0,k=-1,seen={};L.forEach(function(r){var i=new Image();i.src=r.s});
+    function go(n){k=n;seen[n]=1;var nx=ims[1-cur];nx.src=L[n].s;nx.classList.add('on');ims[cur].classList.remove('on');cur=1-cur;
+      o.querySelector('.zx-vn-hud em').textContent='Room '+(n+1)+' / '+L.length;o.querySelector('.n').textContent=L[n].c;
+      var left=n>0?L[n-1]:null,right=n<L.length-1?L[n+1]:null,ch=o.querySelector('.ch');ch.innerHTML='';o.querySelector('.q').textContent=n===L.length-1?'The corridor runs on. There is nowhere left to go.':'Two doors. Which one?';
+      if(left)ch.appendChild(btn('‹ Back to the '+left.c.toLowerCase(),function(){go(n-1)}));
+      if(right)ch.appendChild(btn('Open the next door ›',function(){go(n+1)},1));else ch.appendChild(btn('Wake up',close,1))}
+    function btn(t,f,p){var b=el('button',p?'p':'',t);b.type='button';b.addEventListener('click',function(e){e.stopPropagation();f()});return b}
+    function close(){o.style.opacity=0;setTimeout(function(){o.remove()},300);removeEventListener('keydown',key);document.body.style.overflow=''}
+    function key(e){if(e.key==='Escape')close();else if((e.key==='ArrowRight'||e.key===' '||e.key==='Enter')&&k<L.length-1){e.preventDefault();go(k+1)}else if(e.key==='ArrowLeft'&&k>0)go(k-1)}
+    o.querySelector('.zx-vn-x').addEventListener('click',close);addEventListener('keydown',key);document.body.appendChild(o);document.body.style.overflow='hidden';requestAnimationFrame(function(){o.style.opacity=1;go(0)})}
+
+  /* 12 · BLOCK/SKETCH: press Generate to see the AI outcomes one by one (nine houses from three rows of the board) */
+  var GEN=['96423333','05974949','15526565'];
+  function generator(){var m0=mi(GEN[0]);if(!m0||m0.__zxgn)return;var rows=GEN.map(function(h){return full(mi(h))}).filter(function(x){return x&&x.w});if(rows.length<3)return;m0.__zxgn=1;
+    var host=m0.closest('.pp-gallery,.pp-flow')||m0.parentNode,cards=[];rows.forEach(function(r){for(var c=0;c<3;c++)cards.push(crop(r.s,r.w,r.h,[Math.round(r.w*c/3),0,Math.round(r.w/3),r.h]))});
+    var w=el('div','zx-gn','<div class="zx-gn-st"></div><div class="zx-gn-ui"><button type="button"><i></i>Generate</button><span>Outcome <b>–</b> / 9</span></div>');var st=w.querySelector('.zx-gn-st'),n=-1,order=[0,1,2,3,4,5,6,7,8].sort(function(){return Math.random()-.5}),busy=0;
+    w.querySelector('button').addEventListener('click',function(){if(busy)return;busy=1;w.classList.add('busy');st.innerHTML='';setTimeout(function(){n=(n+1)%9;var c=cards[order[n]].cloneNode();c.classList.add('in');st.appendChild(c);w.querySelector('b').textContent=n+1;w.classList.remove('busy');busy=0},900)});
+    host.parentNode.insertBefore(w,host.nextSibling)}
+
+  /* 13 · SKETCH-A-ROOM / EMBODIED COGNITION: a small playable version of the installation, with the mouse or a finger instead of the hand tracker */
+  function toys(){var t=null;if(purl()==='a4')t={k:'43446437',theme:'room'};else if(purl()==='a3-new')t={k:'33966501',theme:'dark'};if(!t)return;var m=mi(t.k);if(!m||m.__zxty)return;var host=m.closest('.pp-gallery,.pp-flow')||m.parentNode;m.__zxty=1;
+    var w=el('div','zx-toy '+t.theme,'<p class="zx-fx-k"><i></i>Try it · move to shape, scroll or tap the colour to change it, hold to drop</p><div class="zx-toy-c"><canvas></canvas><div class="zx-toy-ui"><button type="button" class="col" aria-label="Change colour"></button><button type="button" class="shp">Shape</button><button type="button" class="clr">Clear</button></div><p class="zx-toy-h">Hold to drop</p></div>');
+    host.parentNode.insertBefore(w,host.nextSibling);toy(w,t.theme)}
+  function toy(w,theme){var cv=w.querySelector('canvas'),cx=cv.getContext('2d'),box=w.querySelector('.zx-toy-c'),dark=theme==='dark';
+    var PAL=dark?['#2ef2c8','#7cff4f','#ff4fd8','#4fa3ff','#ffd84f','#b06bff']:['#f7c5d0','#c9e4f5','#d9f2d0','#fde9b5','#e2d3f7','#bfe9e4'];
+    var SH=['box','cyl','blob'],col=0,shp=0,mx=.5,my=.45,down=0,t0=0,items=[],W=0,H=0,dpr=1,raf=0,vis=false;
+    function size(){var r=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.width*0.56;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0)}
+    function room(){var bw=W*.36,bh=H*.4,bx=(W-bw)/2,by=H*.16;cx.fillStyle=dark?'#07080a':'#fbfbfc';cx.fillRect(0,0,W,H);cx.strokeStyle=dark?'rgba(120,255,220,.35)':'rgba(40,40,50,.55)';cx.lineWidth=1;cx.beginPath();cx.rect(bx,by,bw,bh);[[0,0,bx,by],[W,0,bx+bw,by],[0,H,bx,by+bh],[W,H,bx+bw,by+bh]].forEach(function(l){cx.moveTo(l[0],l[1]);cx.lineTo(l[2],l[3])});cx.stroke();return{fy0:by+bh,fy1:H}}
+    function shape(s,x,y,sz,c,a,glow){cx.save();cx.translate(x,y);cx.rotate(a||0);if(dark&&glow){cx.shadowColor=c;cx.shadowBlur=18}cx.fillStyle=c;cx.strokeStyle=dark?'rgba(255,255,255,.25)':'rgba(0,0,0,.12)';
+      if(s==='box'){cx.fillRect(-sz/2,-sz/2,sz,sz);cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(-sz/2,-sz/2,sz,sz*.22)}
+      else if(s==='cyl'){cx.beginPath();cx.ellipse(0,sz*.35,sz*.45,sz*.15,0,0,7);cx.fill();cx.fillRect(-sz*.45,-sz*.35,sz*.9,sz*.7);cx.beginPath();cx.ellipse(0,-sz*.35,sz*.45,sz*.15,0,0,7);cx.fillStyle='rgba(255,255,255,.45)';cx.fill()}
+      else{cx.beginPath();for(var i=0;i<=24;i++){var q=i/24*Math.PI*2,r=sz*.5*(1+.18*Math.sin(q*3+x*.01)+.1*Math.cos(q*5));cx[i?'lineTo':'moveTo'](Math.cos(q)*r,Math.sin(q)*r)}cx.closePath();cx.fill()}
+      cx.restore()}
+    function frame(now){raf=0;if(!vis)return;var f=room(),busy=false;
+      items.sort(function(a,b){return a.fy-b.fy});items.forEach(function(it){if(it.y<it.fy){it.v+=.6;it.y=Math.min(it.fy,it.y+it.v);it.a+=it.va;busy=true}else{it.a*=.85}var k=it.fy/H;
+        cx.fillStyle=dark?'rgba(46,242,200,.08)':'rgba(0,0,0,.08)';cx.beginPath();cx.ellipse(it.x,it.fy+it.sz*.42,it.sz*.45,it.sz*.1,0,0,7);cx.fill();shape(it.s,it.x,it.y,it.sz,it.c,it.a,1)});
+      var px=mx*W,py=my*H,sz=W*.085*(.7+my*.6),tilt=Math.sin(now/600)*.15;shape(SH[shp],px,py,sz,PAL[col],tilt,1);
+      if(down){var p=Math.min(1,(now-t0)/900);cx.strokeStyle=dark?PAL[col]:'rgba(40,40,50,.7)';cx.lineWidth=2;cx.beginPath();cx.arc(px,py,sz*.85,-Math.PI/2,-Math.PI/2+p*Math.PI*2);cx.stroke();if(p>=1){drop(px,py,sz,f);down=0}busy=true}
+      w.querySelector('.col').style.background=PAL[col];raf=requestAnimationFrame(frame)}
+    function drop(px,py,sz,f){var fy=Math.max(f.fy0+10,Math.min(f.fy1-sz*.6,f.fy0+(py/H)*(f.fy1-f.fy0)));items.push({s:SH[shp],x:px,y:py,fy:fy,sz:sz,c:PAL[col],v:0,a:0,va:(Math.random()-.5)*.08});if(items.length>40)items.shift();w.querySelector('.zx-toy-h').classList.add('gone')}
+    function pos(e){var r=cv.getBoundingClientRect();mx=Math.max(.05,Math.min(.95,(e.clientX-r.left)/r.width));my=Math.max(.08,Math.min(.92,(e.clientY-r.top)/r.height))}
+    cv.addEventListener('pointermove',function(e){pos(e)});cv.addEventListener('pointerdown',function(e){pos(e);down=1;t0=performance.now();cv.setPointerCapture(e.pointerId)});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){down=0})});
+    cv.addEventListener('wheel',function(e){e.preventDefault();col=(col+(e.deltaY>0?1:PAL.length-1))%PAL.length},{passive:false});
+    w.querySelector('.col').addEventListener('click',function(){col=(col+1)%PAL.length});w.querySelector('.shp').addEventListener('click',function(){shp=(shp+1)%SH.length});w.querySelector('.clr').addEventListener('click',function(){items=[]});
+    size();try{new ResizeObserver(function(){size()}).observe(box)}catch(e){}
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(cv)}
+  function fx(){try{sliders();shots();hots();hots2();sounds();lenses();animatics();lantern();interventions();rooms();generator();toys()}catch(e){window.console&&console.warn('zx fx',e)}}
   function fxLeave(){try{if(lan){lan.off();lan=null}ambStop();if(dock){dock.v.pause();dock.host.remove();dock=null}}catch(e){}}
   function all(){cols();grids();wire();fx();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
