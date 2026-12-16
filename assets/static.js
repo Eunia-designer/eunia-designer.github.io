@@ -96,6 +96,33 @@
   }
 
   /* phone menu */
+
+  /* ABOUT entry on the home shelf */
+  function homeAbout(){if(purl()!==''||document.querySelector('.zx-ha'))return;var a=el('a','zx-ha','<i></i>ABOUT');a.href='about';document.body.appendChild(a)}
+
+  /* ABOUT page: dark "liner notes" layout built from the page's own text */
+  function aboutPage(){
+    if(purl()!=='about'||document.querySelector('.zx-ab'))return;
+    var pg=document.querySelector('.page[page-url="about"]');if(!pg)return;
+    var bc=pg.querySelector('bodycopy');if(!bc)return;
+    var mi=pg.querySelector('media-item'),im=mi&&mi.shadowRoot&&mi.shadowRoot.querySelector('img'),src=im?(im.getAttribute('src')||''):'';
+    var cols=pg.querySelectorAll('column-unit'),side=cols[0],main=cols[cols.length-1];
+    function paras(n){var out=[],cur='';(function walk(x){x.childNodes.forEach(function(c){if(c.nodeType===3)cur+=c.textContent;else if(c.nodeName==='BR'){out.push(cur);cur=''}else if(c.nodeType===1&&c.nodeName!=='MEDIA-ITEM')walk(c)})})(n);out.push(cur);
+      var ps=[],buf='';out.forEach(function(l){l=l.replace(/\s+/g,' ').trim();if(l)buf+=(buf?' ':'')+l;else if(buf){ps.push(buf);buf=''}});if(buf)ps.push(buf);return ps}
+    var ps=main?paras(main):[],hello='Welcome';if(ps.length){var hm=ps[0].match(/^(.{3,40}?!)\s+(.+)$/);if(hm){hello=hm[1];ps[0]=hm[2]}else if(ps[0].length<60)hello=ps.shift()}
+    var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var st=side?side.textContent:'',em=(st.match(/[\w.+-]+@[\w-]+(?:\.[a-z]+)+/)||[''])[0],tel=(st.match(/\+?\d[\d ]{7,}\d/)||[''])[0].trim();
+    var ig=side&&side.querySelector('a[href*="instagram"]'),li=document.querySelector('a[href*="linkedin"]');
+    var rows=[];if(em)rows.push(['Email',em,'mailto:'+em]);if(tel)rows.push(['Telephone',tel,'tel:'+tel.replace(/\s/g,'')]);if(ig)rows.push(['Instagram','@'+(ig.href.replace(/\/+$/,'').split('/').pop()),ig.href]);if(li)rows.push(['LinkedIn','Eunia Xu',li.href]);
+    var arr='<svg viewBox="0 0 28 10" width="24" height="9" fill="none" stroke="currentColor"><path d="M28 5H1M5 1L1 5l4 4"/></svg>';
+    var h='<div class="zx-ab-top"><a class="zx-ab-back" href="">'+arr+'Records</a><a class="zx-ab-idx" href="main-page">Index</a><span>Zhihuan Xu · Portfolio</span></div>'+
+      '<div class="zx-ab-in"><div class="zx-ab-l"><div class="zx-ab-sl"><div class="zx-ab-disc"><b></b></div>'+(src?'<img src="'+esc(src)+'" alt="Eunia">':'')+'</div>'+
+      '<p class="zx-ab-k"><i></i>N° 00 · Side B</p><h1>Eunia</h1><p class="zx-ab-s">Zhihuan Xu · Designer</p>'+
+      '<ol class="zx-ab-c">'+rows.map(function(r,i){return '<li><a href="'+esc(r[2])+'"'+(/^http/.test(r[2])?' target="_blank" rel="noopener"':'')+'><span>'+(i<9?'0':'')+(i+1)+'</span><em>'+r[0]+'</em><u></u><b>'+esc(r[1])+'</b></a></li>'}).join('')+'</ol></div>'+
+      '<div class="zx-ab-r"><p class="zx-ab-h">Liner notes</p><h2>'+esc(hello)+'</h2>'+ps.map(function(p,i){return '<p'+(i?'':' class="lead"')+'>'+esc(p)+'</p>'}).join('')+
+      '<p class="zx-ab-end"><i></i>33⅓ RPM · 2026<i></i></p></div></div>';
+    var ab=el('section','zx-ab',h);document.body.appendChild(ab);de.classList.add('zx-about');
+  }
   function mnav(){
     if(document.querySelector('.zx-mb'))return;var menu=document.querySelector('.zx-menu details');if(!menu)return;
     var btn=el('button','zx-mb','<i></i><i></i><i></i>');btn.setAttribute('aria-label','Menu');
@@ -113,7 +140,7 @@
     addEventListener('pagehide',function(){try{var B=real;if(!B)return;if(B.cur&&B.key)B.mem[B.key]=B.cur.currentTime;sessionStorage.setItem('zxBgmMem',JSON.stringify(B.mem))}catch(e){}});
   }catch(e){}
 
-  function all(){wire();shows();prevnext();chrome();mnav()}
+  function all(){wire();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
   /* simple slideshow: Cargo's gallery-slideshow shows one slide; let a click move to the next */
 }();
