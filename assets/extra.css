@@ -1,0 +1,5 @@
+/* light pages (architecture etc.): the left menu is white text, make it readable on white */
+html:not(.zx-th) .page.pinned:has(.zx-menu) .page-content,
+html:not(.zx-th) .page.pinned:has(.zx-menu) .page-content *{color:rgba(0,0,0,.82)!important}
+html:not(.zx-th) .page.pinned:has(.zx-menu) a:hover{color:#000!important;text-decoration:underline}
+html:not(.zx-th) .page.pinned:has(.zx-menu) a.zx-here{color:#000!important;font-weight:600}

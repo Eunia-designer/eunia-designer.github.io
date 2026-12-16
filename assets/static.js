@@ -25,6 +25,9 @@
     function key(e){if(e.key==='Escape')close()}
     o.addEventListener('click',close);addEventListener('keydown',key);document.body.appendChild(o);requestAnimationFrame(function(){o.style.opacity=1});
   }
+  /* mark the current page in the left menu and open its group */
+  function here(){var p=decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,''));document.querySelectorAll('.zx-menu a[href]').forEach(function(a){if(a.getAttribute('href')===p){a.classList.add('zx-here');var d=a.closest('details');if(d)d.open=true}})}
+  here();
   wire(); addEventListener('DOMContentLoaded',wire); addEventListener('load',wire);
   /* simple slideshow: Cargo's gallery-slideshow shows one slide; let a click move to the next */
 }();
