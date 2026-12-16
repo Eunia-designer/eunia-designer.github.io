@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小熊小兔工具箱</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#fbf5e9;--card:#fffdf8;--ink:#5b4636;--soft:#a58d78;--acc:#c9a27a;--acc2:#e8b4a0;--line:#eadfce;--green:#a9bf8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
+header{text-align:center;padding:22px 12px 8px}
+h1{margin:0;font-size:24px;letter-spacing:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav button{background:var(--card);border:1.5px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:760px;margin:0 auto;padding:8px 14px 60px}
+section{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 4px 14px rgba(160,120,80,.08)}
+section.on{display:block}
+h2{margin:0 0 4px;font-size:19px}
+.tip{color:var(--soft);font-size:13px;margin:0 0 14px}
+input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;max-width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc2)}
+textarea{width:100%;min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.grow{flex:1;min-width:140px}
+button.b{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:9px 16px;cursor:pointer}
+button.b.g{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button.x{background:none;border:0;color:var(--soft);cursor:pointer;font-size:16px}
+ul{list-style:none;padding:0;margin:0}
+li.item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line)}
+li.item span.t{flex:1;word-break:break-word}
+li.done span.t{text-decoration:line-through;color:var(--soft)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.garden{background:linear-gradient(#fdf1dc,#e9f0d8);border-radius:18px;padding:16px;font-size:28px;min-height:110px;line-height:1.5;margin-bottom:14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}
+.stamp{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px;position:relative}
+.stamp img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px}
+.stamp b{display:block}
+.stamp small{color:var(--soft)}
+.stamp .x{position:absolute;top:4px;right:6px}
+.big{font-size:54px;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.stage{background:#fff;border:1.5px solid var(--line);border-radius:16px;min-height:260px;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-size:20px;overflow:hidden}
+.stage img{max-width:100%;max-height:60vh;border-radius:10px}
+.draw{background:linear-gradient(135deg,#fff7ea,#fde9e0);border:2px solid var(--acc2);border-radius:18px;padding:18px;margin:12px 0;display:none}
+.draw.on{display:block}
+.tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;font-size:12px;padding:1px 10px;margin-bottom:4px}
+.topic{font-size:21px;text-align:center;padding:16px;background:#fff7ea;border-radius:16px;margin-bottom:12px}
+audio{width:100%;margin:10px 0}
+</style>
+</head>
+<body>
+<header><h1>🐻 小熊小兔工具箱 🐰</h1></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="note">
+  <h2>📝 一键速记</h2><p class="tip">想到什么立刻写下来，回车就存好，不用再靠脑子记。</p>
+  <div class="row"><input id="nIn" class="grow" placeholder="想到了什么？写一句，按回车"><button class="b" id="nAdd">记下</button></div>
+  <ul id="nList"></ul>
+  <div class="row" style="margin-top:12px"><button class="b g" id="nCopy">复制未完成的（可贴进 Notion）</button><button class="b g" id="nClear">清掉已完成</button></div>
+</section>
+
+<section id="habit">
+  <h2>🏡 小熊小兔打卡</h2><p class="tip">每完成一件事，小屋的花园里就多一样东西。</p>
+  <div class="garden" id="garden"></div>
+  <ul id="hList"></ul>
+  <div class="row" style="margin-top:12px"><input id="hIn" class="grow" placeholder="添加一个习惯，比如：画速写"><button class="b" id="hAdd">添加</button></div>
+  <p class="tip" id="hStat"></p>
+</section>
+
+<section id="trip">
+  <h2>🗺️ 旅行手账</h2><p class="tip" id="tStat"></p>
+  <div class="row"><input id="tName" class="grow" placeholder="地点，比如：Bath"><input id="tDate" type="date"></div>
+  <textarea id="tNote" placeholder="一句话记录：吃了什么、拍了什么、什么最难忘"></textarea>
+  <div class="row" style="margin-top:8px"><input id="tImg" type="file" accept="image/*"><button class="b" id="tAdd">点亮这个地方</button></div>
+  <div class="grid" id="tGrid"></div>
+</section>
+
+<section id="sketch">
+  <h2>✏️ 速写计时器</h2><p class="tip">选好参考图（可多选），到时间自动换下一张。没选图就给文字动态题目。</p>
+  <div class="row">
+    <select id="sDur"><option value="30">30 秒</option><option value="60" selected>1 分钟</option><option value="120">2 分钟</option><option value="300">5 分钟</option><option value="600">10 分钟</option></select>
+    <input id="sImgs" type="file" accept="image/*" multiple>
+  </div>
+  <div class="big" id="sClock">01:00</div>
+  <div class="stage" id="sStage">准备好纸笔，点开始 🐻</div>
+  <div class="row" style="margin-top:12px;justify-content:center"><button class="b" id="sStart">开始</button><button class="b g" id="sPause">暂停</button><button class="b g" id="sNext">下一张</button><button class="b g" id="sStop">结束</button></div>
+  <p class="tip" id="sStat" style="text-align:center"></p>
+</section>
+
+<section id="cards">
+  <h2>🃏 世界观碎片卡</h2><p class="tip">把设定、物品、污染源存成卡片，没灵感时抽一张。</p>
+  <div class="row"><input id="cW" placeholder="所属世界观" class="grow"><input id="cN" placeholder="卡片名（物品／人物／地点）" class="grow"></div>
+  <textarea id="cD" placeholder="写一小段：它是什么？异常在哪？能变成什么玩法？"></textarea>
+  <div class="row" style="margin-top:8px"><button class="b" id="cAdd">存成卡片</button><button class="b g" id="cDraw">🎲 随机抽一张</button><select id="cF"></select></div>
+  <div class="draw" id="cShow"></div>
+  <div class="grid" id="cGrid"></div>
+</section>
+
+<section id="talk">
+  <h2>🎤 表达练习器</h2><p class="tip">抽一个话题，限时讲完，回听后自己打分。</p>
+  <div class="topic" id="kTopic">点「抽话题」开始</div>
+  <div class="row" style="justify-content:center"><button class="b g" id="kPick">🎲 抽话题</button><select id="kDur"><option value="60">1 分钟</option><option value="120">2 分钟</option><option value="180">3 分钟</option></select><button class="b" id="kStart">开始讲</button><button class="b g" id="kStop">讲完了</button></div>
+  <div class="big" id="kClock">01:00</div>
+  <p class="tip" id="kMsg" style="text-align:center"></p>
+  <audio id="kAudio" controls style="display:none"></audio>
+  <div class="row" id="kRate" style="display:none">清楚 <select id="kC"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select> 有趣 <select id="kF"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><button class="b" id="kSave">记录这次</button></div>
+  <ul id="kList"></ul>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={get(k,d){try{const v=localStorage.getItem('bb_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bb_'+k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+/* tabs */
+const tabs=[['note','📝 速记'],['habit','🏡 打卡'],['trip','🗺️ 旅行'],['sketch','✏️ 速写'],['cards','🃏 碎片卡'],['talk','🎤 表达']];
+function show(id){tabs.forEach(([t])=>{$(t).classList.toggle('on',t===id);$('tab_'+t).classList.toggle('on',t===id)});S.set('tab',id)}
+tabs.forEach(([id,label])=>{const b=document.createElement('button');b.id='tab_'+id;b.textContent=label;b.onclick=()=>show(id);$('nav').appendChild(b)});
+show(S.get('tab','note'));
+
+/* 速记 */
+let notes=S.get('notes',[]);
+function nRender(){$('nList').innerHTML=notes.map((n,i)=>`<li class="item ${n.done?'done':''}"><input type="checkbox" ${n.done?'checked':''} data-i="${i}"><span class="t">${esc(n.t)}</span><small style="color:var(--soft)">${n.d.slice(5)}</small><button class="x" data-d="${i}">✕</button></li>`).join('')||'<p class="tip">还没有记录，先写下第一件事吧。</p>';S.set('notes',notes)}
+function nAdd(t){t=(t||$('nIn').value).trim();if(!t)return;notes.unshift({t,done:false,d:today()});$('nIn').value='';nRender()}
+$('nAdd').onclick=()=>nAdd();
+$('nIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)nAdd()});
+$('nList').onclick=e=>{const t=e.target;if(t.dataset.i!==undefined){notes[t.dataset.i].done=t.checked;nRender()}else if(t.dataset.d!==undefined){notes.splice(t.dataset.d,1);nRender()}};
+$('nClear').onclick=()=>{notes=notes.filter(n=>!n.done);nRender()};
+$('nCopy').onclick=async()=>{const txt=notes.filter(n=>!n.done).map(n=>'- [ ] '+n.t).join('\n');try{await navigator.clipboard.writeText(txt);$('nCopy').textContent='已复制 ✓'}catch(e){$('nCopy').textContent='复制失败，请手动选中'}setTimeout(()=>$('nCopy').textContent='复制未完成的（可贴进 Notion）',1500)};
+nRender();
+
+/* 打卡 */
+let habits=S.get('habits',['喝水','画速写','整理房间']),hlog=S.get('hlog',{});
+const GITEMS=['🌷','🍞','🧺','🌼','🍓','🍄','🫖','🌳','🥕','🍯','🪴','🦋','🥐','🌻','🍰','🐝'];
+function hRender(){const d=today(),done=hlog[d]||[];
+  $('hList').innerHTML=habits.map((h,i)=>`<li class="item ${done.includes(h)?'done':''}"><input type="checkbox" ${done.includes(h)?'checked':''} data-i="${i}"><span class="t">${esc(h)}</span><button class="x" data-d="${i}">✕</button></li>`).join('');
+  const total=Object.values(hlog).reduce((a,b)=>a+b.length,0);
+  let g='🏡🐻🐰 ';for(let i=0;i<Math.min(total,120);i++)g+=GITEMS[i%GITEMS.length];
+  $('garden').textContent=g;
+  const days=Object.keys(hlog).filter(k=>hlog[k].length).length;
+  $('hStat').textContent=`今天完成 ${done.length}/${habits.length} · 累计 ${total} 次 · 打卡 ${days} 天`;
+  S.set('habits',habits);S.set('hlog',hlog)}
+$('hList').onclick=e=>{const t=e.target,d=today();if(t.dataset.i!==undefined){const h=habits[t.dataset.i];hlog[d]=hlog[d]||[];if(t.checked){if(!hlog[d].includes(h))hlog[d].push(h)}else hlog[d]=hlog[d].filter(x=>x!==h);hRender()}else if(t.dataset.d!==undefined){habits.splice(t.dataset.d,1);hRender()}};
+function hAdd(){const v=$('hIn').value.trim();if(v&&!habits.includes(v)){habits.push(v);$('hIn').value='';hRender()}}
+$('hAdd').onclick=hAdd;$('hIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)hAdd()});
+hRender();
+
+/* 旅行 */
+let trips=S.get('trips',[]);
+function tRender(){$('tStat').textContent=`已经点亮 ${trips.length} 个地方 ✨`;
+  $('tGrid').innerHTML=trips.map((t,i)=>`<div class="stamp"><button class="x" data-d="${i}">✕</button>${t.img?`<img src="${t.img}" alt="">`:''}<b>📍 ${esc(t.name)}</b><small>${esc(t.date||'')}</small><div>${esc(t.note||'')}</div></div>`).join('');S.set('trips',trips)}
+function shrink(file){return new Promise(res=>{if(!file)return res('');const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=360,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.onerror=()=>res('');im.src=fr.result};fr.onerror=()=>res('');fr.readAsDataURL(file)})}
+$('tAdd').onclick=async()=>{const name=$('tName').value.trim();if(!name)return;const img=await shrink($('tImg').files[0]);trips.unshift({name,date:$('tDate').value,note:$('tNote').value.trim(),img});$('tName').value=$('tNote').value='';$('tImg').value='';tRender()};
+$('tGrid').onclick=e=>{if(e.target.dataset.d!==undefined){trips.splice(e.target.dataset.d,1);tRender()}};
+tRender();
+
+/* 速写 */
+const POSES=['站姿，重心落在一条腿上','坐在椅子上回头看','蹲下系鞋带','伸懒腰，双臂向上','靠墙站，双手插口袋','奔跑中的一瞬间','坐在地上抱膝','弯腰捡东西','单手撑桌，低头看书','躺着，一只手搭在额头','转身挥手','跪坐，整理衣领','抬手挡光','倚着栏杆远望','披外套的动作','俯视角度的站姿','仰视角度的坐姿','扭转躯干，肩和胯方向相反'];
+let sImgs=[],sT=null,sLeft=0,sRun=false,sCount=0,sIdx=-1;
+$('sImgs').onchange=e=>{sImgs=[...e.target.files].map(f=>URL.createObjectURL(f));$('sStat').textContent=`已选 ${sImgs.length} 张参考图`};
+function sShow(){sCount++;if(sImgs.length){sIdx=(sIdx+1)%sImgs.length;$('sStage').innerHTML=`<img src="${sImgs[sIdx]}" alt="参考图">`}else{$('sStage').textContent=POSES[Math.floor(Math.random()*POSES.length)]}sLeft=+$('sDur').value;$('sClock').textContent=fmt(sLeft);$('sStat').textContent=`第 ${sCount} 张`}
+function sTick(){if(!sRun)return;sLeft--;if(sLeft<=0)sShow();else $('sClock').textContent=fmt(sLeft)}
+$('sStart').onclick=()=>{if(sT)clearInterval(sT);sCount=0;sIdx=-1;sRun=true;sShow();sT=setInterval(sTick,1000);$('sPause').textContent='暂停'};
+$('sPause').onclick=()=>{if(!sT)return;sRun=!sRun;$('sPause').textContent=sRun?'暂停':'继续'};
+$('sNext').onclick=()=>{if(sT)sShow()};
+$('sStop').onclick=()=>{if(sT)clearInterval(sT);sT=null;sRun=false;$('sStage').textContent=`今天画了 ${sCount} 张，辛苦啦 🐰`;$('sClock').textContent=fmt(+$('sDur').value)};
+$('sDur').onchange=()=>{if(!sT)$('sClock').textContent=fmt(+$('sDur').value)};
+
+/* 碎片卡 */
+let cards=S.get('cards',[{w:'污染世界',n:'扫描仪',d:'安检员每天使用的扫描仪，本身就是一件污染品。'}]);
+function cRender(){const worlds=[...new Set(cards.map(c=>c.w||'未分类'))],cur=$('cF').value;
+  $('cF').innerHTML='<option value="">全部世界观</option>'+worlds.map(w=>`<option ${w===cur?'selected':''}>${esc(w)}</option>`).join('');
+  const f=$('cF').value;
+  $('cGrid').innerHTML=cards.map((c,i)=>(!f||(c.w||'未分类')===f)?`<div class="stamp"><button class="x" data-d="${i}">✕</button><span class="tag">${esc(c.w||'未分类')}</span><b>${esc(c.n)}</b><div>${esc(c.d||'')}</div></div>`:'').join('');S.set('cards',cards)}
+$('cAdd').onclick=()=>{const n=$('cN').value.trim();if(!n)return;cards.unshift({w:$('cW').value.trim(),n,d:$('cD').value.trim()});$('cN').value=$('cD').value='';cRender()};
+$('cF').onchange=cRender;
+$('cGrid').onclick=e=>{if(e.target.dataset.d!==undefined){cards.splice(e.target.dataset.d,1);cRender()}};
+$('cDraw').onclick=()=>{const f=$('cF').value,pool=cards.filter(c=>!f||(c.w||'未分类')===f);if(!pool.length)return;const c=pool[Math.floor(Math.random()*pool.length)];$('cShow').className='draw on';$('cShow').innerHTML=`<span class="tag">${esc(c.w||'未分类')}</span><h2>${esc(c.n)}</h2><div>${esc(c.d||'')}</div>`};
+cRender();
+
+/* 表达 */
+const TOPICS=['用一分钟讲清楚你最近做的一个作品','介绍一部你喜欢的电影，但不能剧透结局','讲一件今天发生的小事，要有开头、转折和结尾','向一个完全不懂的人解释什么是世界观设定','推荐一个你去过的地方，说三个理由','讲一个你小时候的故事，结尾要让人意外','描述你理想中的一天，从早到晚','解释你为什么喜欢画画','讲一个你最近学到的知识','介绍你的一个游戏点子：玩家做什么、为什么好玩','描述一张你印象很深的照片或画面','说服别人去尝试一样你爱吃的东西','讲一次你搞砸了但后来觉得好笑的经历','用三个镜头讲一个故事：开场、冲突、收尾','介绍一个你设计的角色：外表、性格、秘密'];
+let kT=null,kLeft=0,kRec=null,kChunks=[],kStream=null,klog=S.get('klog',[]),kCur='';
+function kRender(){$('kList').innerHTML=klog.map((k,i)=>`<li class="item"><span class="t">${esc(k.t)}</span><small style="color:var(--soft)">${k.d.slice(5)} · 清楚${k.c} 有趣${k.f}</small><button class="x" data-d="${i}">✕</button></li>`).join('');S.set('klog',klog)}
+$('kList').onclick=e=>{if(e.target.dataset.d!==undefined){klog.splice(e.target.dataset.d,1);kRender()}};
+$('kPick').onclick=()=>{kCur=TOPICS[Math.floor(Math.random()*TOPICS.length)];$('kTopic').textContent=kCur};
+$('kDur').onchange=()=>{if(!kT)$('kClock').textContent=fmt(+$('kDur').value)};
+function kEnd(){if(kT){clearInterval(kT);kT=null}if(kRec&&kRec.state!=='inactive')kRec.stop();else $('kMsg').textContent='讲完了，给自己打个分吧。';$('kRate').style.display='flex'}
+$('kStart').onclick=async()=>{if(kT)return;if(!kCur)$('kPick').onclick();$('kAudio').style.display='none';$('kRate').style.display='none';kChunks=[];
+  try{kStream=await navigator.mediaDevices.getUserMedia({audio:true});kRec=new MediaRecorder(kStream);kRec.ondataavailable=e=>kChunks.push(e.data);kRec.onstop=()=>{try{$('kAudio').src=URL.createObjectURL(new Blob(kChunks));$('kAudio').style.display='block';kStream.getTracks().forEach(t=>t.stop())}catch(e){}$('kMsg').textContent='回听一遍，再给自己打分。'};kRec.start();$('kMsg').textContent='🔴 正在录音…'}
+  catch(e){kRec=null;$('kMsg').textContent='没拿到麦克风权限，这次只计时（浏览器弹出权限时点允许就能录音）。'}
+  kLeft=+$('kDur').value;$('kClock').textContent=fmt(kLeft);kT=setInterval(()=>{kLeft--;$('kClock').textContent=fmt(Math.max(kLeft,0));if(kLeft<=0)kEnd()},1000)};
+$('kStop').onclick=()=>{if(kT)kEnd()};
+$('kSave').onclick=()=>{klog.unshift({t:kCur,d:today(),c:$('kC').value,f:$('kF').value});$('kRate').style.display='none';kRender()};
+kRender();
+</script>
+</body>
+</html>
