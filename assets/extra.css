@@ -55,7 +55,7 @@ html:not(.zx-th) .page.pinned:has(.zx-menu) a.zx-here{color:#000!important;font-
 /* ABOUT page */
 html.zx-about,html.zx-about body{background:#0b0b0d!important}
 html.zx-about .zx-mb{display:none!important}
-.zx-ab{--ink:#E9E6EE;--ink2:rgba(233,230,238,.62);--ink3:rgba(233,230,238,.3);--line:rgba(233,230,238,.13);--acc:#d8563f;position:relative;min-height:100vh;box-sizing:border-box;color:var(--ink);padding:26px clamp(20px,4vw,64px) 80px;
+.zx-ab{--ink:#E9E6EE;--ink2:rgba(233,230,238,.62);--ink3:rgba(233,230,238,.3);--line:rgba(233,230,238,.13);--acc:#7a74d8;position:relative;min-height:100vh;box-sizing:border-box;color:var(--ink);padding:26px clamp(20px,4vw,64px) 80px;
  background:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 78% 9%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1.5px 1.5px at 64% 62%,rgba(255,255,255,.3),transparent 60%),radial-gradient(1px 1px at 31% 77%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1px 1px at 91% 84%,rgba(255,255,255,.3),transparent 60%),radial-gradient(1px 1px at 47% 33%,rgba(255,255,255,.25),transparent 60%),#0b0b0d;animation:zxabin .9s ease both}
 @keyframes zxabin{from{opacity:0}to{opacity:1}}
 .zx-ab *{box-sizing:border-box}
