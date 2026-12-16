@@ -98,3 +98,6 @@ html.zx-about .zx-mb{display:none!important}
 @media (prefers-reduced-motion:reduce){.zx-ab-disc{animation:none}}
 
 html.zx-rec-open .zx-ha{opacity:0;pointer-events:none}.zx-ha{transition:color .3s,border-color .3s,opacity .4s}
+
+html.zx-about,html.zx-about body{overflow-x:hidden}.zx-ab{overflow:hidden}
+html.mobile .pp-title{font-size:clamp(28px,10.5vw,46px)!important;overflow-wrap:normal;word-break:normal}

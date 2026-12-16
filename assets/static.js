@@ -124,6 +124,23 @@
     if(!document.querySelector('link[href*="Cormorant"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=IM+Fell+English+SC&display=swap';document.head.appendChild(fl)}
     var ab=el('section','zx-ab',h);document.body.appendChild(ab);de.classList.add('zx-about');
   }
+
+  /* columns: the export froze their widths in px; size them from their spans, stack on phones */
+  function cols(){var m=innerWidth<=700;document.querySelectorAll('column-set').forEach(function(cs){
+    var us=[].filter.call(cs.children,function(c){return c.tagName==='COLUMN-UNIT'});if(!us.length)return;
+    if(m){cs.style.flexDirection='column';us.forEach(function(u){u.style.setProperty('--column-width','100%');u.style.marginRight='0';u.style.flexBasis='auto';u.style.width='100%';if(!u.textContent.trim()&&!u.querySelector('media-item,iframe,img,video,gallery-grid,gallery-slideshow'))u.style.display='none';else u.style.display=''});return}
+    cs.style.flexDirection='';var tot=0;us.forEach(function(u){tot+=parseFloat(u.getAttribute('span'))||1});
+    var g=parseFloat(getComputedStyle(us[0]).marginRight)||0,W=cs.clientWidth-g*(us.length-1);if(W<=0)return;
+    us.forEach(function(u){u.style.display='';u.style.marginRight='';u.style.flexBasis='';u.style.width='';u.style.setProperty('--column-width',(W*(parseFloat(u.getAttribute('span'))||1)/tot).toFixed(2)+'px')})})}
+  addEventListener('resize',cols);
+
+  /* image grids: same frozen-px problem; scale every cell to the real width */
+  function grids(){document.querySelectorAll('gallery-grid').forEach(function(g){
+    var its=[].filter.call(g.children,function(c){return c.tagName==='MEDIA-ITEM'});if(!its.length)return;
+    var cs=getComputedStyle(g),n=parseInt(cs.getPropertyValue('--grid-columns'))||3,gw=parseFloat(cs.getPropertyValue('--grid-gutter-width'))||0,W=g.clientWidth;if(!W)return;
+    var w=(W-gw*(n-1))/n;its.forEach(function(m){if(!m.__zg){var s=getComputedStyle(m);m.__zg=[parseFloat(s.getPropertyValue('--grid-width'))||0,parseFloat(s.getPropertyValue('--frame-padding'))||0]}
+      if(!m.__zg[0])return;var k=w/m.__zg[0];m.style.setProperty('--grid-width',w.toFixed(2)+'px');if(m.__zg[1])m.style.setProperty('--frame-padding',(m.__zg[1]*k).toFixed(2)+'px')})})}
+  addEventListener('resize',grids);
   function mnav(){
     if(document.querySelector('.zx-mb'))return;var menu=document.querySelector('.zx-menu details');if(!menu)return;
     var btn=el('button','zx-mb','<i></i><i></i><i></i>');btn.setAttribute('aria-label','Menu');
@@ -141,7 +158,7 @@
     addEventListener('pagehide',function(){try{var B=real;if(!B)return;if(B.cur&&B.key)B.mem[B.key]=B.cur.currentTime;sessionStorage.setItem('zxBgmMem',JSON.stringify(B.mem))}catch(e){}});
   }catch(e){}
 
-  function all(){wire();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
+  function all(){cols();grids();wire();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
   /* simple slideshow: Cargo's gallery-slideshow shows one slide; let a click move to the next */
 }();
