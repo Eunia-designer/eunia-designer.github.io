@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=ZCOOL+KuaiLe&display=swap">
 <title>写歌小本</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
   /* 布局：一列到底——工具栏、音符格子、简谱与歌词并排、哼唱识别 */
-  --cream:#FBF3E4; --paper:#FFFBF3; --ink:#4B3A2C; --soft:#8C7663;
-  --honey:#DE9B3F; --honey-deep:#B9772A; --berry:#D98C9C; --berry-soft:#F8E3E3;
-  --line:#EADFC9; --beat:#DDCFB4; --bar:#C4AE8A; --moss:#7F9A6B; --warn:#B8553F;
+  /* 铅笔速写：灰底白点、奶油纸、石墨线、腮红粉 */
+  --cream:#CFCDD4; --paper:#FCF9EE; --ink:#3E3B3D; --soft:#87838A;
+  --honey:#8E8A8D; --honey-deep:#4A4749; --berry:#D9A3A3; --berry-soft:#F4E4E1;
+  --line:#E7E1D3; --beat:#D8D1C2; --bar:#9C9794; --moss:#6F7F67; --warn:#B0675C;
+  --hand:"ZCOOL KuaiLe","Yuanti SC",cursive; --scrawl:"Caveat",cursive;
   --round:"Yuanti SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",ui-rounded,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--cream);color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.6}
+body{background-color:var(--cream);background-image:radial-gradient(#fff 1.7px,transparent 2.1px);background-size:22px 22px;color:var(--ink);font-family:var(--round);font-size:15px;line-height:1.6}
 main{max-width:1080px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -40,8 +44,9 @@ header h1{font-size:26px;margin:0;letter-spacing:.04em}
 header p{margin:2px 0 0;color:var(--soft)}
 .ears{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--honey);box-shadow:.9em 0 0 var(--berry);margin-right:1.3em;vertical-align:.15em}
 </style>
-<header>
-  <h1><span class="ears" aria-hidden="true"></span>写歌小本</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<header class="card">
+  <h1><img class="ava" src="avatar.jpg" alt="" width="64" height="64">写歌小本<span class="en">little songbook</span></h1>
   <p>点格子写旋律，配和弦和歌词，按播放听一听。三首小样都可以随便改。</p>
 </header>
 
@@ -172,6 +177,29 @@ details summary{cursor:pointer;color:var(--honey-deep)}
 </section>
 
 </main>
+<style>
+/* 铅笔速写风格：覆盖上面的细节 */
+.card{position:relative;border:0;border-radius:16px;box-shadow:0 2px 0 rgba(62,59,61,.08)}
+.card::before{content:"";position:absolute;inset:0;border:1.6px solid var(--ink);border-radius:16px;filter:url(#pencil);opacity:.7;pointer-events:none}
+header{display:flex;flex-direction:column;gap:2px}
+header h1{font-family:var(--hand);font-weight:400;font-size:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1 .en{font-family:var(--scrawl);font-size:24px;color:var(--soft);letter-spacing:0}
+.ava{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);filter:url(#pencil) grayscale(.1)}
+h2{font-family:var(--hand);font-weight:400;font-size:20px}
+.btn{border:1.5px solid var(--ink);background:var(--paper)}
+.btn:hover{background:var(--berry-soft)}
+.btn.main{background:var(--honey-deep);border-color:var(--ink);color:var(--paper);font-weight:400}
+.btn.main:hover{background:var(--ink)}
+.seg{border:1.5px solid var(--ink)}
+.seg button[aria-pressed="true"]{background-color:#A9A5A8;color:#fff;background-image:linear-gradient(90deg,rgba(255,255,255,.28) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.28) 50%,transparent 50%);background-size:8px 8px}
+.f input,.f select,textarea,.chords select{border:1.2px solid var(--bar);background:#FFFEFA}
+.lab div.t{color:#B9706F}
+.row.t{background:rgba(217,163,163,.22)}
+.note{background-color:var(--honey);border:1.4px solid var(--ink);color:#fff;border-radius:9px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 2px,transparent 2px 5px)}
+.note:hover{background-color:var(--warn);border-color:var(--warn)}
+code{background:var(--berry-soft)}
+details summary{color:var(--ink);text-decoration:underline wavy var(--berry)}
+</style>
 <script>
 (function(){
 "use strict";
