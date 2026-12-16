@@ -115,12 +115,12 @@
     var ig=side&&side.querySelector('a[href*="instagram"]'),li=document.querySelector('a[href*="linkedin"]');
     var rows=[];if(em)rows.push(['Email',em,'mailto:'+em]);if(tel)rows.push(['Telephone',tel,'tel:'+tel.replace(/\s/g,'')]);if(ig)rows.push(['Instagram','@'+(ig.href.replace(/\/+$/,'').split('/').pop()),ig.href]);if(li)rows.push(['LinkedIn','Eunia Xu',li.href]);
     var arr='<svg viewBox="0 0 28 10" width="24" height="9" fill="none" stroke="currentColor"><path d="M28 5H1M5 1L1 5l4 4"/></svg>';
-    var h='<div class="zx-ab-top"><a class="zx-ab-back" href="">'+arr+'Records</a><a class="zx-ab-idx" href="main-page">Index</a><span>Zhihuan Xu · Portfolio</span></div>'+
+    var h='<div class="zx-ab-top"><a class="zx-ab-back" href="">'+arr+'Records</a><span>Zhihuan Xu · Portfolio</span></div>'+
       '<div class="zx-ab-in"><div class="zx-ab-l"><div class="zx-ab-sl"><div class="zx-ab-disc"><b></b></div>'+(src?'<img src="'+esc(src)+'" alt="Eunia">':'')+'</div>'+
       '<p class="zx-ab-k"><i></i>N° 00 · Side B</p><h1>Eunia</h1><p class="zx-ab-s">Zhihuan Xu · Designer</p>'+
       '<ol class="zx-ab-c">'+rows.map(function(r,i){return '<li><a href="'+esc(r[2])+'"'+(/^http/.test(r[2])?' target="_blank" rel="noopener"':'')+'><span>'+(i<9?'0':'')+(i+1)+'</span><em>'+r[0]+'</em><u></u><b>'+esc(r[1])+'</b></a></li>'}).join('')+'</ol></div>'+
       '<div class="zx-ab-r"><p class="zx-ab-h">Liner notes</p><h2>'+esc(hello)+'</h2>'+ps.map(function(p,i){return '<p'+(i?'':' class="lead"')+'>'+esc(p)+'</p>'}).join('')+
-      '<p class="zx-ab-end"><i></i>33⅓ RPM · 2026<i></i></p></div></div>';
+      '<p class="zx-ab-end"><i></i>33⅓ RPM · 2027<i></i></p></div></div>';
     if(!document.querySelector('link[href*="Cormorant"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=IM+Fell+English+SC&display=swap';document.head.appendChild(fl)}
     var ab=el('section','zx-ab',h);document.body.appendChild(ab);de.classList.add('zx-about');
   }
