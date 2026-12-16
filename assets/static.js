@@ -83,7 +83,7 @@
     top.setAttribute('aria-label','Back to top');top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
     document.body.appendChild(bar);document.body.appendChild(top);
     var secs=[].slice.call(document.querySelectorAll('.pp .pp-sec')).filter(function(s){return s.querySelector('.pp-h2')}),rail=null,items=[];
-    if(secs.length>1){rail=el('nav','zx-rail');
+    if(secs.length>1){rail=el('nav','zx-chap');
       secs.forEach(function(s,i){var num=s.querySelector('.pp-num'),h=s.querySelector('.pp-h2');
         var b=el('button','', '<span>'+h.innerHTML.replace(/<br[^>]*>/g,' ').replace(/<[^>]+>/g,'')+'</span><i>'+(num?num.textContent.trim():i+1)+'</i>');
         b.addEventListener('click',function(){scrollTo({top:s.getBoundingClientRect().top+scrollY-40,behavior:'smooth'})});rail.appendChild(b);items.push(b)});
@@ -159,6 +159,47 @@
     addEventListener('pagehide',function(){try{var B=real;if(!B)return;if(B.cur&&B.key)B.mem[B.key]=B.cur.currentTime;sessionStorage.setItem('zxBgmMem',JSON.stringify(B.mem))}catch(e){}});
   }catch(e){}
 
+
+  /* in-page navigation, like Cargo: swap the page content instead of reloading, so the
+     site scripts (record transitions, music, playlist) keep running across pages */
+  var SPA=!!(Document.parseHTMLUnsafe&&history.pushState&&window.fetch);window.__zxSpa=SPA;
+  var pcache={};
+  function ptext(p){return pcache[p]||(pcache[p]=fetch(p,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).catch(function(e){delete pcache[p];throw e}))}
+  function isAbout(p){return /^\/about\/?$/.test(p)}
+  function after(){
+    document.querySelectorAll('body>.zx-chap,body>.zx-prog,body>.zx-top,body>.zx-mb,body>.zx-mo,body>.zx-ha,body>.zx-pn').forEach(function(e){e.remove()});
+    document.body.style.overflow='';mob();vars();mob();here();about();all();setTimeout(all,400);
+  }
+  function go(url,push){
+    if(!SPA||isAbout(url.pathname)||isAbout(location.pathname)){location.href=url.href;return}
+    var from=location.href;
+    ptext(url.pathname).then(function(t){
+      if(push&&location.href!==from)return; /* something else already navigated */
+      var d=Document.parseHTMLUnsafe(t),nc=d.querySelector('body>.content'),oc=document.querySelector('body>.content');
+      if(!nc||!oc)throw new Error('shape');
+      var have={};document.querySelectorAll('head style,body>style').forEach(function(s){have[s.textContent]=1});
+      d.querySelectorAll('head style,body>style').forEach(function(s){if(!have[s.textContent])document.head.appendChild(document.adoptNode(s))});
+      if(push)history.pushState({zx:1},'',url.pathname.replace(/\/?$/,'/')+url.search);
+      document.title=d.title;var mobc=document.body.classList.contains('mobile');document.body.className=d.body.className;if(mobc)document.body.classList.add('mobile');
+      oc.replaceWith(document.adoptNode(nc));
+      scrollTo(0,0);after();
+    }).catch(function(){location.href=url.href});
+  }
+  if(SPA){
+    document.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      var path=e.composedPath?e.composedPath():[],a=null;for(var i=0;i<path.length;i++){if(path[i].tagName==='A'&&path[i].hasAttribute&&path[i].hasAttribute('href')){a=path[i];break}}
+      if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+      var raw=a.getAttribute('href');if(/^(mailto:|tel:|#|javascript:)/i.test(raw))return;
+      var url;try{url=new URL(a.href)}catch(x){return}
+      if(url.origin!==location.origin||/\.[a-z0-9]{2,5}$/i.test(url.pathname))return;
+      if(url.pathname===location.pathname&&url.hash)return;
+      e.preventDefault();go(url,true);
+    });
+    addEventListener('popstate',function(){go(new URL(location.href),false)});
+    /* warm the cache when the pointer rests on a link */
+    document.addEventListener('pointerover',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href);if(u.origin===location.origin&&!/\.[a-z0-9]{2,5}$/i.test(u.pathname)&&!isAbout(u.pathname))ptext(u.pathname).catch(function(){})}catch(x){}},{passive:true});
+  }
   function all(){cols();grids();wire();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
   /* simple slideshow: Cargo's gallery-slideshow shows one slide; let a click move to the next */

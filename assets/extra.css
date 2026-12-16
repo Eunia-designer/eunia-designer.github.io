@@ -16,15 +16,15 @@ html:not(.zx-th) .page.pinned:has(.zx-menu) a.zx-here{color:#000!important;font-
 .zx-top:hover{background:#fff}
 .zx-top.zx-dk{border-color:rgba(233,230,238,.3);background:rgba(11,11,13,.6);color:#E9E6EE}
 .zx-top.zx-dk:hover{background:rgba(233,230,238,.12)}
-.zx-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:440;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .4s}
-.zx-rail.on{opacity:1;pointer-events:auto}
-.zx-rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:5px 4px;font:400 11px/1 'IM Fell English SC','Cormorant Garamond',serif;letter-spacing:.14em;color:rgba(233,230,238,.38);transition:color .25s}
-.zx-rail button i{font-style:normal;min-width:26px;text-align:right}
-.zx-rail button i::after{content:"";display:inline-block;width:8px;height:1px;background:currentColor;margin-left:6px;vertical-align:middle;transition:width .25s}
-.zx-rail button span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap;text-transform:uppercase;background:rgba(11,11,13,.82);padding:5px 9px;border:1px solid rgba(233,230,238,.13)}
-.zx-rail button:hover,.zx-rail button.on{color:#E9E6EE}
-.zx-rail button.on i::after{width:16px}
-.zx-rail button:hover span{opacity:1;transform:none}
+.zx-chap{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:440;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .4s}
+.zx-chap.on{opacity:1;pointer-events:auto}
+.zx-chap button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:5px 4px;font:400 11px/1 'IM Fell English SC','Cormorant Garamond',serif;letter-spacing:.14em;color:rgba(233,230,238,.38);transition:color .25s}
+.zx-chap button i{font-style:normal;min-width:26px;text-align:right}
+.zx-chap button i::after{content:"";display:inline-block;width:8px;height:1px;background:currentColor;margin-left:6px;vertical-align:middle;transition:width .25s}
+.zx-chap button span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap;text-transform:uppercase;background:rgba(11,11,13,.82);padding:5px 9px;border:1px solid rgba(233,230,238,.13)}
+.zx-chap button:hover,.zx-chap button.on{color:#E9E6EE}
+.zx-chap button.on i::after{width:16px}
+.zx-chap button:hover span{opacity:1;transform:none}
 .zx-pn{display:flex;justify-content:space-between;gap:2rem;margin:7rem 0 4rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,.18);width:100%}
 .zx-pn a{display:flex;flex-direction:column;gap:.6rem;text-decoration:none;color:rgba(0,0,0,.82);max-width:46%}
 .zx-pn a:last-child{text-align:right;align-items:flex-end}
@@ -34,7 +34,7 @@ html:not(.zx-th) .page.pinned:has(.zx-menu) a.zx-here{color:#000!important;font-
 .zx-mb,.zx-mo{display:none}
 @media (max-width:900px){
   .page.pinned:has(.zx-menu){display:none!important}
-  .zx-rail{display:none}
+  .zx-chap{display:none}
   .zx-top{right:14px;bottom:14px}
   .zx-mb{display:flex;position:fixed;right:14px;top:12px;width:42px;height:42px;z-index:2147483200;border:1px solid rgba(128,128,128,.4);border-radius:50%;background:rgba(20,20,22,.72);backdrop-filter:blur(6px);flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer}
   .zx-mb i{display:block;width:16px;height:1px;background:#E9E6EE;transition:transform .3s,opacity .3s}
