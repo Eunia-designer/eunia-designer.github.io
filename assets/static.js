@@ -121,6 +121,7 @@
       '<ol class="zx-ab-c">'+rows.map(function(r,i){return '<li><a href="'+esc(r[2])+'"'+(/^http/.test(r[2])?' target="_blank" rel="noopener"':'')+'><span>'+(i<9?'0':'')+(i+1)+'</span><em>'+r[0]+'</em><u></u><b>'+esc(r[1])+'</b></a></li>'}).join('')+'</ol></div>'+
       '<div class="zx-ab-r"><p class="zx-ab-h">Liner notes</p><h2>'+esc(hello)+'</h2>'+ps.map(function(p,i){return '<p'+(i?'':' class="lead"')+'>'+esc(p)+'</p>'}).join('')+
       '<p class="zx-ab-end"><i></i>33⅓ RPM · 2026<i></i></p></div></div>';
+    if(!document.querySelector('link[href*="Cormorant"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=IM+Fell+English+SC&display=swap';document.head.appendChild(fl)}
     var ab=el('section','zx-ab',h);document.body.appendChild(ab);de.classList.add('zx-about');
   }
   function mnav(){
