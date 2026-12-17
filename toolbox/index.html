@@ -81,8 +81,13 @@ footer{text-align:center;color:var(--soft);font-family:"IM Fell English",serif;f
 .maptip{position:absolute;pointer-events:none;background:#fbf7ef;border:1px solid var(--ink);padding:1px 8px;font-size:13px;border-radius:2px;display:none;white-space:nowrap;z-index:2}
 .mapctl{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
 .mapctl button.b{padding:1px 10px;font-size:14px;min-width:46px}
-.mappop{position:absolute;left:14px;bottom:14px;max-width:260px;background:#fbf7ef;border:1px solid var(--ink);box-shadow:3px 3px 0 var(--line);padding:10px 26px 10px 12px;display:none;font-size:14px;line-height:1.6;z-index:2}
-.mappop img{width:100%;max-height:120px;object-fit:cover;margin-top:6px;filter:sepia(.2)}
+.mappop{position:absolute;left:14px;bottom:14px;width:300px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow:auto;background:#fbf7ef;border:1px solid var(--ink);box-shadow:3px 3px 0 var(--line);padding:10px 26px 10px 12px;display:none;font-size:14px;line-height:1.6;z-index:2}
+.mappop img{width:100%;height:170px;object-fit:cover;margin-top:6px;display:block;filter:sepia(.12)}
+.popact{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.lnk{font:inherit;font-size:12.5px;background:none;border:0;color:var(--blue);cursor:pointer;padding:0}
+.credit{display:block;font-size:11px;color:var(--soft);margin-top:2px;line-height:1.4}
+.credit a{color:var(--soft)}
+#popNote textarea{min-height:52px;font-size:13px;margin:6px 0 4px}
 .mappop .x{position:absolute;top:2px;right:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:var(--soft);margin:0 0 18px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
@@ -96,7 +101,7 @@ footer{text-align:center;color:var(--soft);font-family:"IM Fell English",serif;f
 .today .hint{background:#f1e6d4;border-left:3px solid var(--rose);padding:8px 10px;font-size:14.5px;margin:8px 0 12px}
 .today small a{color:var(--soft)}
 .stamp .fly{font:inherit;font-size:12px;background:none;border:0;color:var(--blue);cursor:pointer;padding:0;margin-top:4px}
-@media (max-width:600px){.today{grid-template-columns:1fr}.mapctl{right:9px;top:9px}.mappop{left:9px;bottom:9px;max-width:200px}}
+@media (max-width:600px){.today{grid-template-columns:1fr}.mapctl{right:9px;top:9px}.mappop{left:9px;bottom:9px;width:220px}.mappop img{height:120px}}
 </style>
 </head>
 <body>
@@ -131,7 +136,7 @@ footer{text-align:center;color:var(--soft);font-family:"IM Fell English",serif;f
     <div class="mapctl"><button class="b g" id="mIn" aria-label="放大">＋</button><button class="b g" id="mOut" aria-label="缩小">－</button><button class="b g" id="mUK">英国</button><button class="b g" id="mAll">全球</button></div>
     <div class="mappop" id="mapPop"></div>
   </div>
-  <div class="legend"><span><i style="background:#e3bdb5"></i>去过的国家</span><span><i style="background:var(--rose-d)"></i>去过的地方</span><span><i style="background:var(--slate)"></i>手账里点亮的</span><span id="mapMsg">拖动移动 · 滚轮或双击放大 · 点标记看详情</span></div>
+  <div class="legend"><span><i style="background:#e3bdb5"></i>去过的国家</span><span><i style="background:var(--rose-d)"></i>去过的地方</span><span><i style="background:var(--slate)"></i>手账里点亮的</span><span id="mapMsg">拖动移动 · 滚轮或双击放大 · 点标记看照片</span></div>
   <div class="row"><input id="tName" class="grow" placeholder="地点，比如：Bath"><input id="tDate" type="date"></div>
   <textarea id="tNote" placeholder="一句话记录：吃了什么、拍了什么、什么最难忘"></textarea>
   <div class="row" style="margin-top:8px"><button class="b g" id="tPick">📍 在地图上选位置</button><span id="tPickMsg" style="color:var(--soft);font-size:13px"></span></div>
@@ -289,10 +294,38 @@ const VISITED=[
 ];
 const ZH={"100":"保加利亚","104":"缅甸","108":"布隆迪","112":"白俄罗斯","116":"柬埔寨","120":"喀麦隆","124":"加拿大","132":"佛得角","136":"开曼群岛","140":"中非","144":"斯里兰卡","148":"乍得","152":"智利","156":"中国","158":"中国台湾","170":"哥伦比亚","174":"科摩罗","178":"刚果（布）","180":"刚果（金）","184":"库克群岛","188":"哥斯达黎加","191":"克罗地亚","192":"古巴","196":"塞浦路斯","203":"捷克","204":"贝宁","208":"丹麦","212":"多米尼克","214":"多米尼加","218":"厄瓜多尔","222":"萨尔瓦多","226":"赤道几内亚","231":"埃塞俄比亚","232":"厄立特里亚","233":"爱沙尼亚","234":"法罗群岛","238":"福克兰群岛","239":"南乔治亚和南桑威奇群岛","242":"斐济","246":"芬兰","248":"奥兰","250":"法国","258":"法属波利尼西亚","260":"法属南部领地","262":"吉布提","266":"加蓬","268":"格鲁吉亚","270":"冈比亚","275":"巴勒斯坦","276":"德国","288":"加纳","296":"基里巴斯","300":"希腊","304":"格陵兰","308":"格林纳达","316":"关岛","320":"危地马拉","324":"几内亚","328":"圭亚那","332":"海地","334":"赫德岛和麦克唐纳群岛","336":"梵蒂冈","340":"洪都拉斯","344":"中国香港","348":"匈牙利","352":"冰岛","356":"印度","360":"印尼","364":"伊朗","368":"伊拉克","372":"爱尔兰","376":"以色列","380":"意大利","384":"科特迪瓦","388":"牙买加","392":"日本","398":"哈萨克斯坦","400":"约旦","404":"肯尼亚","408":"朝鲜","410":"韩国","414":"科威特","417":"吉尔吉斯斯坦","418":"老挝","422":"黎巴嫩","426":"莱索托","428":"拉脱维亚","430":"利比里亚","434":"利比亚","438":"列支敦士登","440":"立陶宛","442":"卢森堡","446":"中国澳门","450":"马达加斯加","454":"马拉维","458":"马来西亚","462":"马尔代夫","466":"马里","470":"马耳他","478":"毛里塔尼亚","480":"毛里求斯","484":"墨西哥","492":"摩纳哥","496":"蒙古","498":"摩尔多瓦","499":"黑山","500":"蒙特塞拉特","504":"摩洛哥","508":"莫桑比克","512":"阿曼","516":"纳米比亚","520":"瑙鲁","524":"尼泊尔","528":"荷兰","531":"库拉索","533":"阿鲁巴","534":"荷属圣马丁","540":"新喀里多尼亚","548":"瓦努阿图","554":"新西兰","558":"尼加拉瓜","562":"尼日尔","566":"尼日利亚","570":"纽埃","574":"诺福克岛","578":"挪威","580":"北马里亚纳群岛","583":"密克罗尼西亚联邦","584":"马绍尔群岛","585":"帕劳","586":"巴基斯坦","591":"巴拿马","598":"巴布亚新几内亚","600":"巴拉圭","604":"秘鲁","608":"菲律宾","612":"皮特凯恩群岛","616":"波兰","620":"葡萄牙","624":"几内亚比绍","626":"东帝汶","630":"波多黎各","634":"卡塔尔","642":"罗马尼亚","643":"俄罗斯","646":"卢旺达","652":"圣巴泰勒米","654":"圣赫勒拿、阿森松和特里斯坦-达库尼亚","659":"圣基茨和尼维斯","660":"安圭拉","662":"圣卢西亚","663":"法属圣马丁","666":"圣皮埃尔和密克隆","670":"圣文森特和格林纳丁斯","674":"圣马力诺","678":"圣多美和普林西比","682":"沙特阿拉伯","686":"塞内加尔","688":"塞尔维亚","690":"塞舌尔","694":"塞拉利昂","702":"新加坡","703":"斯洛伐克","704":"越南","705":"斯洛文尼亚","706":"索马里","710":"南非","716":"津巴布韦","724":"西班牙","728":"南苏丹","729":"苏丹","732":"阿拉伯撒哈拉民主共和国","740":"苏里南","748":"斯威士兰","752":"瑞典","756":"瑞士","760":"叙利亚","762":"塔吉克斯坦","764":"泰国","768":"多哥","776":"汤加","780":"特立尼达和多巴哥","784":"阿联酋","788":"突尼斯","792":"土耳其","795":"土库曼斯坦","796":"特克斯和凯科斯群岛","800":"乌干达","804":"乌克兰","807":"北马其顿","818":"埃及","826":"英国","831":"根西","832":"泽西","833":"马恩岛","834":"坦桑尼亚","840":"美国","850":"美属维尔京群岛","854":"布基纳法索","858":"乌拉圭","860":"乌兹别克斯坦","862":"委内瑞拉","876":"瓦利斯和富图纳","882":"萨摩亚","887":"也门","894":"赞比亚","016":"美属萨摩亚","086":"英属印度洋领地","060":"百慕大","092":"英属维尔京群岛","090":"所罗门群岛","096":"文莱","076":"巴西","072":"博茨瓦纳","070":"波黑","068":"玻利维亚","064":"不丹","084":"伯利兹","056":"比利时","052":"巴巴多斯","050":"孟加拉国","048":"巴林","044":"巴哈马","031":"阿塞拜疆","040":"奥地利","036":"澳大利亚","051":"亚美尼亚","032":"阿根廷","028":"安提瓜和巴布达","024":"安哥拉","020":"安道尔","012":"阿尔及利亚","008":"阿尔巴尼亚","004":"阿富汗","010":"南极洲"};
 var M={ready:false,k:1,picking:false,pick:null};
+/* 地图弹窗里的照片：先用维基百科上的代表照片，换成自己的照片后就显示自己的 */
+const WIKI_T={"东京": "Tokyo Tower", "涩谷": "Shibuya Crossing", "原宿": "Takeshita Street", "银座": "Ginza", "横滨": "Minato Mirai 21", "轻井泽": "Karuizawa, Nagano", "青森": "Aomori Nebuta Matsuri", "多伦多": "CN Tower", "蒙特利尔": "Notre-Dame Basilica (Montreal)", "Oakville": "Oakville, Ontario", "伦敦": "Tower Bridge", "约克": "York Minster", "布莱顿": "Brighton Palace Pier", "邱园": "Kew Gardens", "牛津街天使灯": "Oxford Street", "圣保罗大教堂": "St Paul's Cathedral", "Camden Lock": "Camden Market", "贝克街": "Sherlock Holmes Museum", "大英博物馆": "British Museum", "格拉斯哥": "Glasgow", "卢斯小镇": "Luss", "罗蒙湖": "Loch Lomond", "格兰科峡谷": "Glen Coe", "本尼维斯山": "Ben Nevis", "格兰芬南铁路高架桥": "Glenfinnan Viaduct", "因弗内斯": "Inverness", "爱伦多纳城堡（水中城堡）": "Eilean Donan", "天空岛跨海大桥": "Skye Bridge", "波特里小镇": "Portree", "斯托老人山": "The Storr", "裙岩瀑布": "Kilt Rock", "力特瀑布": "Lealt Falls", "奎雷英山口": "Quiraing", "内斯塔角灯塔": "Neist Point", "奥古斯堡": "Fort Augustus", "皮特洛赫里": "Pitlochry", "凯恩戈姆斯国家公园": "Cairngorms National Park", "福斯铁桥": "Forth Bridge", "爱丁堡": "Edinburgh Castle", "南京": "Sun Yat-sen Mausoleum", "苏州": "Humble Administrator's Garden", "上海": "The Bund", "杭州": "West Lake", "无锡": "Lake Tai", "周庄": "Zhouzhuang", "哈尔滨": "Harbin International Ice and Snow Sculpture Festival", "长白山": "Heaven Lake", "兰州": "Zhongshan Bridge (Lanzhou)", "敦煌莫高窟": "Mogao Caves", "海南": "Sanya"};
+var PM=S.get('placeMine',{}),WIKI={};
+async function wikiPic(t){
+  if(t in WIKI)return WIKI[t];
+  try{
+    const base='https://en.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query';
+    const a=await (await fetch(base+'&prop=pageimages&piprop=name&redirects=1&titles='+encodeURIComponent(t))).json();
+    const pg=a.query&&a.query.pages&&a.query.pages[0];const name=pg&&pg.pageimage;
+    if(!name)return WIKI[t]=null;
+    const b=await (await fetch(base+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&titles='+encodeURIComponent('File:'+name))).json();
+    const ii=b.query.pages[0].imageinfo[0],m=ii.extmetadata||{};
+    if(m.NonFree&&m.NonFree.value)return WIKI[t]=null;
+    const txt=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.replace(/\s+/g,' ').trim();
+    return WIKI[t]={src:ii.thumburl||ii.url,page:ii.descriptionurl,artist:txt(m.Artist&&m.Artist.value).slice(0,60),license:txt(m.LicenseShortName&&m.LicenseShortName.value)};
+  }catch(e){return WIKI[t]=null}
+}
 function allPlaces(){return VISITED.map(p=>({...p,kind:'seen'})).concat(trips.filter(t=>t.lat!=null).map(t=>({...t,kind:'mine'})))}
 function showTip(ev,text){const r=$('mapWrap').getBoundingClientRect(),tip=$('mapTip');tip.textContent=text;tip.style.display='block';tip.style.left=Math.min(ev.clientX-r.left+12,r.width-tip.offsetWidth-6)+'px';tip.style.top=(ev.clientY-r.top+14)+'px'}
 function hideTip(){$('mapTip').style.display='none'}
-function showPop(d){const p=$('mapPop');p.innerHTML=`<button class="x" id="popX" aria-label="关闭">✕</button><b>📍 ${esc(d.name)}</b>${d.date?`<br><small style="color:var(--soft)">${esc(d.date)}</small>`:''}${d.note?`<div>${esc(d.note)}</div>`:''}${d.img?`<img src="${d.img}" alt="">`:''}`;p.style.display='block';$('popX').onclick=()=>p.style.display='none'}
+function showPop(d){
+  const p=$('mapPop'),mine=PM[d.name]||{},img=mine.img||d.img,note=mine.note!=null?mine.note:(d.note||''),tok=M.popTok=(M.popTok||0)+1;
+  p.innerHTML=`<button class="x" id="popX" aria-label="关闭">✕</button><b>📍 ${esc(d.name)}</b>${d.date?`<br><small style="color:var(--soft)">${esc(d.date)}</small>`:''}${note?`<div>${esc(note)}</div>`:''}<div id="popImg">${img?`<img src="${img}" alt="${esc(d.name)}">`:(WIKI_T[d.name]?'<small style="color:var(--soft)">正在找图…</small>':'')}</div><div class="popact"><label class="lnk">📷 换成我的照片<input type="file" accept="image/*" id="popFile" hidden></label>${mine.img?'<button class="lnk" id="popReset">用回原来的图</button>':''}<button class="lnk" id="popEdit">✎ 写一句</button></div><div id="popNote" hidden><textarea id="popTxt" placeholder="写一句这次旅行：和谁去的、吃了什么、最难忘的是什么">${esc(note)}</textarea><button class="b g" id="popSave">保存</button></div>`;
+  p.style.display='block';
+  const save=m=>{PM[d.name]=m;S.set('placeMine',PM);showPop(d)};
+  $('popX').onclick=()=>p.style.display='none';
+  $('popFile').onchange=async e=>{const im=await shrink(e.target.files[0]);if(im)save({...(PM[d.name]||{}),img:im})};
+  if($('popReset'))$('popReset').onclick=()=>{const m={...(PM[d.name]||{})};delete m.img;save(m)};
+  $('popEdit').onclick=()=>{$('popNote').hidden=false;$('popTxt').focus()};
+  $('popSave').onclick=()=>save({...(PM[d.name]||{}),note:$('popTxt').value.trim()});
+  if(!img&&WIKI_T[d.name])wikiPic(WIKI_T[d.name]).then(w=>{const box=$('popImg');if(M.popTok!==tok||!box)return;box.innerHTML=w?`<img src="${esc(w.src)}" alt="${esc(d.name)}"><small class="credit"><a href="${esc(w.page)}" target="_blank" rel="noopener">照片来源</a>${w.artist?' · '+esc(w.artist):''}${w.license?' · '+esc(w.license):''}</small>`:'<small style="color:var(--soft)">暂时没找到图，可以换成自己的照片</small>'});
+}
 function pinR(d){return (d.kind==='temp'?7:5.5)/M.k}
 function flyTo(lng,lat,k){if(!M.ready||!M.svg)return;const [x,y]=M.proj([lng,lat]);M.svg.transition().duration(700).call(M.zoom.transform,d3.zoomIdentity.translate(480-k*x,250-k*y).scale(k))}
 function drawPins(){
