@@ -35,7 +35,8 @@
   wire(); addEventListener('DOMContentLoaded',wire); addEventListener('load',wire);
 
   var dark=function(){return de.classList.contains('zx-th')||!!document.querySelector('.pp,.zx-nw,.zx-records')};
-  var purl=function(){try{return decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,''))}catch(e){return ''}};
+  /* pretty addresses -> the ids the page code uses */
+  var RSLUG={"the-mist": "庄园游戏", "non-standard-output": "非标准", "heirloom": "doll-house", "the-final-defence": "the-final-deffence", "touching-paradise": "immersive-mr", "embodied-cognition": "a3-new", "sketch-a-room": "a4", "block-sketch": "final", "cats-in-a-restaurant": "100", "reclaiming-st-james-avenue": "200", "urban-courtyard": "361", "resettlement": "465", "reawakening-the-drowned-senses": "467", "digital-sketches": "sketches", "preview": "ucl-cva-content-page"};var purl=function(){try{var p=decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,''));return RSLUG[p]||p}catch(e){return ''}};
   function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 
   /* mobile: Cargo's own mobile layout class + base size */
@@ -146,7 +147,7 @@
     var w=(W-gw*(n-1))/n;its.forEach(function(m){if(!m.__zg){var s=getComputedStyle(m);m.__zg=[parseFloat(s.getPropertyValue('--grid-width'))||0,parseFloat(s.getPropertyValue('--frame-padding'))||0]}
       if(!m.__zg[0])return;var k=w/m.__zg[0];m.style.setProperty('--grid-width',w.toFixed(2)+'px');if(m.__zg[1])m.style.setProperty('--frame-padding',(m.__zg[1]*k).toFixed(2)+'px')})})}
   addEventListener('resize',grids);
-  addEventListener('DOMContentLoaded',function(){setTimeout(function(){de.classList.remove('zx-txin')},50);if(purl()===''){var l=document.createElement('link');l.rel='prefetch';l.href='ucl-cva-content-page';document.head.appendChild(l)}});
+  addEventListener('DOMContentLoaded',function(){setTimeout(function(){de.classList.remove('zx-txin')},50);if(purl()===''){var l=document.createElement('link');l.rel='prefetch';l.href='preview';document.head.appendChild(l)}});
   function mnav(){
     if(document.querySelector('.zx-mb'))return;var menu=document.querySelector('.zx-menu details');if(!menu)return;
     var btn=el('button','zx-mb','<i></i><i></i><i></i>');btn.setAttribute('aria-label','Menu');
