@@ -507,7 +507,7 @@
   function srLayout(){if(purl()!=='467')return;var a=lastMi('36461733'),b=lastMi('49894821'),c=lastMi('81419685');if(!a||!b||!c)return;var g=a.parentElement;if(!g||g!==b.parentElement||g.__zxsr)return;g.__zxsr=1;
     function set(m,w,x,y){m.style.width=w+'px';m.style.maxWidth=w+'px';m.style.setProperty('--base-translate','translate('+x+'px, '+y+'px)')}
     function hs(L,W){set(a,L,0,0);set(b,W-L,L,0);set(c,W-L,L,0);return [a.offsetHeight,b.offsetHeight,c.offsetHeight]}
-    function fit(){if(innerWidth<=700){[a,b,c].forEach(function(m){m.style.width='';m.style.maxWidth='';m.style.removeProperty('--base-translate')});g.style.height='';return}var W=g.clientWidth;if(!W)return;
+    function fit(){var W=g.clientWidth;if(!W)return;if(innerWidth<=700){var y=0;[a,b,c].forEach(function(m){set(m,W,0,y);y+=m.offsetHeight+10});g.style.height=y+'px';dispatchEvent(new Event('scroll'));return}
       var L1=W*.45,L2=W*.55,p=hs(L1,W),q=hs(L2,W);var f1=p[0]-p[1]-p[2],f2=q[0]-q[1]-q[2];var L=f2===f1?W*.5:L1+(0-f1)*(L2-L1)/(f2-f1);L=Math.max(W*.3,Math.min(W*.7,L));var r=hs(L,W);set(c,W-L,L,r[1]);g.style.height=Math.max(r[0],r[1]+r[2])+'px';dispatchEvent(new Event('scroll'))}
     fit();setTimeout(fit,600);setTimeout(fit,2000);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,150)})}
   /* model photos: justified rows that fill the width, no white gaps */
