@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>云朵邮局</title>
-<link rel="icon" type="image/png" href="art/dog-brown-s.png">
+<link rel="icon" type="image/png" href="art/dog-sit-s.png">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@ section{display:none;position:relative;background:var(--card);border-radius:28px
 section.on{display:block}
 section::before{content:"";position:absolute;inset:0;border:2.5px solid #eadccc;border-radius:28px;filter:url(#crayon);pointer-events:none}
 section::after{content:"";position:absolute;top:-34px;right:12px;width:84px;height:84px;background:center/contain no-repeat;pointer-events:none}
-#note::after{background-image:url(art/dog-sit-s.png)}
+#note::after{background-image:url(art/dog-brown-s.png)}
 #habit::after{background-image:url(art/dog-yellow-s.png)}
 #trip::after{background-image:url(art/dog-crawl-s.png)}
 #sketch::after{background-image:url(art/dog-bone-s.png)}
@@ -62,7 +62,22 @@ li.item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:2
 li.item span.t{flex:1;word-break:break-word}
 li.done span.t{text-decoration:line-through;color:var(--soft)}
 input[type=checkbox]{width:19px;height:19px;accent-color:var(--pink-d)}
-.garden{border-radius:22px;padding:18px;font-size:27px;min-height:116px;line-height:1.55;margin-bottom:16px;text-align:center;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20fill%3D%27%23fff7f8%27%2F%3E%3Crect%20width%3D%2712%27%20height%3D%2724%27%20fill%3D%27%23f9d9e1%27%20opacity%3D%27.55%27%2F%3E%3Crect%20width%3D%2724%27%20height%3D%2712%27%20fill%3D%27%23f9d9e1%27%20opacity%3D%27.55%27%2F%3E%3C%2Fsvg%3E");box-shadow:inset 0 0 0 2px #f6dbe2}
+.garden{position:relative;border-radius:22px;padding:14px 10px 8px;min-height:120px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 2px;background:linear-gradient(180deg,#eaf3fd 0%,#f7f9fe 62%,#fdf0f4 100%);box-shadow:inset 0 0 0 2px #e2ecf8}
+.garden::before{content:"☁";position:absolute;left:16px;top:6px;color:#fff;font-size:34px;text-shadow:0 0 1px #cfe0f3}
+.garden::after{content:"☁";position:absolute;right:22px;top:14px;color:#fff;font-size:24px;text-shadow:0 0 1px #cfe0f3}
+.pup{position:relative;display:inline-block;width:64px;height:64px;cursor:pointer;transform-origin:50% 100%;animation:pbob 2.6s ease-in-out infinite;animation-delay:var(--d,0s);z-index:1}
+.pup img{width:100%;height:100%;display:block;pointer-events:none}
+.pup img.flip{transform:scaleX(-1)}
+@keyframes pbob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3px) rotate(4deg)}}
+.pup.new{animation:pin .9s cubic-bezier(.3,1.6,.5,1) both,pbob 2.6s ease-in-out .9s infinite}
+@keyframes pin{0%{transform:translateY(-70px) scale(.3);opacity:0}60%{transform:translateY(4px) scale(1.1);opacity:1}100%{transform:none;opacity:1}}
+.pup.jump{animation:pjump .6s ease-out}
+@keyframes pjump{40%{transform:translateY(-24px) rotate(-8deg)}70%{transform:translateY(2px) scale(1.05,.95)}}
+.pup .hrt{position:absolute;left:50%;top:-4px;color:var(--pink-d);font-size:18px;pointer-events:none;animation:hrt 1s ease-out forwards}
+@keyframes hrt{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-34px);opacity:0}}
+.yempty{margin:auto;color:var(--soft);font-size:15px;z-index:1}
+.more{align-self:center;margin-left:6px;font-size:13px;color:var(--soft);z-index:1}
+@media (max-width:600px){.pup{width:52px;height:52px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:14px}
 .stamp{background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 10px 12px;position:relative}
 .stamp img{width:100%;height:112px;object-fit:cover;display:block;margin-bottom:8px;border-radius:14px}
@@ -121,7 +136,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 <header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
 <filter id="fuzz" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs></svg>
-<img class="mascot" src="art/dog-brown.png" alt="抱着小熊玩偶的棕色小狗" width="160" height="160">
+<img class="mascot" src="art/dog-sit.png" alt="戴着小厨师帽的白色小狗" width="160" height="160">
 <h1><span class="spark">✦</span>云朵邮局<span class="spark p">✦</span></h1>
 <p class="sub">little steps, soft days</p>
 <div class="rule">♡</div>
@@ -137,7 +152,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 </section>
 
 <section id="habit">
-  <h2>小熊小兔打卡</h2><p class="tip">每完成一件事，小屋的花园里就多一样东西。</p>
+  <h2>汪汪打卡</h2><p class="tip">每做完一件事，就有一只小狗跑过来陪你。点点小狗，它会跳一下。</p>
   <div class="garden" id="garden"></div>
   <ul id="hList"></ul>
   <div class="row" style="margin-top:12px"><input id="hIn" class="grow" placeholder="添加一个习惯，比如：画速写"><button class="b" id="hAdd">添加</button></div>
@@ -236,12 +251,19 @@ nRender();
 
 /* 打卡 */
 let habits=S.get('habits',['喝水','画速写','整理房间']),hlog=S.get('hlog',{});
-const GITEMS=['🫐','🌷','🍰','🎀','🧁','☁️','🍓','🍪','🌼','🥛','🔔','💐','🧸','⭐','🍮','🫖'];
+const PUPS=['sit','yellow','crawl','bone','brown'];let hPrev=null;
+function drawYard(total){const show=Math.min(total,24);let h='';
+  if(!total)h='<p class="yempty">打一个卡，第一只小狗就会跑过来 ♡</p>';
+  for(let i=0;i<show;i++){const isNew=hPrev!==null&&total>hPrev&&i===show-1;
+    h+=`<span class="pup${isNew?' new':''}" style="--d:${((i*0.53)%2.6).toFixed(2)}s"><img src="art/dog-${PUPS[i%PUPS.length]}-s.png" alt="小狗"${(i%3===1)?' class="flip"':''}></span>`}
+  if(total>show)h+=`<span class="more">还有 ${total-show} 只在睡觉 💤</span>`;
+  $('garden').innerHTML=h;hPrev=total}
+$('garden').onclick=e=>{const p=e.target.closest('.pup');if(!p)return;p.classList.remove('jump','new');void p.offsetWidth;p.classList.add('jump');
+  const t=document.createElement('span');t.className='hrt';t.textContent='♡';p.appendChild(t);setTimeout(()=>{t.remove();p.classList.remove('jump')},1000)};
 function hRender(){const d=today(),done=hlog[d]||[];
   $('hList').innerHTML=habits.map((h,i)=>`<li class="item ${done.includes(h)?'done':''}"><input type="checkbox" ${done.includes(h)?'checked':''} data-i="${i}"><span class="t">${esc(h)}</span><button class="x" data-d="${i}">✕</button></li>`).join('');
   const total=Object.values(hlog).reduce((a,b)=>a+b.length,0);
-  let g='🧸🐰🏠 ';for(let i=0;i<Math.min(total,120);i++)g+=GITEMS[i%GITEMS.length];
-  $('garden').textContent=g;
+  drawYard(total);
   const days=Object.keys(hlog).filter(k=>hlog[k].length).length;
   $('hStat').textContent=`今天完成 ${done.length}/${habits.length} · 累计 ${total} 次 · 打卡 ${days} 天`;
   S.set('habits',habits);S.set('hlog',hlog)}
