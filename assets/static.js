@@ -222,7 +222,7 @@
   function mmss(t){t=Math.round(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 
   /* 1 · drag to compare: sketch -> final */
-  var BA=[['25771685','94153125'],['78726309','14952357'],/*train*/['20896421','96203173'],/*cups*/['16017317','25568933']];
+  var BA=[];
   function dims(m){var e=m.shadowRoot&&m.shadowRoot.querySelector('video,img[width]');var w=e&&+e.getAttribute('width'),h=e&&+e.getAttribute('height');return w&&h?[w,h]:[16,9]}
   function labs(a,b){var x=capOf(a).split('·'),y=capOf(b).split('·'),p=function(s){return (s||'').replace(/^\s*My /,'').trim()};var A=p(x[0]),B=p(y[0]);if(A===B&&x[1]&&y[1]){A=p(x[1]);B=p(y[1])}return[A||'Before',B||'After']}
   function sliders(){BA.forEach(function(p){var a=mi(p[0]),b=mi(p[1]);if(!a||!b||b.__zxba)return;var A=msrc(a),B=msrc(b);if(!A||!B)return;b.__zxba=1;
