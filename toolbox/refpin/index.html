@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>找参考 · 小熊小兔工具箱</title>
+<style>
+:root{--paper:#ede3d2;--card:#f7f0e3;--ink:#4a3b33;--soft:#8c7a6b;--line:#d6c7b0;--rose-d:#a6716b;--slate:#4c5672;--brass:#a88a52}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;line-height:1.75;padding:20px}
+.card{max-width:460px;width:100%;background:var(--card);border:1px solid var(--ink);box-shadow:0 0 0 5px var(--brass),0 0 0 6px var(--ink),0 12px 30px rgba(60,40,30,.25);padding:28px 26px 22px;text-align:center}
+h1{margin:0;font-size:24px;letter-spacing:6px}
+.sub{color:var(--soft);font-size:14px;margin:2px 0 18px}
+a.open{display:inline-block;background:var(--slate);color:#f4ead6;text-decoration:none;font-size:17px;padding:10px 26px;border:1px solid var(--ink);box-shadow:3px 3px 0 var(--brass)}
+a.open:hover{filter:brightness(1.1)}
+#st{margin:14px 0 0;font-size:14px;color:var(--rose-d)}
+details{margin-top:18px;text-align:left;font-size:13.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--ink)}
+ol{padding-left:20px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔍 找参考</h1>
+  <p class="sub">搜图、钉图，浮在画画软件最前面的参考小窗</p>
+  <a class="open" id="open" href="refpin://open">打开找参考小窗</a>
+  <p id="st">正在叫出小窗…弹出“要打开 RefPin 吗”就点「打开」</p>
+  <details>
+    <summary>小窗没出来？</summary>
+    <ol>
+      <li>先在电脑上找到 RefPin 文件夹，双击一次 <b>RefPin.exe</b>（第一次用、或者挪过文件夹位置时都要这样）。</li>
+      <li>回到这里点上面的「打开找参考小窗」。</li>
+      <li>浏览器问“要打开 RefPin 吗”时，勾上「始终允许」，以后就一点即开。</li>
+    </ol>
+  </details>
+</div>
+<script>
+  var q = new URLSearchParams(location.search).get('q');
+  var url = q ? 'refpin://search?q=' + encodeURIComponent(q) : 'refpin://open';
+  document.getElementById('open').href = url;
+  setTimeout(function () { location.href = url; }, 150);
+  setTimeout(function () { document.getElementById('st').textContent = '小窗出来了就可以关掉这个页面啦'; }, 2500);
+</script>
+</body>
+</html>
