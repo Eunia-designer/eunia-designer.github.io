@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小熊小兔工具箱</title>
+<title>云朵邮局</title>
+<link rel="icon" type="image/png" href="art/dog-brown-s.png">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,8 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:"LXGW WenKai Screen","Fredoka","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2726%27%20height%3D%2726%27%3E%3Ccircle%20cx%3D%274%27%20cy%3D%274%27%20r%3D%271.6%27%20fill%3D%27%23e3d6c6%27%2F%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2717%27%20r%3D%271.6%27%20fill%3D%27%23e3d6c6%27%2F%3E%3C%2Fsvg%3E")}
 header{text-align:center;padding:26px 14px 0;position:relative}
-.mascot{display:block;margin:0 auto -4px;width:150px;height:auto}
+.mascot{display:block;margin:0 auto -6px;width:160px;height:160px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
 h1{margin:4px 0 0;font-size:30px;font-weight:700;letter-spacing:4px;color:var(--ink)}
 h1 .spark{color:var(--blue-d);font-size:20px;vertical-align:4px;margin:0 6px}
 h1 .spark.p{color:var(--pink-d)}
@@ -26,11 +28,21 @@ nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 12px
 nav button{font-family:inherit;font-size:15px;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:5px 16px;cursor:pointer;transition:transform .15s}
 nav button:hover{transform:translateY(-1px);border-color:var(--pink)}
 nav button.on{background:var(--pink);border-color:var(--pink);color:#fff}
-main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+main{max-width:760px;margin:0 auto;padding:30px 16px 40px}
 section{display:none;position:relative;background:var(--card);border-radius:28px;padding:28px 26px 26px;box-shadow:0 6px 24px rgba(199,169,144,.18)}
 section.on{display:block}
 section::before{content:"";position:absolute;inset:0;border:2.5px solid #eadccc;border-radius:28px;filter:url(#crayon);pointer-events:none}
-section::after{content:"✦  +";position:absolute;top:12px;right:20px;color:var(--blue-d);font-size:15px;letter-spacing:4px;opacity:.8}
+section::after{content:"";position:absolute;top:-34px;right:12px;width:84px;height:84px;background:center/contain no-repeat;pointer-events:none}
+#note::after{background-image:url(art/dog-sit-s.png)}
+#habit::after{background-image:url(art/dog-yellow-s.png)}
+#trip::after{background-image:url(art/dog-crawl-s.png)}
+#sketch::after{background-image:url(art/dog-bone-s.png)}
+#cards::after{background-image:url(art/dog-sit-s.png);transform:scaleX(-1)}
+#talk::after{background-image:url(art/dog-yellow-s.png);transform:scaleX(-1)}
+.pups{display:flex;justify-content:center;gap:4px;margin:0 0 4px}
+.pups img{width:54px;height:54px}
+footer .credit{font-family:inherit;font-size:11px;margin-top:4px}
+@media (max-width:600px){section::after{width:64px;height:64px;top:-26px;right:6px}}
 h2{margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:3px;text-align:center}
 h2::before{content:"♡ ";color:var(--pink-d)}
 .tip{color:var(--soft);font-size:14px;margin:0 0 18px;text-align:center}
@@ -107,28 +119,10 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 </head>
 <body>
 <header>
-<svg class="mascot" viewBox="0 0 220 120" role="img" aria-label="毛茸茸的小熊和小兔">
-<defs><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
-<filter id="fuzz" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
-<g filter="url(#fuzz)">
-<ellipse cx="62" cy="22" rx="9" ry="26" fill="#fffaf4" stroke="#8d7a70" stroke-width="2.4" transform="rotate(-8 62 22)"/>
-<ellipse cx="88" cy="22" rx="9" ry="26" fill="#fffaf4" stroke="#8d7a70" stroke-width="2.4" transform="rotate(9 88 22)"/>
-<ellipse cx="62" cy="24" rx="3.5" ry="16" fill="#f6c6d2" transform="rotate(-8 62 24)"/>
-<ellipse cx="88" cy="24" rx="3.5" ry="16" fill="#f6c6d2" transform="rotate(9 88 24)"/>
-<ellipse cx="75" cy="72" rx="34" ry="30" fill="#fffaf4" stroke="#8d7a70" stroke-width="2.4"/>
-<circle cx="132" cy="44" r="11" fill="#c9a688" stroke="#7d6556" stroke-width="2.4"/><circle cx="174" cy="44" r="11" fill="#c9a688" stroke="#7d6556" stroke-width="2.4"/>
-<ellipse cx="153" cy="74" rx="34" ry="30" fill="#d6b597" stroke="#7d6556" stroke-width="2.4"/>
-<ellipse cx="153" cy="84" rx="13" ry="10" fill="#f3e4d4"/>
-</g>
-<g fill="#4e3d35"><ellipse cx="63" cy="72" rx="3" ry="4"/><ellipse cx="87" cy="72" rx="3" ry="4"/><ellipse cx="75" cy="81" rx="3" ry="2"/>
-<ellipse cx="142" cy="73" rx="3" ry="4"/><ellipse cx="164" cy="73" rx="3" ry="4"/><ellipse cx="153" cy="81" rx="3.4" ry="2.4"/></g>
-<g fill="#f3b3c3" opacity=".7"><ellipse cx="55" cy="83" rx="6" ry="3.5"/><ellipse cx="95" cy="83" rx="6" ry="3.5"/><ellipse cx="134" cy="85" rx="6" ry="3.5"/><ellipse cx="172" cy="85" rx="6" ry="3.5"/></g>
-<path d="M140 30 l8 -14 l6 14" fill="#bcd3ee" stroke="#7f9fc8" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="148" cy="14" r="3" fill="#f3b3c3"/>
-<g stroke="#7f9fc8" stroke-width="2" stroke-linecap="round" fill="none"><path d="M18 30 l0 12 M12 36 l12 0"/><path d="M200 70 l0 10 M195 75 l10 0"/></g>
-<g stroke="#e58fa6" stroke-width="2" stroke-linecap="round" fill="none"><path d="M196 22 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z"/><path d="M24 92 l0 8 M20 96 l8 0"/></g>
-</svg>
-<h1><span class="spark">✦</span>小熊小兔工具箱<span class="spark p">✦</span></h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<filter id="fuzz" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs></svg>
+<img class="mascot" src="art/dog-brown.png" alt="抱着小熊玩偶的棕色小狗" width="160" height="160">
+<h1><span class="spark">✦</span>云朵邮局<span class="spark p">✦</span></h1>
 <p class="sub">little steps, soft days</p>
 <div class="rule">♡</div>
 </header>
@@ -200,7 +194,11 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 </section>
 
 </main>
-<footer>+ good night, little bear &amp; bunny +</footer>
+<footer>
+<div class="pups" aria-hidden="true"><img src="art/dog-sit-s.png" alt=""><img src="art/dog-bone-s.png" alt=""><img src="art/dog-yellow-s.png" alt=""><img src="art/dog-crawl-s.png" alt=""></div>
+☁ 云朵邮局 · 每天寄一点小心情 ☁
+<span class="credit">小狗插画来自小红书画师（小红书号 5340018472）</span>
+</footer>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
 <script>
