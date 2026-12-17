@@ -249,17 +249,17 @@ const VISITED=[
   {name:'轻井泽',lat:36.3484,lng:138.597},
   {name:'青森',lat:40.8222,lng:140.7474},
   {name:'多伦多',lat:43.6532,lng:-79.3832},
-  {name:'蒙特利尔',lat:45.5019,lng:-73.5674},
+  {name:'蒙特利尔',lat:45.5019,lng:-73.5674,img:'photos/montreal.jpg',own:1},
   {name:'Oakville',lat:43.4675,lng:-79.6877},
   {name:'伦敦',lat:51.5074,lng:-0.1278},
   {name:'约克',lat:53.959,lng:-1.0815},
-  {name:'布莱顿',lat:50.8225,lng:-0.1372},
+  {name:'布莱顿',lat:50.8225,lng:-0.1372,img:'photos/brighton.jpg',own:1},
   {name:'邱园',lat:51.4787,lng:-0.2956},
   {name:'牛津街天使灯',lat:51.5152,lng:-0.1418},
   {name:'圣保罗大教堂',lat:51.5138,lng:-0.0984},
   {name:'Camden Lock',lat:51.5414,lng:-0.1466},
   {name:'贝克街',lat:51.5226,lng:-0.1571},
-  {name:'大英博物馆',lat:51.5194,lng:-0.127},
+  {name:'大英博物馆',lat:51.5194,lng:-0.127,img:'photos/british-museum.jpg',own:1},
   {name:'格拉斯哥',lat:55.8642,lng:-4.2518,note:'苏格兰高地 · 第一天 · 出发',route:'苏格兰高地'},
   {name:'卢斯小镇',lat:56.101,lng:-4.638,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
   {name:'罗蒙湖',lat:56.15,lng:-4.62,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
@@ -280,10 +280,10 @@ const VISITED=[
   {name:'凯恩戈姆斯国家公园',lat:57.08,lng:-3.67,note:'苏格兰高地 · 第三天',route:'苏格兰高地'},
   {name:'福斯铁桥',lat:56.0006,lng:-3.3884,note:'苏格兰高地 · 第三天 · 世界上第一座钢铁桥',route:'苏格兰高地'},
   {name:'爱丁堡',lat:55.9533,lng:-3.1883,note:'苏格兰高地 · 第三天 · 终点',route:'苏格兰高地'},
-  {name:'南京',lat:32.0603,lng:118.7969},
+  {name:'南京',lat:32.0603,lng:118.7969,img:'photos/nanjing.jpg',own:1},
   {name:'苏州',lat:31.2989,lng:120.5853},
   {name:'上海',lat:31.2304,lng:121.4737},
-  {name:'杭州',lat:30.2741,lng:120.1551},
+  {name:'杭州',lat:30.2741,lng:120.1551,img:'photos/hangzhou.jpg',own:1},
   {name:'无锡',lat:31.4912,lng:120.3119},
   {name:'周庄',lat:31.1166,lng:120.8456},
   {name:'哈尔滨',lat:45.8038,lng:126.535},
@@ -319,7 +319,7 @@ function showTip(ev,text){const r=$('mapWrap').getBoundingClientRect(),tip=$('ma
 function hideTip(){$('mapTip').style.display='none'}
 function showPop(d){
   const p=$('mapPop'),mine=PM[d.name]||{},img=mine.img||d.img,note=mine.note!=null?mine.note:(d.note||''),tok=M.popTok=(M.popTok||0)+1;
-  p.innerHTML=`<button class="x" id="popX" aria-label="关闭">✕</button><b>📍 ${esc(d.name)}</b>${d.date?`<br><small style="color:var(--soft)">${esc(d.date)}</small>`:''}${note?`<div>${esc(note)}</div>`:''}<div id="popImg">${img?`<img src="${img}" alt="${esc(d.name)}">`:(WIKI_T[d.name]?'<small style="color:var(--soft)">正在找图…</small>':'')}</div><div class="popact"><label class="lnk">📷 换成我的照片<input type="file" accept="image/*" id="popFile" hidden></label>${mine.img?'<button class="lnk" id="popReset">用回原来的图</button>':''}<button class="lnk" id="popEdit">✎ 写一句</button></div><div id="popNote" hidden><textarea id="popTxt" placeholder="写一句这次旅行：和谁去的、吃了什么、最难忘的是什么">${esc(note)}</textarea><button class="b g" id="popSave">保存</button></div>`;
+  p.innerHTML=`<button class="x" id="popX" aria-label="关闭">✕</button><b>📍 ${esc(d.name)}</b>${d.date?`<br><small style="color:var(--soft)">${esc(d.date)}</small>`:''}${note?`<div>${esc(note)}</div>`:''}<div id="popImg">${img?`<img src="${img}" alt="${esc(d.name)}">${d.own&&!mine.img?'<small class="credit">📷 我拍的</small>':''}`:(WIKI_T[d.name]?'<small style="color:var(--soft)">正在找图…</small>':'')}</div><div class="popact"><label class="lnk">📷 换成我的照片<input type="file" accept="image/*" id="popFile" hidden></label>${mine.img?'<button class="lnk" id="popReset">用回原来的图</button>':''}<button class="lnk" id="popEdit">✎ 写一句</button></div><div id="popNote" hidden><textarea id="popTxt" placeholder="写一句这次旅行：和谁去的、吃了什么、最难忘的是什么">${esc(note)}</textarea><button class="b g" id="popSave">保存</button></div>`;
   p.style.display='block';
   const save=m=>{PM[d.name]=m;S.set('placeMine',PM);showPop(d)};
   $('popX').onclick=()=>p.style.display='none';
