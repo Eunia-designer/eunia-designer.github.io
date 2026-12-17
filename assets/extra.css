@@ -459,3 +459,5 @@ html.zx-th .zx-dt{border-color:rgba(233,230,238,.15)}html.zx-th .zx-dt-k,html.zx
 .zx-ob-c s:hover{background:#c92f24}
 
 .zx-os .zx-ob{width:26px;height:26px;margin:-13px 0 0 -13px;box-shadow:0 0 0 1.5px #E2382B,0 3px 10px rgba(0,0,0,.6)}.zx-os .zx-ob::before{inset:-4px}.zx-os .zx-ob-c{left:36px}.zx-os .zx-ob.l .zx-ob-c{right:36px}
+
+.zx-oh-in{position:absolute;left:8px;bottom:8px;margin:0;padding:4px 7px;background:rgba(15,13,13,.8);font-size:9px;z-index:4;pointer-events:none}

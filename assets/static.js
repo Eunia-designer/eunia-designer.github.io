@@ -277,7 +277,7 @@
       D.forEach(function(o,i){var p=OBJ[i][4];if(!p)return;var b=el('button','zx-ob','<img alt="" src="'+o.ic+'"><span class="zx-ob-c"><b>'+o.t+'</b><em>'+o.k+'</em><u>'+o.d+'</u><s>▶ Play this moment · '+mmss(o.a)+'</s></span>');b.type='button';b.setAttribute('aria-label',o.t);b.style.left=p[0]+'%';b.style.top=p[1]+'%';if(p[0]>60)b.classList.add('l');
         b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();var on=b.classList.contains('on');box.querySelectorAll('.zx-ob.on').forEach(function(x){x.classList.remove('on')});if(!on)b.classList.add('on')},true);
         b.querySelector('s').addEventListener('click',function(e){e.stopPropagation();play(i)},true);box.appendChild(b)});
-      var cp=box.parentNode.querySelector('.pp-cap-line,figcaption');var note=el('p','zx-oh','Three of the objects are in this room · click an icon');box.parentNode.insertBefore(note,box)}}
+      var cp=box.parentNode.querySelector('.pp-cap-line,figcaption');var note=el('p','zx-oh zx-oh-in','Click an icon');box.appendChild(note)}}
   document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.zx-ob')))document.querySelectorAll('.zx-ob.on').forEach(function(x){x.classList.remove('on')})});
 
   /* 3 · hotspots on the flattened cupola (TOUCHING PARADISE); positions and wording follow the "Figure groups · notes" sheet and the table beside it */
