@@ -469,7 +469,12 @@
 
   /* CASCADE: the design-process diagram side by side with the building (cut from the axonometric); the building's seven rooms open as popups */
   var ROOMS7=[[65.5, 19.8, "Private Space", [218, 189, 333, 687]], [32.9, 50.2, "Yoga / Fitness Room", [779, 189, 354, 687]], [18.8, 28.7, "Meditation Room", [1417, 189, 317, 687]], [49.9, 39.4, "Cafe", [25, 1044, 401, 653]], [42.3, 21.4, "Exhibition Halls", [590, 1044, 319, 653]], [36.3, 88.6, "Snack area / Gathering place", [1062, 1044, 285, 653]], [70.8, 60.5, "Community Hub", [1458, 1044, 457, 653]]];
-  function pairs(){return;var a=lastMi('57068453'),rm=lastMi('96656293');if(!a||a.__zxpr)return;a.__zxpr=1;var R=rm&&full(rm);
+  function pairs(){if(purl()!=='cascade')return;var a=lastMi('57068453'),b1=lastMi('99429797'),b2=lastMi('08981413');if(!a||!b1||!b2||a.__zxpr)return;a.__zxpr=1;
+    var ra=1623/2200,rr=1222/2200+928/2200,L=ra*rr/(ra*rr+1)*98,row=el('div','zx-pair zx-pair3');a.parentNode.insertBefore(row,a);
+    var ca=el('div','zx-pair-c'),cb=el('div','zx-pair-c zx-pair-st');ca.style.flex='0 0 '+L+'%';cb.style.flex='0 0 '+(98-L)+'%';
+    [a,b1,b2].forEach(function(m){m.removeAttribute('scale')});ca.appendChild(a);cb.appendChild(b1);cb.appendChild(b2);row.appendChild(ca);row.appendChild(cb);
+    function fit(){var W=row.clientWidth;if(!W||innerWidth<=700)return;var wl=(.98*W*rr+14)/(1/ra+rr);ca.style.flex='0 0 '+wl+'px';cb.style.flex='0 0 '+(.98*W-wl)+'px'}fit();try{new ResizeObserver(fit).observe(row)}catch(e){}}
+  function pairsOld(){return;var a=lastMi('57068453'),rm=lastMi('96656293');if(!a||a.__zxpr)return;a.__zxpr=1;var R=rm&&full(rm);
     var ra=1623/2200,rb=580/560,row=el('div','zx-pair');a.parentNode.insertBefore(row,a);
     var ca=el('div','zx-pair-c');ca.style.flex='0 0 '+(ra/(ra+rb)*100-1)+'%';a.removeAttribute('scale');ca.appendChild(a);row.appendChild(ca);
     var cb=el('div','zx-pair-c'),f=el('figure','zx-bd'),w=el('div','zx-bd-w'),img=new Image();cb.style.flex='0 0 '+(rb/(ra+rb)*100-1)+'%';img.src='media/board/cascade-building.jpg';img.alt='The building and its seven rooms';img.className='zx-bd-i';w.appendChild(img);
