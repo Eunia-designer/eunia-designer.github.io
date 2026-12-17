@@ -374,3 +374,36 @@ html.zx-th .zx-dt{border-color:rgba(233,230,238,.15)}html.zx-th .zx-dt-k,html.zx
 .zx-tc-ph,.zx-tc.big .zx-tc-ph{margin:-4px -6px 10px;width:calc(100% + 12px)}
 .zx-cut{margin:0}.zx-cut .zx-bd-i{display:block;width:100%;height:auto;cursor:zoom-in}
 @media(max-width:700px){.zx-tc,.zx-tc.big{width:auto;max-width:none}}
+
+/* side cards: popups beside the building, with a leader line (Urban Courtyard) */
+.zx-sl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none!important;overflow:visible}
+.zx-sl polyline{fill:none;stroke:#d64030;stroke-width:1.2}
+.zx-sc{position:absolute;top:0;min-width:130px;max-width:230px;padding:7px;background:#fff;border:1px solid rgba(0,0,0,.14);box-shadow:0 14px 40px rgba(0,0,0,.18);box-sizing:border-box;opacity:0;transform:translateY(6px);pointer-events:none!important;transition:opacity .3s,transform .3s;cursor:zoom-in;text-align:left}
+.zx-sc.on{opacity:1;transform:none;pointer-events:auto!important}
+.zx-sc img{display:block;width:100%;height:auto}
+.zx-sc b{display:block;margin:7px 1px 0;font:400 12.5px/1.3 Arial,Helvetica,sans-serif;color:#111}
+.zx-sc span{display:block;margin:4px 1px 1px;font:400 8.5px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#999}
+
+/* own slideshow (Urban Courtyard renders): autoplay, fits one screen */
+.zx-ss{position:relative;margin:10px auto 24px;height:86vh;max-width:100%;aspect-ratio:3/4}
+.zx-ss-st{position:absolute;inset:0}
+.zx-ss-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease;cursor:zoom-in}
+.zx-ss-st img.on{opacity:1}
+.zx-ss-b{all:unset;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:rgba(255,255,255,.85);color:#111;font:300 24px/34px Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.zx-ss-b.p{left:12px}.zx-ss-b.n{right:12px}
+.zx-ss-d{position:absolute;left:0;right:0;bottom:-16px;display:flex;justify-content:center;gap:8px}
+.zx-ss-d i{width:6px;height:6px;border-radius:50%;background:#ccc;cursor:pointer}.zx-ss-d i.on{background:#333}
+@media(max-width:700px){.zx-ss{height:auto;width:100%}}
+
+.zx-jus{width:100%;margin:10px 0 24px;line-height:0}
+.zx-jr{display:flex;flex-wrap:nowrap;width:100%;overflow:hidden}
+.zx-jr media-item{flex:0 0 auto;margin:0!important;vertical-align:top}
+.zx-jr{background:#000}
+/* Resettlement map: stronger hint on the three sites */
+.zx-bd .zx-zs{width:30px;height:30px}
+.zx-bd .zx-zs>i{inset:6px;border:2px solid #fff;background:#d2594b;box-shadow:0 0 0 2px #d2594b,0 2px 8px rgba(0,0,0,.35)}
+.zx-bd .zx-zs::before{border:2px solid rgba(210,89,75,.85);animation:zxhsB 1.8s ease-out infinite}
+@keyframes zxhsB{0%{transform:scale(.7);opacity:1}80%,100%{transform:scale(2.1);opacity:0}}
+.zx-bd .zx-zs::after{content:'View terrain';position:absolute;left:50%;top:34px;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;background:#d2594b;color:#fff;font:400 10px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;pointer-events:none;transition:opacity .2s}
+.zx-bd .zx-zs.on::after{opacity:0}
+.zx-bd-hint{margin:8px 0 0;font:400 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d2594b}
