@@ -407,3 +407,55 @@ html.zx-th .zx-dt{border-color:rgba(233,230,238,.15)}html.zx-th .zx-dt-k,html.zx
 .zx-bd .zx-zs::after{content:'View terrain';position:absolute;left:50%;top:34px;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;background:#d2594b;color:#fff;font:400 10px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;pointer-events:none;transition:opacity .2s}
 .zx-bd .zx-zs.on::after{opacity:0}
 .zx-bd-hint{margin:8px 0 0;font:400 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d2594b}
+
+/* HEIRLOOM · object icons */
+.zx-oh{margin:18px 0 0;font:400 10.5px/1.3 Jost,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#E2382B}
+.zx-oh::before{content:'◇ ';opacity:.8}
+.zx-oc .cd-card{cursor:pointer;outline:none;transition:opacity .3s}
+.zx-oc .cd-card .pp-img{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 0 0 1px rgba(236,235,232,.08)}
+.zx-oc .cd-card media-item{pointer-events:none}
+.zx-oc .cd-card:hover .pp-img,.zx-oc .cd-card:focus-visible .pp-img{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 0 0 1px rgba(226,56,43,.7),0 16px 34px rgba(0,0,0,.6)}
+.zx-oc .cd-card.on .pp-img{transform:translateY(-6px);box-shadow:0 0 0 2px #E2382B,0 16px 34px rgba(226,56,43,.22)}
+.zx-oc:has(.cd-card.on) .cd-card:not(.on):not(:hover){opacity:.5}
+.zx-oc .cd-card.on .cd-t{color:#fff}
+.zx-oc .cd-card.zx-pop .pp-img{animation:zxPop .6s ease}
+@keyframes zxPop{0%{transform:none}40%{transform:translateY(-10px) rotate(2deg);box-shadow:0 0 0 2px #E2382B}100%{transform:none}}
+.zx-od{position:relative;display:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;margin:26px 0 0;padding:18px;border:1px solid rgba(236,235,232,.14);background:rgba(17,14,14,.75)}
+.zx-od.on{display:grid}
+.zx-od::before{content:'';position:absolute;top:-7px;left:var(--ax,10%);width:12px;height:12px;margin-left:-6px;background:#151212;border-left:1px solid rgba(236,235,232,.14);border-top:1px solid rgba(236,235,232,.14);transform:rotate(45deg);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.zx-od.sw .zx-od-still img,.zx-od.sw .zx-od-t{animation:zxOdIn .45s ease}
+@keyframes zxOdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.zx-od-still{all:unset;position:relative;display:block;cursor:pointer;aspect-ratio:16/9;overflow:hidden;background:#000}
+.zx-od-still img{display:block;width:100%;height:100%;object-fit:cover}
+.zx-od-still i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;transition:transform .25s,background .25s}
+.zx-od-still i svg{margin-left:3px}
+.zx-od-still:hover i{transform:scale(1.12);background:#E2382B;border-color:#E2382B}
+.zx-od-t small{display:block;font:400 10px/1.3 Jost,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8c88}
+.zx-od-t b{display:block;margin:10px 0 4px;font:400 30px/1.1 "Cormorant Garamond",Georgia,serif;color:#ECEBE8}
+.zx-od-t em{display:block;font:400 11px/1 Jost,Arial,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#E2382B}
+.zx-od-t p{margin:12px 0 0;font-size:14px;line-height:1.6;color:#A3A29E}
+.zx-od-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.zx-od-b button,.zx-od-n button{all:unset;cursor:pointer;font:400 10.5px/1 Jost,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ECEBE8;padding:10px 14px;border:1px solid rgba(236,235,232,.3);transition:background .2s,border-color .2s}
+.zx-od-b button.pl{background:#E2382B;border-color:#E2382B}
+.zx-od-b button:hover,.zx-od-n button:hover{border-color:#ECEBE8;background:rgba(236,235,232,.08)}.zx-od-b button.pl:hover{background:#c92f24}
+.zx-od-n{display:flex;align-items:center;gap:12px;margin-top:16px;font:400 10.5px/1 Jost,Arial,sans-serif;letter-spacing:.16em;color:#8d8c88}
+.zx-od-n button{padding:7px 11px}
+@media(max-width:700px){.zx-od{grid-template-columns:1fr;gap:16px}.zx-od::before{display:none}}
+.zx-oi{all:unset;cursor:pointer;display:block;width:44px;height:44px;margin:0 0 12px;border-radius:50%;overflow:hidden;background:#110E0E;box-shadow:0 0 0 1px rgba(226,56,43,.6);transition:transform .25s,box-shadow .25s}
+.zx-oi img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(.82)}
+.zx-oi:hover{transform:scale(1.12) rotate(-4deg);box-shadow:0 0 0 2px #E2382B,0 0 18px rgba(226,56,43,.5)}
+.zx-os media-item{position:relative;z-index:0}
+.zx-ob{all:unset;pointer-events:auto!important;position:absolute;z-index:5;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#110E0E;box-shadow:0 0 0 2px #E2382B,0 4px 14px rgba(0,0,0,.6);cursor:pointer;transition:transform .25s}
+.zx-ob>img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;transform:scale(.8)}
+.zx-ob::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(226,56,43,.9);animation:zxhsB 2s ease-out infinite;pointer-events:none}
+.zx-ob:hover{transform:scale(1.15)}.zx-ob.on{z-index:20}.zx-ob.on::before{animation:none;opacity:0}
+.zx-ob-c{position:absolute;left:48px;top:-10px;width:200px;padding:12px 14px;background:#0f0d0d;border:1px solid rgba(236,235,232,.2);box-shadow:0 18px 44px rgba(0,0,0,.7);text-align:left;opacity:0;transform:translateX(-6px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
+.zx-ob.l .zx-ob-c{left:auto;right:48px}
+.zx-ob.on .zx-ob-c{opacity:1;transform:none;pointer-events:auto}
+.zx-ob-c b{display:block;font:400 19px/1.1 "Cormorant Garamond",Georgia,serif;color:#ECEBE8}
+.zx-ob-c em{display:block;margin:5px 0 8px;font:400 9.5px/1 Jost,Arial,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#E2382B}
+.zx-ob-c u{display:block;text-decoration:none;font:400 12.5px/1.5 Arial,sans-serif;color:#A3A29E}
+.zx-ob-c s{display:inline-block;margin-top:10px;text-decoration:none;cursor:pointer;font:400 9.5px/1 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#E2382B;padding:8px 10px}
+.zx-ob-c s:hover{background:#c92f24}
+
+.zx-os .zx-ob{width:26px;height:26px;margin:-13px 0 0 -13px;box-shadow:0 0 0 1.5px #E2382B,0 3px 10px rgba(0,0,0,.6)}.zx-os .zx-ob::before{inset:-4px}.zx-os .zx-ob-c{left:36px}.zx-os .zx-ob.l .zx-ob-c{right:36px}

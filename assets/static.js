@@ -253,6 +253,33 @@
     var end=i+1<SHOTS.length?SHOTS[i+1][1]:SHOTEND,b=el('button','zx-sb','<svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor"><path d="M0 0l8 4.5L0 9z"/></svg><span>'+mmss(s[1])+'</span>');b.type='button';b.title='Play this shot in the film';
     b.addEventListener('click',function(e){e.stopPropagation();var d=shotDock();if(!d)return;document.querySelectorAll('.zx-sb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');d.show(s[1],end,'In the film · '+mmss(s[1])+' – '+mmss(end),capOf(m)||('Shot '+(i+1)))});box.appendChild(b)})}
 
+  /* HEIRLOOM: the five story objects become icons you can pick up — each opens its moment in the film; the same icons sit on the room render and beside the chapters they belong to */
+  var OBJ=[['cup',57,66,null,[35.2,61.5]],['note',45,56,'The note',null],['door',110,118,null,null],['hand',120,127,'The double',[43,42]],['house',128,152,'The revelation',[45,22]]];
+  function objects(){if(purl()!=='doll-house')return;var chain=document.querySelector('.page:not(.pinned) .cd-chain');if(!chain||chain.__zxo)return;var cards=[].slice.call(chain.querySelectorAll('.cd-card'));if(cards.length!==OBJ.length)return;
+    var srcs=cards.map(function(c){var s=msrc(c.querySelector('media-item'));return s&&s.s});if(srcs.some(function(s){return !s}))return;chain.__zxo=1;chain.classList.add('zx-oc');
+    var D=cards.map(function(c,i){var q=function(s){var e=c.querySelector(s);return e?e.textContent.trim():''};return{t:q('.cd-t'),k:q('.cd-k'),d:q('.cd-d'),ic:srcs[i],a:OBJ[i][1],b:OBJ[i][2],ch:OBJ[i][3],still:'media/board/hl-'+OBJ[i][0]+'.jpg'}});
+    function sec(name){var r=null;document.querySelectorAll('.page:not(.pinned) .pp-sec').forEach(function(s){var h=s.querySelector('.pp-h2');if(h&&h.textContent.replace(/\s+/g,' ').trim()===name)r=s});return r}
+    function play(i){var d=shotDock();if(d)d.show(D[i].a,D[i].b,'In the film · '+mmss(D[i].a)+' – '+mmss(D[i].b),D[i].t+' · '+D[i].k)}
+    var pan=el('div','zx-od','<button type="button" class="zx-od-still" title="Play this moment in the film"><img alt=""><i><svg width="14" height="16" viewBox="0 0 8 9" fill="currentColor"><path d="M0 0l8 4.5L0 9z"/></svg></i></button><div class="zx-od-t"><small></small><b></b><em></em><p></p><div class="zx-od-b"><button type="button" class="pl">▶ Play this moment</button><button type="button" class="ch">How it was made →</button></div><div class="zx-od-n"><button type="button" class="pv" aria-label="Previous object">←</button><span></span><button type="button" class="nx" aria-label="Next object">→</button></div></div>');
+    chain.parentNode.insertBefore(pan,chain.nextSibling);var hint=el('p','zx-oh','Pick an object · each one opens its moment in the film');chain.parentNode.insertBefore(hint,chain);
+    var cur=-1;function sel(i,quiet){i=(i+D.length)%D.length;cur=i;cards.forEach(function(c,k){c.classList.toggle('on',k===i)});var o=D[i];pan.classList.remove('sw');pan.getBoundingClientRect();pan.classList.add('on','sw');pan.querySelector('img').src=o.still;pan.querySelector('small').textContent='Object '+(i+1)+' of '+D.length+' · in the film '+mmss(o.a)+' – '+mmss(o.b);pan.querySelector('b').textContent=o.t;pan.querySelector('em').textContent=o.k;pan.querySelector('p').textContent=o.d;pan.querySelector('.ch').style.display=o.ch&&sec(o.ch)?'':'none';pan.querySelector('.zx-od-n span').textContent=(i+1)+' / '+D.length;pan.style.setProperty('--ax',((i+.5)/D.length*100)+'%')}
+    cards.forEach(function(c,i){c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();sel(i)},true);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}})});
+    pan.querySelector('.zx-od-still').addEventListener('click',function(){play(cur)});pan.querySelector('.pl').addEventListener('click',function(){play(cur)});
+    pan.querySelector('.ch').addEventListener('click',function(){var s=sec(D[cur].ch);if(s)s.scrollIntoView({behavior:'smooth',block:'start'})});
+    pan.querySelector('.pv').addEventListener('click',function(){sel(cur-1)});pan.querySelector('.nx').addEventListener('click',function(){sel(cur+1)});
+    sel(0);
+    try{var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io2.disconnect();cards.forEach(function(c,k){setTimeout(function(){c.classList.add('zx-pop');setTimeout(function(){c.classList.remove('zx-pop')},600)},k*160)})}})},{threshold:.5});io2.observe(chain)}catch(e){}
+    function back(i){chain.scrollIntoView({behavior:'smooth',block:'center'});sel(i)}
+    /* icons beside the chapters they belong to */
+    D.forEach(function(o,i){if(!o.ch)return;var s=sec(o.ch),h=s&&s.querySelector('.pp-h2');if(!h||h.__zxi)return;h.__zxi=1;var b=el('button','zx-oi','<img alt="" src="'+o.ic+'">');b.type='button';b.title=o.t+' · back to the five objects';b.addEventListener('click',function(){back(i)});h.parentNode.insertBefore(b,h)});
+    /* the same icons on the room render */
+    var rm=mi('43677605'),box=rm&&rm.closest('.pp-img');if(box&&!rm.__zxo){rm.__zxo=1;box.style.position='relative';box.style.overflow='visible';box.classList.add('zx-os');
+      D.forEach(function(o,i){var p=OBJ[i][4];if(!p)return;var b=el('button','zx-ob','<img alt="" src="'+o.ic+'"><span class="zx-ob-c"><b>'+o.t+'</b><em>'+o.k+'</em><u>'+o.d+'</u><s>▶ Play this moment · '+mmss(o.a)+'</s></span>');b.type='button';b.setAttribute('aria-label',o.t);b.style.left=p[0]+'%';b.style.top=p[1]+'%';if(p[0]>60)b.classList.add('l');
+        b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();var on=b.classList.contains('on');box.querySelectorAll('.zx-ob.on').forEach(function(x){x.classList.remove('on')});if(!on)b.classList.add('on')},true);
+        b.querySelector('s').addEventListener('click',function(e){e.stopPropagation();play(i)},true);box.appendChild(b)});
+      var cp=box.parentNode.querySelector('.pp-cap-line,figcaption');var note=el('p','zx-oh','Three of the objects are in this room · click an icon');box.parentNode.insertBefore(note,box)}}
+  document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.zx-ob')))document.querySelectorAll('.zx-ob.on').forEach(function(x){x.classList.remove('on')})});
+
   /* 3 · hotspots on the flattened cupola (TOUCHING PARADISE); positions and wording follow the "Figure groups · notes" sheet and the table beside it */
   var HOT={'34706341':[[50,40.5,['G1']],[34,46,['G2','G4']],[24.5,57.5,['G3']],[87,38,['G6']]]};
   function hots(){Object.keys(HOT).forEach(function(k){var m=mi(k);if(!m||m.__zxhs)return;var box=m.closest('.pp-img');if(!box)return;
@@ -547,7 +574,7 @@
     if(!moved)return;
     Object.keys(S.grow||{}).forEach(function(h){var m=lastMi(h);if(!m||!m.parentNode||m.parentNode.tagName!=='GALLERY-FREEFORM')return;var ff=m.parentNode,solo=el('div','zx-solo');solo.style.width=S.grow[h][0]+'%';['freeform-x','freeform-y','freeform-z','freeform-scale','scale','slot'].forEach(function(a){m.removeAttribute(a)});var fc=m.querySelector('figcaption');if(fc)fc.removeAttribute('slot');ff.parentNode.insertBefore(solo,ff);solo.appendChild(m);if(!ff.querySelector('media-item'))ff.remove()});
     var nav=bc.querySelector('.pp-next,.zx-pn');if(nav)bc.insertBefore(box,nav);else bc.appendChild(box);cols()}
-  function fx(){try{sliders();shots();hots();hots2();sounds();animatics();lantern();rooms();axRooms();srLayout();justify();generator();toys();zspots();texts();infoAlign();setTimeout(infoAlign,600)}catch(e){window.console&&console.warn('zx fx',e)}}
+  function fx(){try{sliders();shots();hots();hots2();sounds();animatics();lantern();rooms();objects();axRooms();srLayout();justify();generator();toys();zspots();texts();infoAlign();setTimeout(infoAlign,600)}catch(e){window.console&&console.warn('zx fx',e)}}
   function fxLeave(){try{if(lan){lan.off();lan=null}ambStop();if(dock){dock.v.pause();dock.host.remove();dock=null}}catch(e){}}
   function all(){stash();cols();grids();wire();fx();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
