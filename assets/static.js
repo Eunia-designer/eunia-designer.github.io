@@ -304,7 +304,6 @@
   var ZS={'28494757':[[20.5,11.5,'Amizmiz',{k:'62879397',W:1086,H:2200,c:[0,734,1086,720]}],[72.6,40.7,'Lmlil',{k:'62879397',W:1086,H:2200,c:[0,0,1086,716]}],[21.6,86.1,'Tenmel',{k:'62879397',W:1086,H:2200,c:[0,1472,1086,728]}]],
     '32314021':[[72.7,38.1,'Selby Tower'],[31.6,55.4,'Wellesley Community Centre'],[60.1,65.9,'Homewood Estates'],[48.2,73.5,'Towers in the park'],[79.2,70.6,'Via Bloor']],
     '13853349':[[50,51,'The site']],
-    '73069221':[[50.9,39.1,"Private Space",{k:'96656293',W:1966,H:1755,c:[218, 189, 333, 687],pre:''},'plus'],[42.3,47.0,"Yoga / Fitness Room",{k:'96656293',W:1966,H:1755,c:[779, 189, 354, 687],pre:''},'plus'],[38.6,41.4,"Meditation Room",{k:'96656293',W:1966,H:1755,c:[1417, 189, 317, 687],pre:''},'plus'],[46.8,44.2,"Cafe",{k:'96656293',W:1966,H:1755,c:[25, 1044, 401, 653],pre:''},'plus'],[44.8,39.5,"Exhibition Halls",{k:'96656293',W:1966,H:1755,c:[590, 1044, 319, 653],pre:''},'plus'],[43.2,57.0,"Snack area / Gathering place",{k:'96656293',W:1966,H:1755,c:[1062, 1044, 285, 653],pre:''},'plus'],[52.3,49.7,"Community Hub",{k:'96656293',W:1966,H:1755,c:[1458, 1044, 457, 653],pre:''},'plus']],
     '81419685':[[16.6,70.5,"Artistic depiction of Fort Rouill\u00e9, c. 1750s",{k:'81419685',W:1234,H:792,c:[48, 598, 224, 150],pre:''}],[31.6,70.5,"View of York from the harbour looking north, in 1803",{k:'81419685',W:1234,H:792,c:[285, 600, 237, 148],pre:''}],[52.8,70.5,"Toronto waterfront, in 1900",{k:'81419685',W:1234,H:792,c:[536, 600, 179, 145],pre:''}],[66.0,70.5,"Toronto waterfront at the foot of York St, in 1936",{k:'81419685',W:1234,H:792,c:[730, 598, 179, 147],pre:''}],[77.0,70.5,"Waterfront looking north to the Royal York, in 1969",{k:'81419685',W:1234,H:792,c:[924, 600, 210, 140],pre:''}]]};
   function zspots(){Object.keys(ZS).forEach(function(k){var m=mi(k);if(!m||m.__zxzs)return;var im=m.shadowRoot&&m.shadowRoot.querySelector('img');if(!im)return;m.__zxzs=1;var o=over(m);o.classList.add('zx-h2');var src=im.getAttribute('src');
     ZS[k].forEach(function(p){var d=p[4]==='plus'?el('button','zx-hs zx-hsp','<i>+</i>'):el('button','zx-zs','<i></i>');d.title=p[2];d.type='button';d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.setAttribute('aria-label','Magnify '+p[2]);
@@ -468,10 +467,20 @@
     return B465.sites.map(function(s){return [s[3],s[2]+' · terrain analysis']})}
   document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.zx-bd .zx-zs')))document.querySelectorAll('.zx-bd .zx-zs.on').forEach(function(x){x.classList.remove('on')})});
 
-  /* CASCADE: the design-process diagram and the room diagram side by side, same height */
-  function pairs(){if(purl()!=='cascade')return;var a=lastMi('57068453'),b=lastMi('96656293');if(!a||!b||a.__zxpr)return;a.__zxpr=1;
-    var ra=1623/2200,rb=1966/1755,row=el('div','zx-pair');a.parentNode.insertBefore(row,a);[[a,ra],[b,rb]].forEach(function(x){var c=el('div','zx-pair-c');c.style.flex='0 0 '+(x[1]/(ra+rb)*100-1)+'%';x[0].removeAttribute('scale');c.appendChild(x[0]);row.appendChild(c)})}
-  var STASH={'361':{take:['74160037','49319077','78285733','87837349','69629093'],grow:{'12030629':[64]}},'465':{take:['62879397']},'cascade':{take:['11234213','10815909','45136805'],grow:{'72942501':[70]}}};
+  /* CASCADE: the design-process diagram side by side with the building (cut from the axonometric); the building's seven rooms open as popups */
+  var ROOMS7=[[65.5, 19.8, "Private Space", [218, 189, 333, 687]], [32.9, 50.2, "Yoga / Fitness Room", [779, 189, 354, 687]], [18.8, 28.7, "Meditation Room", [1417, 189, 317, 687]], [49.9, 39.4, "Cafe", [25, 1044, 401, 653]], [42.3, 21.4, "Exhibition Halls", [590, 1044, 319, 653]], [36.3, 88.6, "Snack area / Gathering place", [1062, 1044, 285, 653]], [70.8, 60.5, "Community Hub", [1458, 1044, 457, 653]]];
+  function pairs(){if(purl()!=='cascade')return;var a=lastMi('57068453'),rm=lastMi('96656293');if(!a||a.__zxpr)return;a.__zxpr=1;var R=rm&&full(rm);
+    var ra=1623/2200,rb=580/560,row=el('div','zx-pair');a.parentNode.insertBefore(row,a);
+    var ca=el('div','zx-pair-c');ca.style.flex='0 0 '+(ra/(ra+rb)*100-1)+'%';a.removeAttribute('scale');ca.appendChild(a);row.appendChild(ca);
+    var cb=el('div','zx-pair-c'),f=el('figure','zx-bd'),w=el('div','zx-bd-w'),img=new Image();cb.style.flex='0 0 '+(rb/(ra+rb)*100-1)+'%';img.src='media/board/cascade-building.jpg';img.alt='The building and its seven rooms';img.className='zx-bd-i';w.appendChild(img);
+    img.addEventListener('click',function(){view(img.src)});
+    if(R)ROOMS7.forEach(function(s){var d=el('button','zx-hs zx-hsp','<i>+</i>');d.type='button';d.title=s[2];d.style.left=s[0]+'%';d.style.top=s[1]+'%';
+      var pop=el('div','zx-zp wide'+(s[0]>55?' l':'')+(s[1]>60?' u':''),'<b>'+s[2]+'</b><span>Click to enlarge</span>');var cr=crop(R.s,1966,1755,s[3]);pop.insertBefore(cr,pop.firstChild);d.appendChild(pop);
+      pop.addEventListener('click',function(e){e.stopPropagation();view(R.s)});
+      d.addEventListener('click',function(e){e.stopPropagation();var on=d.classList.contains('on');w.querySelectorAll('.zx-hs.on').forEach(function(x){x.classList.remove('on')});if(!on)d.classList.add('on')});w.appendChild(d)});
+    f.appendChild(w);f.appendChild(el('figcaption','','The seven rooms · click a + to see each one'));cb.appendChild(f);row.appendChild(cb)}
+  document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.zx-pair .zx-hs')))document.querySelectorAll('.zx-pair .zx-hs.on').forEach(function(x){x.classList.remove('on')})});
+  var STASH={'361':{take:['74160037','49319077','78285733','87837349','69629093'],grow:{'12030629':[64]}},'465':{take:['62879397']},'cascade':{take:['11234213','10815909','45136805','96656293'],grow:{'72942501':[70]}}};
   function lastMi(suf){var r=null;document.querySelectorAll('.page:not(.pinned) media-item[hash]').forEach(function(m){if(m.getAttribute('hash').slice(-suf.length)===suf)r=m});return r}
   function stash(){pairs();var extra=board465()||[];var S=STASH[purl()];if(!S)return;var pg=document.querySelector('.page:not(.pinned)'),bc=pg&&pg.querySelector('bodycopy');if(!bc||bc.querySelector('.zx-dt'))return;
     var box=el('div','zx-dt','<p class="zx-dt-k">Details</p><div class="zx-dt-g"></div>'),g=box.querySelector('.zx-dt-g'),moved=0;

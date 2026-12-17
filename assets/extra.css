@@ -326,3 +326,5 @@ html.zx-th .zx-dt{border-color:rgba(233,230,238,.15)}html.zx-th .zx-dt-k,html.zx
 .zx-pair{display:flex;gap:2%;align-items:flex-start;margin:10px 0 20px}.zx-pair-c media-item{width:100%!important;max-width:100%!important;--resize-parent-width:100%}
 @media(max-width:700px){.zx-pair{display:block}.zx-pair-c{margin-bottom:14px}}
 .zx-hsp .zx-zp{left:36px}
+
+.zx-pair .zx-hs{width:26px;height:26px}.zx-pair .zx-zp.wide{width:220px}.zx-pair .zx-zp .zx-crop{background-color:#fff;border:1px solid #eee}
