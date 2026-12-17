@@ -363,3 +363,14 @@ html.zx-th .zx-dt{border-color:rgba(233,230,238,.15)}html.zx-th .zx-dt-k,html.zx
 .zx-tc.nat p{font-size:13px;line-height:1.45}
 .zx-tc.nat span{margin-top:9px;font-size:8.5px}
 .zx-tc.nat .zx-tc-k{font-size:8.5px;margin-bottom:5px}
+
+/* all text cards compact (Eunia: this size everywhere) */
+.zx-tc{width:200px;max-width:200px;padding:12px 14px}
+.zx-tc.big{width:240px;max-width:240px}
+.zx-tc b{font-size:17px}
+.zx-tc em{margin:4px 0 8px;font-size:9.5px}
+.zx-tc p{font-size:13px;line-height:1.45}
+.zx-tc span{margin-top:9px;font-size:8.5px}
+.zx-tc-ph,.zx-tc.big .zx-tc-ph{margin:-4px -6px 10px;width:calc(100% + 12px)}
+.zx-cut{margin:0}.zx-cut .zx-bd-i{display:block;width:100%;height:auto;cursor:zoom-in}
+@media(max-width:700px){.zx-tc,.zx-tc.big{width:auto;max-width:none}}
