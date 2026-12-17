@@ -298,3 +298,15 @@ html.zx-th .page .infor{color:rgba(233,230,238,.7)!important}
 @media(max-width:700px){.zx-tc{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto}}
 
 /* fonts: arial */
+
+/* details gathered at the end of a project */
+.zx-dt{clear:both;margin:70px 0 30px;padding-top:22px;border-top:1px solid rgba(0,0,0,.12)}
+.zx-dt-k{margin:0 0 18px;font:400 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(0,0,0,.55)}
+.zx-dt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 18px;align-items:start}
+.zx-dt-c{margin:0}.zx-dt-c media-item{width:100%!important;max-width:100%!important;--resize-parent-width:100%}
+.zx-dt-c figcaption{display:block;margin-top:8px;font:400 12.5px/1.4 Arial,Helvetica,sans-serif;color:rgba(0,0,0,.6)}
+html.zx-th .zx-dt{border-color:rgba(233,230,238,.15)}html.zx-th .zx-dt-k,html.zx-th .zx-dt-c figcaption{color:rgba(233,230,238,.6)}
+
+.zx-solo{position:relative;margin:0 auto 10px}.zx-solo media-item{width:100%!important;max-width:100%!important;--resize-parent-width:100%}.zx-solo figcaption{display:block;margin-top:8px;font:400 13px/1.4 Arial,Helvetica,sans-serif;color:rgba(0,0,0,.6)}
+@media(max-width:700px){.zx-solo{width:100%!important}}
+.zx-hs.on,.zx-zs.on,.zx-tz.on{z-index:50!important}

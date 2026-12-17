@@ -447,9 +447,24 @@
       z.addEventListener('click',function(e){e.stopPropagation();if(z.classList.contains('on')&&matchMedia('(hover:none)').matches)z.classList.remove('on');else show()});o.appendChild(z)})})}
   document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.zx-tz')))document.querySelectorAll('.zx-tz.on').forEach(function(x){x.classList.remove('on')})});
 
+
+  /* pictures that now live inside a hotspot popup are taken out of the layout next to the drawing and gathered at the bottom of the page */
+  var STASH={'361':{take:['74160037','49319077','78285733','87837349','69629093'],grow:{'12030629':[64]}},'465':{take:['62879397']}};
+  function lastMi(suf){var r=null;document.querySelectorAll('.page:not(.pinned) media-item[hash]').forEach(function(m){if(m.getAttribute('hash').slice(-suf.length)===suf)r=m});return r}
+  function stash(){var S=STASH[purl()];if(!S)return;var pg=document.querySelector('.page:not(.pinned)'),bc=pg&&pg.querySelector('bodycopy');if(!bc||bc.querySelector('.zx-dt'))return;
+    var box=el('div','zx-dt','<p class="zx-dt-k">Details</p><div class="zx-dt-g"></div>'),g=box.querySelector('.zx-dt-g'),moved=0;
+    S.take.forEach(function(h){var m=lastMi(h);if(!m)return;var par=m.parentNode,cell=el('figure','zx-dt-c');var fc=m.querySelector('figcaption');
+      m.removeAttribute('slot');['freeform-x','freeform-y','freeform-z','freeform-scale','scale'].forEach(function(a){m.removeAttribute(a)});
+      cell.appendChild(m);if(fc){fc.removeAttribute('slot')}g.appendChild(cell);moved++;
+      /* tidy the place it left */
+      if(par&&par.tagName==='GALLERY-GRID'&&!par.querySelector('media-item'))par.remove();
+      if(par&&par.tagName==='COLUMN-UNIT'&&!par.textContent.trim()&&!par.querySelector('media-item,img,video,iframe')){var cs=par.parentNode,us=[].filter.call(cs.children,function(c){return c.tagName==='COLUMN-UNIT'});par.remove();var rest=us.filter(function(u){return u!==par});if(rest.length===1){rest[0].setAttribute('span','12')}}});
+    if(!moved)return;
+    Object.keys(S.grow||{}).forEach(function(h){var m=lastMi(h);if(!m||!m.parentNode||m.parentNode.tagName!=='GALLERY-FREEFORM')return;var ff=m.parentNode,solo=el('div','zx-solo');solo.style.width=S.grow[h][0]+'%';['freeform-x','freeform-y','freeform-z','freeform-scale','scale','slot'].forEach(function(a){m.removeAttribute(a)});var fc=m.querySelector('figcaption');if(fc)fc.removeAttribute('slot');ff.parentNode.insertBefore(solo,ff);solo.appendChild(m);if(!ff.querySelector('media-item'))ff.remove()});
+    var nav=bc.querySelector('.pp-next,.zx-pn');if(nav)bc.insertBefore(box,nav);else bc.appendChild(box);cols()}
   function fx(){try{sliders();shots();hots();hots2();sounds();animatics();lantern();interventions();rooms();generator();toys();zspots();texts();infoAlign();setTimeout(infoAlign,600)}catch(e){window.console&&console.warn('zx fx',e)}}
   function fxLeave(){try{if(lan){lan.off();lan=null}ambStop();if(dock){dock.v.pause();dock.host.remove();dock=null}}catch(e){}}
-  function all(){cols();grids();wire();fx();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
+  function all(){stash();cols();grids();wire();fx();aboutPage();homeAbout();shows();prevnext();chrome();mnav()}
   addEventListener('DOMContentLoaded',all);addEventListener('load',all);
   /* simple slideshow: Cargo's gallery-slideshow shows one slide; let a click move to the next */
 }();
