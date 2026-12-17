@@ -18,6 +18,7 @@ body{margin:0;color:var(--ink);font-family:"LXGW WenKai Screen","Fredoka","PingF
 header{text-align:center;padding:26px 14px 0;position:relative}
 .mascot{display:block;margin:0 auto -6px;width:160px;height:160px;animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1{margin:4px 0 0;font-size:30px;font-weight:700;letter-spacing:4px;color:var(--ink)}
 h1 .spark{color:var(--blue-d);font-size:20px;vertical-align:4px;margin:0 6px}
 h1 .spark.p{color:var(--pink-d)}
@@ -142,7 +143,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
 <filter id="fuzz" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs></svg>
 <img class="mascot" src="art/dog-sit.png" alt="戴着小厨师帽的白色小狗" width="160" height="160">
-<h1><span class="spark">✦</span>云朵邮局<span class="spark p">✦</span></h1>
+<h1 class="sr">云朵邮局</h1>
 <p class="sub">little steps, soft days</p>
 <div class="rule">♡</div>
 </header>
@@ -157,7 +158,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 </section>
 
 <section id="habit">
-  <p class="tip">每做完一件事，就有一只小狗跑过来陪你。点点小狗，它会跳一下。</p>
+  <h2>云朵邮局</h2><p class="tip">每做完一件事，就有一只小狗跑过来陪你。点点小狗，它会跳一下。</p>
   <div class="garden" id="garden"></div>
   <ul id="hList"></ul>
   <div class="row" style="margin-top:12px"><input id="hIn" class="grow" placeholder="添加一个习惯，比如：画速写"><button class="b" id="hAdd">添加</button></div>
