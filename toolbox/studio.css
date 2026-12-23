@@ -40,3 +40,5 @@ kbd{font:inherit;font-size:14px;background:#eaf1fb;color:#3f628f;border-radius:8
 .kr{display:flex;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:15px;color:var(--ink);background:none;border:0;border-bottom:2px dotted var(--line);padding:6px 4px;cursor:pointer;text-align:left}.kr[aria-pressed=true]{background:#fde6ec}
 nav.grp>div{justify-content:center}nav.grp small{width:auto;margin-right:6px}
 @media(max-width:700px){nav.grp small{width:100%;margin:0;text-align:center}}
+
+.cost{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px}.cost>.k-card{flex:0 1 460px}.cost .k-out{grid-template-columns:1fr 1fr}.cost .k-out>div{text-align:center}#cSum{max-width:460px;margin:14px auto 0;text-align:center}
