@@ -137,6 +137,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 .today small a{color:var(--soft)}
 @media (max-width:600px){.today{grid-template-columns:1fr}.mapctl{right:9px;top:9px}.mappop{left:9px;bottom:9px;width:220px}.mappop img{height:120px}}
 </style>
+<link rel="stylesheet" href="studio.css?v=2">
 </head>
 <body>
 <header>
@@ -498,5 +499,6 @@ $('kStop').onclick=()=>{if(kT)kEnd()};
 $('kSave').onclick=()=>{klog.unshift({t:kCur,d:today(),c:$('kC').value,f:$('kF').value});$('kRate').style.display='none';kRender()};
 kRender();
 </script>
+<script src="studio.js?v=2"></script>
 </body>
 </html>
