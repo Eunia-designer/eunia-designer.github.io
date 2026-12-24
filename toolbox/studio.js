@@ -321,7 +321,8 @@ inits.proto=async()=>{let l=await KV.get('protos',[]),i=0;const nw=()=>({id:Date
  $('oCut').onclick=()=>toAI(`帮我把这个游戏砍到一个人两周能做完：\n${ctx()}\n\n请分成三堆：必须有（拿掉就不是这个游戏）、可以假装有（用一张图、一句话或声音代替）、先不做。每样写理由。最后写出砍完后玩家从打开到结束会经历什么。看试玩记录的话，先处理玩家停住的地方。\n${RULE}`);draw()};
 
 /* ================= 导航分组 ================= */
-const GR=[['日常',tabs.map(t=>t)],['OC',[['oc','🪪 档案机'],['dress','👗 换装'],['rel','🕸 关系网']]],['周边',[['merch','🧷 打样'],['cost','💰 算账'],['sizes','📐 多尺寸'],['mlist','🎁 能做什么']]],['动画',[['board','🎬 文字分镜'],['motion','🏃 动作慢放']]],['游戏',[['play','🎲 想玩法'],['mech','🔬 机制图鉴'],['study','🔍 拆游戏'],['proto','🧩 做成原型']]],['建模',[['steps','🧭 我想做什么'],['keys','⌨️ 快捷键'],['helper','🧰 Blender 小助手'],['assets','📦 进度墙']]]];
+WORDS({E,KV,note,later,chips,sec,inits,toAI});
+const GR=[['日常',tabs.map(t=>t)],['OC',[['oc','🪪 档案机'],['dress','👗 换装'],['rel','🕸 关系网']]],['写作',[['lines','📖 找描写'],['dial','💬 写对话']]],['周边',[['merch','🧷 打样'],['cost','💰 算账'],['sizes','📐 多尺寸'],['mlist','🎁 能做什么']]],['动画',[['board','🎬 文字分镜'],['motion','🏃 动作慢放']]],['游戏',[['play','🎲 想玩法'],['mech','🔬 机制图鉴'],['study','🔍 拆游戏'],['proto','🧩 做成原型']]],['建模',[['steps','🧭 我想做什么'],['keys','⌨️ 快捷键'],['helper','🧰 Blender 小助手'],['assets','📦 进度墙']]]];
 const nav=$('nav');nav.className='grp';nav.replaceChildren();const old=S.get('tab','note'),base=show;tabs.splice(0,tabs.length,...GR.flatMap(g=>g[1]));
 GR.forEach(([n,l])=>{const d=E('div');d.append(E('small','',n));l.forEach(([id,t])=>{const b=E('button','',t);b.id='tab_'+id;b.onclick=()=>go(id);d.append(b)});nav.append(d)});
 const ran={};function go(id){base(id);if(location.hash&&location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);document.querySelector('main').classList.toggle('wide',$(id)?.dataset.wide==='1');if(inits[id]&&!ran[id]){ran[id]=1;Promise.resolve(inits[id]()).catch(e=>{console.error(e);note('这个工具没打开，刷新一下试试')})}}
