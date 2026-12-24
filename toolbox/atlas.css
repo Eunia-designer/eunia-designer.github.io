@@ -49,7 +49,7 @@
 #aLight>button{flex:none;width:44px;height:44px;font-size:28px;line-height:1;color:#fbeed0;background:none;border:1px solid rgba(251,238,208,.4);border-radius:50%;cursor:pointer}#aLight .lx{position:absolute;right:16px;top:16px;font-size:17px}
 @media (max-width:760px){
 .atlas{isolation:auto}
-.actl{right:9px;top:9px}
+.actl{right:auto;left:9px;top:auto;bottom:9px;flex-direction:row}
 .apin i{width:7px;height:7px;margin-left:-3.500px}
 #aLight{padding:8px}#aLight figure{max-width:100%}#aLight .lp,#aLight .ln{position:absolute;bottom:22px}#aLight .lp{left:30px}#aLight .ln{right:30px}
 }
