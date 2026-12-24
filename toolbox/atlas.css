@@ -1,0 +1,68 @@
+.atabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:0 0 10px}
+.atabs button{font:inherit;font-size:14px;color:#6b4a30;background:#f3e6c8;border:1px solid #c9ae7e;border-radius:3px;padding:3px 13px;cursor:pointer}
+.atabs button:hover{background:#ecd9ae}.atabs button.on{background:#7a2f26;border-color:#7a2f26;color:#fbeed0}
+.atlas{position:relative;overflow:hidden;background:#e8d3ac url(atlas/paper.webp);color:#4b3120;border-radius:3px;box-shadow:0 10px 28px rgba(84,55,28,.28),0 1px 3px rgba(84,55,28,.4);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;min-height:300px;isolation:isolate}
+.atlas:active{cursor:grabbing}.atlas.picking,.atlas.picking *{cursor:crosshair!important}
+.atlas.low{overflow:visible}
+#aCv{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0}
+#aPins{position:absolute;inset:0}
+.atlas::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 70px rgba(110,66,24,.42),inset 0 0 14px rgba(80,44,14,.35)}
+.aframe{position:absolute;inset:7px;border:1px solid #5b3c26;outline:3px double #5b3c26;outline-offset:-8px;pointer-events:none;z-index:3}
+.aframe s{position:absolute;width:20px;height:20px;background:#e5cf9f;border:1px solid #5b3c26;transform:rotate(45deg)}
+.aframe s::after{content:"";position:absolute;inset:4px;background:#7a2f26}
+.aframe s:nth-child(1){left:-5px;top:-5px}.aframe s:nth-child(2){right:-5px;top:-5px}.aframe s:nth-child(3){left:-5px;bottom:-5px}.aframe s:nth-child(4){right:-5px;bottom:-5px}
+.acar{position:absolute;left:34px;top:32px;z-index:3;pointer-events:none;background:#f3e3bd;border:1px solid #5b3c26;outline:1px solid #5b3c26;outline-offset:3px;padding:8px 22px 9px;text-align:center;box-shadow:3px 4px 0 3px rgba(91,60,38,.16);line-height:1.3}
+.acar b{display:block;font-size:23px;letter-spacing:5px;margin-right:-5px;font-weight:600}
+.acar i{font-family:"IM Fell English",Georgia,serif;font-size:14px;letter-spacing:.6px;color:#7a2f26}
+.arose{position:absolute;right:32px;bottom:32px;width:104px;height:104px;z-index:1;pointer-events:none;overflow:visible}
+.arose *{stroke:#4b3120;stroke-width:.8;fill:none}.arose .f{fill:#f3e3bd}.arose .d{fill:#5b3c26}.arose text{font:italic 11px "IM Fell English",Georgia,serif;text-anchor:middle;fill:#7a2f26;stroke:none}
+.ag{display:block;overflow:visible}.ag *{fill:none;stroke:#3f2716;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}.ag .f{fill:#f8ecce}
+.adeco{position:absolute;transform:translate(-50%,-100%);opacity:.8;pointer-events:none}.adeco .ag *{stroke-width:1.05}
+.apin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;cursor:pointer;transition:filter .15s}
+.apin:hover,.apin:focus-visible{z-index:5;filter:drop-shadow(0 2px 3px rgba(80,40,10,.5))}.apin:focus-visible{outline:2px solid #7a2f26;outline-offset:2px;border-radius:4px}
+.apin:hover .f{fill:#fff8e4}
+.apin i{position:absolute;left:50%;bottom:-3px;width:9px;height:9px;margin-left:-4.500px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ec8f7a,#a5342b 55%,#6d1d16);box-shadow:1px 2px 2px rgba(50,20,5,.45)}
+.apin.mine i{background:radial-gradient(circle at 34% 30%,#a9c4dd,#40688f 55%,#23415f)}.apin.go i{background:radial-gradient(circle at 34% 30%,#e7cf86,#ab842f 55%,#6d5012)}
+.apin.temp{pointer-events:none}
+.apin em{position:absolute;right:-3px;top:-6px;min-width:18px;height:18px;border-radius:9px;background:#7a2f26;color:#fbeed0;font:600 11px/18px "Fredoka",sans-serif;text-align:center;padding:0 4px}
+.albl{position:absolute;text-align:center;white-space:nowrap;pointer-events:none;color:#3f2716;text-shadow:0 0 3px #f7e9c8,0 0 3px #f7e9c8,0 0 5px #f7e9c8;font-weight:600}
+.albl.go{color:#7a2f26}
+#aStr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;fill:none;stroke-linecap:round}
+#aTip{position:absolute;display:none;transform:translateX(-50%);background:#f7e9c8;border:1px solid #5b3c26;color:#3f2716;font-size:13px;line-height:1.5;padding:1px 9px;white-space:nowrap;pointer-events:none;z-index:6}
+.actl{position:absolute;right:30px;top:32px;z-index:4;display:flex;flex-direction:column;gap:5px}
+.actl button{width:36px;height:36px;font:20px/1 "Fredoka",sans-serif;color:#4b3120;background:#f3e3bd;border:1px solid #5b3c26;border-radius:2px;cursor:pointer;padding:0}.actl button:hover{background:#fff3d3}
+.aload{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;z-index:4}.aload[hidden]{display:none}
+.acard{position:absolute;z-index:6;width:372px;max-height:calc(100% - 32px);overflow:auto;background:#fbf4e3;border:1px solid #cdb68b;padding:22px 18px 14px;box-shadow:0 14px 30px rgba(60,34,12,.42),0 2px 5px rgba(60,34,12,.3);cursor:default;user-select:text;-webkit-user-select:text;color:#4b3120;touch-action:auto}
+.acard[hidden]{display:none}
+.acard h3{margin:0 26px 0 0;font-size:19px;line-height:1.35;color:#3f2716}
+.acard .ad{margin:1px 0 0;font:italic 14px/1.5 "IM Fell English",Georgia,"LXGW WenKai Screen",serif;color:#7a2f26}
+.acard .an{margin:4px 0 0;font-size:13.500px;line-height:1.6}
+.acx{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;background:none;color:#7a2f26;font-size:15px;cursor:pointer}
+.abk{font:inherit;font-size:13px;background:none;border:0;color:#7a2f26;padding:0;cursor:pointer;display:block;margin-bottom:2px}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.agrid.n1{grid-template-columns:62%;justify-content:center}.agrid.n2{grid-template-columns:repeat(2,1fr)}.agrid.n0{display:none}
+.agrid button{padding:4px 4px 11px;background:#fff;border:0;box-shadow:0 1px 4px rgba(60,34,12,.35);cursor:zoom-in;transform:rotate(var(--r));transition:transform .15s}
+.agrid button:hover,.agrid button:focus-visible{transform:rotate(0) scale(1.06);z-index:1}
+.agrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e8dcc2}
+.aw img{display:block;width:100%;max-height:230px;object-fit:cover;margin-top:12px}.aw small{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:#7d6248}.aw a{color:#7a2f26}
+.aact{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px}.aact label,.aact button{font:inherit;background:none;border:0;padding:2px 0;color:#7a2f26;cursor:pointer}
+.aen textarea{width:100%;min-height:56px;font-size:13.500px;margin:6px 0}
+.alist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-top:12px}
+.alist{align-items:start}.alist button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}.alist span{display:block;background:#fff;padding:4px;box-shadow:0 1px 4px rgba(60,34,12,.35)}.alist span.no{display:grid;place-items:center;aspect-ratio:1}
+.alist img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.alist b{display:block;font-weight:500;font-size:12.500px;line-height:1.4;margin-top:4px}.alist button:hover b{color:#7a2f26}
+.amsg{text-align:center;margin:12px 0 18px}
+#aLight{position:fixed;inset:0;z-index:99;background:rgba(38,22,10,.9);display:flex;align-items:center;justify-content:center;gap:10px;padding:16px}
+#aLight figure{margin:0;background:#fffdf6;padding:10px 10px 0;max-width:min(1020px,calc(100vw - 130px));box-shadow:0 20px 60px #000}
+#aLight img{display:block;max-width:100%;max-height:calc(100vh - 110px)}#aLight figcaption{display:flex;justify-content:space-between;gap:14px;padding:6px 2px 9px;font-size:14px;color:#4b3120}
+#aLight figcaption button{font:inherit;font-size:13px;background:none;border:0;color:#7a2f26;cursor:pointer}
+#aLight>button{flex:none;width:44px;height:44px;font-size:28px;line-height:1;color:#fbeed0;background:none;border:1px solid rgba(251,238,208,.4);border-radius:50%;cursor:pointer}#aLight .lx{position:absolute;right:16px;top:16px;font-size:17px}
+@media (max-width:760px){
+.atlas{isolation:auto}
+.aframe{inset:4px;outline-offset:-6px}.aframe s{width:13px;height:13px}.aframe s::after{inset:3px}
+.acar{left:17px;top:17px;padding:3px 10px 4px}.acar b{font-size:16px;letter-spacing:3px}.acar i{display:none}
+.arose{width:52px;height:52px;right:18px;bottom:20px}.actl{right:15px;top:17px}
+.apin i{width:7px;height:7px;margin-left:-3.500px}
+#aLight{padding:8px}#aLight figure{max-width:100%}#aLight .lp,#aLight .ln{position:absolute;bottom:22px}#aLight .lp{left:30px}#aLight .ln{right:30px}
+}
+.acard.low{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:72vh;z-index:50;padding:18px 16px 16px;border-width:1px 0 0;border-radius:10px 10px 0 0}
+@media (prefers-reduced-motion:reduce){.apin,.agrid button{transition:none}}

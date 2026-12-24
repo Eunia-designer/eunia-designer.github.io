@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fffdf9;--card:#fffaf4;--ink:#6b5548;--soft:#a8938a;--line:#e8dccd;--pink:#f3c3cf;--pink-d:#e58fa6;--blue:#bcd3ee;--blue-d:#7f9fc8;--latte:#c7a990;--cream:#fff6ea}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -100,30 +100,6 @@ linear-gradient(180deg,#e5effc 0%,#f3f8fe 20%,#f1f8ec 30%,#e5f1dd 100%)}
 .topic{font-size:20px;text-align:center;padding:18px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20fill%3D%27%23fff7f8%27%2F%3E%3Crect%20width%3D%2712%27%20height%3D%2724%27%20fill%3D%27%23f9d9e1%27%20opacity%3D%27.55%27%2F%3E%3Crect%20width%3D%2724%27%20height%3D%2712%27%20fill%3D%27%23f9d9e1%27%20opacity%3D%27.55%27%2F%3E%3C%2Fsvg%3E");border-radius:22px;margin-bottom:14px}
 audio{width:100%;margin:10px 0}
 footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font-size:14px;padding:0 0 30px}
-.mapwrap{position:relative;border-radius:22px;background:#dbe8f5;margin-bottom:8px;overflow:hidden;touch-action:none;box-shadow:inset 0 0 0 2px var(--blue)}
-#map{display:block;width:100%;height:auto;cursor:grab}
-#map.picking{cursor:crosshair}
-#map .ocean{fill:#dbe8f5}
-#map .grat{fill:none;stroke:#c3d6ec;stroke-width:.6;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
-#map .land{fill:#fff6ea;stroke:#d9c6b3;stroke-width:.6;vector-effect:non-scaling-stroke}
-#map .land:hover{fill:#fdebd6}
-#map .land.seen{fill:#f8d3dc}
-#map .land.seen:hover{fill:#f3bfcc}
-#map .route{fill:none;stroke:var(--pink-d);stroke-width:1.8;stroke-dasharray:5 4;opacity:.8;vector-effect:non-scaling-stroke}
-#map .pin{fill:#d9678a;stroke:#fff;cursor:pointer}
-#map .pin.mine{fill:var(--blue-d)}
-#map .pin.temp{fill:#e9b85a}
-.maptip{position:absolute;pointer-events:none;background:#fff;border:2px solid var(--line);padding:1px 10px;font-size:13px;border-radius:999px;display:none;white-space:nowrap;z-index:2}
-.mapctl{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
-.mapctl button.b{padding:2px 10px;font-size:14px;min-width:48px}
-.mappop{position:absolute;left:14px;bottom:14px;width:300px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(127,159,200,.25),inset 0 0 0 2px var(--line);padding:12px 28px 12px 14px;display:none;font-size:14px;line-height:1.6;z-index:2}
-.mappop img{width:100%;height:140px;object-fit:cover;margin-top:6px;display:block;border-radius:14px}
-.mappop .x{position:absolute;top:4px;right:6px}
-.popact{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.lnk{font:inherit;font-size:12.5px;background:none;border:0;color:var(--blue-d);cursor:pointer;padding:0}
-.credit{display:block;font-size:11px;color:var(--soft);margin-top:2px;line-height:1.4}
-.credit a{color:var(--soft)}
-#popNote textarea{min-height:52px;font-size:13px;margin:6px 0 4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:var(--soft);margin:0 0 18px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .cat{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:1px}
@@ -135,9 +111,10 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 .today h3{margin:4px 0 6px;font-size:19px;letter-spacing:2px}
 .today .hint{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20fill%3D%27%23f6f9fe%27%2F%3E%3Crect%20width%3D%2712%27%20height%3D%2724%27%20fill%3D%27%23d6e4f5%27%20opacity%3D%27.6%27%2F%3E%3Crect%20width%3D%2724%27%20height%3D%2712%27%20fill%3D%27%23d6e4f5%27%20opacity%3D%27.6%27%2F%3E%3C%2Fsvg%3E");border-radius:16px;padding:8px 12px;font-size:14.5px;margin:8px 0 12px}
 .today small a{color:var(--soft)}
-@media (max-width:600px){.today{grid-template-columns:1fr}.mapctl{right:9px;top:9px}.mappop{left:9px;bottom:9px;width:220px}.mappop img{height:120px}}
+@media (max-width:600px){.today{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="studio.css?v=5">
+<link rel="stylesheet" href="atlas.css?v=1">
 </head>
 <body>
 <header>
@@ -166,15 +143,20 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
   <p class="tip" id="hStat"></p>
 </section>
 
-<section id="trip">
+<section id="trip" data-wide="1">
   <h2>旅行手账</h2><p class="tip" id="tStat"></p>
-  <div class="mapwrap" id="mapWrap">
-    <svg id="map" viewBox="0 0 960 500" role="img" aria-label="可以拖动和放大的世界地图，标着去过的地方"></svg>
-    <div class="maptip" id="mapTip"></div>
-    <div class="mapctl"><button class="b g" id="mIn" aria-label="放大">＋</button><button class="b g" id="mOut" aria-label="缩小">－</button><button class="b g" id="mUK">英国</button><button class="b g" id="mAll">全球</button></div>
-    <div class="mappop" id="mapPop"></div>
+  <div class="atabs" id="aTabs"></div>
+  <div class="atlas" id="aWrap" role="application" aria-label="旅行地图，点地标看照片">
+    <canvas id="aCv"></canvas><div id="aPins"></div>
+    <div class="aframe" aria-hidden="true"><s></s><s></s><s></s><s></s></div>
+    <div class="acar" id="aCar"></div>
+    <svg class="arose" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="34"/><circle r="30"/><g id="roseA"><path class="f" d="M0-46L6-7 0 0z"/><path class="d" d="M0-46L-6-7 0 0z"/></g><use href="#roseA" transform="rotate(90)"/><use href="#roseA" transform="rotate(180)"/><use href="#roseA" transform="rotate(270)"/><g id="roseB"><path class="f" d="M0-28L5-9 0 0z"/><path class="d" d="M0-28L-5-9 0 0z"/></g><use href="#roseB" transform="rotate(45)"/><use href="#roseB" transform="rotate(135)"/><use href="#roseB" transform="rotate(225)"/><use href="#roseB" transform="rotate(315)"/><text y="-47.5">N</text></svg>
+    <svg id="aStr" aria-hidden="true"></svg><div id="aTip"></div>
+    <div class="actl"><button id="aIn" aria-label="放大">＋</button><button id="aOut" aria-label="缩小">－</button><button id="aFit" aria-label="看整张图">⤢</button></div>
+    <div class="aload" id="aLoad">正在展开地图…</div>
+    <div class="acard" id="aCard" hidden></div>
   </div>
-  <div class="legend"><span><i style="background:#e3bdb5"></i>去过的国家</span><span><i style="background:var(--pink-d)"></i>去过的地方</span><span><i style="background:var(--blue-d)"></i>手账里点亮的</span><span id="mapMsg">拖动移动 · 滚轮或双击放大 · 点标记看照片</span></div>
+  <p class="tip amsg">点地标，旁边会出来照片 · 点照片看大图 · 右上角 ＋ － 放大 · 点过地图后也可以用滚轮</p>
   <div class="row"><input id="tName" class="grow" placeholder="地点，比如：Bath"><input id="tDate" type="date"></div>
   <textarea id="tNote" placeholder="一句话记录：吃了什么、拍了什么、什么最难忘"></textarea>
   <div class="row" style="margin-top:8px"><button class="b g" id="tPick">📍 在地图上选位置</button><span id="tPickMsg" style="color:var(--soft);font-size:13px"></span></div>
@@ -223,6 +205,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 </footer>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
+<script src="atlas.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -308,66 +291,10 @@ function tRender(){
   S.set('trips',trips);drawPins()}
 function shrink(file){return new Promise(res=>{if(!file)return res('');const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=360,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.onerror=()=>res('');im.src=fr.result};fr.onerror=()=>res('');fr.readAsDataURL(file)})}
 $('tAdd').onclick=async()=>{const name=$('tName').value.trim();if(!name)return;const img=await shrink($('tImg').files[0]);const t={name,date:$('tDate').value,note:$('tNote').value.trim(),img};if(M.pick){t.lat=M.pick.lat;t.lng=M.pick.lng}trips.unshift(t);M.pick=null;$('tPickMsg').textContent='';$('tPick').textContent='📍 在地图上选位置';$('tName').value=$('tNote').value='';$('tImg').value='';tRender()};
-$('tGrid').onclick=e=>{const d=e.target.dataset;if(d.d!==undefined){trips.splice(d.d,1);tRender()}else if(d.f!==undefined){const t=trips[d.f];flyTo(t.lng,t.lat,10);showPop({...t,kind:'mine'})}};
+$('tGrid').onclick=e=>{const d=e.target.dataset;if(d.d!==undefined){trips.splice(d.d,1);tRender()}else if(d.f!==undefined){const t=trips[d.f];ATLAS.fly(t)}};
 
-/* 世界地图：你去过的地方写在 VISITED 里（name 地名，lat 纬度，lng 经度，date 时间，note 一句话） */
-const VISITED=[
-  {name:'东京',lat:35.6812,lng:139.7671},
-  {name:'涩谷',lat:35.6595,lng:139.7005},
-  {name:'原宿',lat:35.6702,lng:139.7027},
-  {name:'银座',lat:35.6717,lng:139.765},
-  {name:'横滨',lat:35.4437,lng:139.638},
-  {name:'轻井泽',lat:36.3484,lng:138.597},
-  {name:'青森',lat:40.8222,lng:140.7474},
-  {name:'多伦多',lat:43.6532,lng:-79.3832},
-  {name:'蒙特利尔',lat:45.5019,lng:-73.5674,img:'photos/montreal.jpg',own:1},
-  {name:'Oakville',lat:43.4675,lng:-79.6877},
-  {name:'伦敦',lat:51.5074,lng:-0.1278},
-  {name:'约克',lat:53.959,lng:-1.0815},
-  {name:'布莱顿',lat:50.8225,lng:-0.1372,img:'photos/brighton.jpg',own:1},
-  {name:'邱园',lat:51.4787,lng:-0.2956},
-  {name:'牛津街天使灯',lat:51.5152,lng:-0.1418},
-  {name:'圣保罗大教堂',lat:51.5138,lng:-0.0984},
-  {name:'Camden Lock',lat:51.5414,lng:-0.1466},
-  {name:'贝克街',lat:51.5226,lng:-0.1571},
-  {name:'大英博物馆',lat:51.5194,lng:-0.127,img:'photos/british-museum.jpg',own:1},
-  {name:'格拉斯哥',lat:55.8642,lng:-4.2518,note:'苏格兰高地 · 第一天 · 出发',route:'苏格兰高地'},
-  {name:'卢斯小镇',lat:56.101,lng:-4.638,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
-  {name:'罗蒙湖',lat:56.15,lng:-4.62,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
-  {name:'格兰科峡谷',lat:56.666,lng:-5.03,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
-  {name:'本尼维斯山',lat:56.7969,lng:-5.0036,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
-  {name:'格兰芬南铁路高架桥',lat:56.8763,lng:-5.4318,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
-  {name:'因弗内斯',lat:57.4778,lng:-4.2247,note:'苏格兰高地 · 第一天',route:'苏格兰高地'},
-  {name:'爱伦多纳城堡（水中城堡）',lat:57.274,lng:-5.5161,note:'苏格兰高地 · 第二天',route:'苏格兰高地'},
-  {name:'天空岛跨海大桥',lat:57.2765,lng:-5.729,note:'苏格兰高地 · 第二天',route:'苏格兰高地'},
-  {name:'波特里小镇',lat:57.4125,lng:-6.1964,note:'苏格兰高地 · 第二天 · 天空岛',route:'苏格兰高地'},
-  {name:'斯托老人山',lat:57.507,lng:-6.183,note:'苏格兰高地 · 第二天 · 天空岛',route:'苏格兰高地'},
-  {name:'裙岩瀑布',lat:57.6113,lng:-6.172,note:'苏格兰高地 · 第二天 · 天空岛',route:'苏格兰高地'},
-  {name:'力特瀑布',lat:57.565,lng:-6.149,note:'苏格兰高地 · 第二天 · 天空岛',route:'苏格兰高地'},
-  {name:'奎雷英山口',lat:57.644,lng:-6.265,note:'苏格兰高地 · 第二天 · 天空岛',route:'苏格兰高地'},
-  {name:'内斯塔角灯塔',lat:57.4233,lng:-6.788,note:'苏格兰高地 · 第二天 · 天空岛（当晚住天空岛）',route:'苏格兰高地'},
-  {name:'奥古斯堡',lat:57.1448,lng:-4.681,note:'苏格兰高地 · 第三天',route:'苏格兰高地'},
-  {name:'皮特洛赫里',lat:56.7042,lng:-3.7297,note:'苏格兰高地 · 第三天',route:'苏格兰高地'},
-  {name:'凯恩戈姆斯国家公园',lat:57.08,lng:-3.67,note:'苏格兰高地 · 第三天',route:'苏格兰高地'},
-  {name:'福斯铁桥',lat:56.0006,lng:-3.3884,note:'苏格兰高地 · 第三天 · 世界上第一座钢铁桥',route:'苏格兰高地'},
-  {name:'爱丁堡',lat:55.9533,lng:-3.1883,note:'苏格兰高地 · 第三天 · 终点',route:'苏格兰高地'},
-  {name:'南京',lat:32.0603,lng:118.7969,img:'photos/nanjing.jpg',own:1},
-  {name:'苏州',lat:31.2989,lng:120.5853},
-  {name:'上海',lat:31.2304,lng:121.4737},
-  {name:'杭州',lat:30.2741,lng:120.1551,img:'photos/hangzhou.jpg',own:1},
-  {name:'无锡',lat:31.4912,lng:120.3119},
-  {name:'周庄',lat:31.1166,lng:120.8456},
-  {name:'哈尔滨',lat:45.8038,lng:126.535},
-  {name:'长白山',lat:42.006,lng:128.056},
-  {name:'北京',lat:39.9163,lng:116.3972},
-  {name:'厦门',lat:24.4798,lng:118.0894},
-  {name:'澳门',lat:22.1975,lng:113.5409},
-  {name:'兰州',lat:36.0611,lng:103.8343},
-  {name:'敦煌莫高窟',lat:40.042,lng:94.808},
-  {name:'海南',lat:19.2,lng:109.73}
-];
-const ZH={"100":"保加利亚","104":"缅甸","108":"布隆迪","112":"白俄罗斯","116":"柬埔寨","120":"喀麦隆","124":"加拿大","132":"佛得角","136":"开曼群岛","140":"中非","144":"斯里兰卡","148":"乍得","152":"智利","156":"中国","158":"中国台湾","170":"哥伦比亚","174":"科摩罗","178":"刚果（布）","180":"刚果（金）","184":"库克群岛","188":"哥斯达黎加","191":"克罗地亚","192":"古巴","196":"塞浦路斯","203":"捷克","204":"贝宁","208":"丹麦","212":"多米尼克","214":"多米尼加","218":"厄瓜多尔","222":"萨尔瓦多","226":"赤道几内亚","231":"埃塞俄比亚","232":"厄立特里亚","233":"爱沙尼亚","234":"法罗群岛","238":"福克兰群岛","239":"南乔治亚和南桑威奇群岛","242":"斐济","246":"芬兰","248":"奥兰","250":"法国","258":"法属波利尼西亚","260":"法属南部领地","262":"吉布提","266":"加蓬","268":"格鲁吉亚","270":"冈比亚","275":"巴勒斯坦","276":"德国","288":"加纳","296":"基里巴斯","300":"希腊","304":"格陵兰","308":"格林纳达","316":"关岛","320":"危地马拉","324":"几内亚","328":"圭亚那","332":"海地","334":"赫德岛和麦克唐纳群岛","336":"梵蒂冈","340":"洪都拉斯","344":"中国香港","348":"匈牙利","352":"冰岛","356":"印度","360":"印尼","364":"伊朗","368":"伊拉克","372":"爱尔兰","376":"以色列","380":"意大利","384":"科特迪瓦","388":"牙买加","392":"日本","398":"哈萨克斯坦","400":"约旦","404":"肯尼亚","408":"朝鲜","410":"韩国","414":"科威特","417":"吉尔吉斯斯坦","418":"老挝","422":"黎巴嫩","426":"莱索托","428":"拉脱维亚","430":"利比里亚","434":"利比亚","438":"列支敦士登","440":"立陶宛","442":"卢森堡","446":"中国澳门","450":"马达加斯加","454":"马拉维","458":"马来西亚","462":"马尔代夫","466":"马里","470":"马耳他","478":"毛里塔尼亚","480":"毛里求斯","484":"墨西哥","492":"摩纳哥","496":"蒙古","498":"摩尔多瓦","499":"黑山","500":"蒙特塞拉特","504":"摩洛哥","508":"莫桑比克","512":"阿曼","516":"纳米比亚","520":"瑙鲁","524":"尼泊尔","528":"荷兰","531":"库拉索","533":"阿鲁巴","534":"荷属圣马丁","540":"新喀里多尼亚","548":"瓦努阿图","554":"新西兰","558":"尼加拉瓜","562":"尼日尔","566":"尼日利亚","570":"纽埃","574":"诺福克岛","578":"挪威","580":"北马里亚纳群岛","583":"密克罗尼西亚联邦","584":"马绍尔群岛","585":"帕劳","586":"巴基斯坦","591":"巴拿马","598":"巴布亚新几内亚","600":"巴拉圭","604":"秘鲁","608":"菲律宾","612":"皮特凯恩群岛","616":"波兰","620":"葡萄牙","624":"几内亚比绍","626":"东帝汶","630":"波多黎各","634":"卡塔尔","642":"罗马尼亚","643":"俄罗斯","646":"卢旺达","652":"圣巴泰勒米","654":"圣赫勒拿、阿森松和特里斯坦-达库尼亚","659":"圣基茨和尼维斯","660":"安圭拉","662":"圣卢西亚","663":"法属圣马丁","666":"圣皮埃尔和密克隆","670":"圣文森特和格林纳丁斯","674":"圣马力诺","678":"圣多美和普林西比","682":"沙特阿拉伯","686":"塞内加尔","688":"塞尔维亚","690":"塞舌尔","694":"塞拉利昂","702":"新加坡","703":"斯洛伐克","704":"越南","705":"斯洛文尼亚","706":"索马里","710":"南非","716":"津巴布韦","724":"西班牙","728":"南苏丹","729":"苏丹","732":"阿拉伯撒哈拉民主共和国","740":"苏里南","748":"斯威士兰","752":"瑞典","756":"瑞士","760":"叙利亚","762":"塔吉克斯坦","764":"泰国","768":"多哥","776":"汤加","780":"特立尼达和多巴哥","784":"阿联酋","788":"突尼斯","792":"土耳其","795":"土库曼斯坦","796":"特克斯和凯科斯群岛","800":"乌干达","804":"乌克兰","807":"北马其顿","818":"埃及","826":"英国","831":"根西","832":"泽西","833":"马恩岛","834":"坦桑尼亚","840":"美国","850":"美属维尔京群岛","854":"布基纳法索","858":"乌拉圭","860":"乌兹别克斯坦","862":"委内瑞拉","876":"瓦利斯和富图纳","882":"萨摩亚","887":"也门","894":"赞比亚","016":"美属萨摩亚","086":"英属印度洋领地","060":"百慕大","092":"英属维尔京群岛","090":"所罗门群岛","096":"文莱","076":"巴西","072":"博茨瓦纳","070":"波黑","068":"玻利维亚","064":"不丹","084":"伯利兹","056":"比利时","052":"巴巴多斯","050":"孟加拉国","048":"巴林","044":"巴哈马","031":"阿塞拜疆","040":"奥地利","036":"澳大利亚","051":"亚美尼亚","032":"阿根廷","028":"安提瓜和巴布达","024":"安哥拉","020":"安道尔","012":"阿尔及利亚","008":"阿尔巴尼亚","004":"阿富汗","010":"南极洲"};
-var M={ready:false,k:1,picking:false,pick:null};
+/* 地图在 atlas.js，地点和照片在 atlas/data.json */
+var M={pick:null};
 /* 地图弹窗里的照片：先用维基百科上的代表照片，换成自己的照片后就显示自己的 */
 const WIKI_T={"东京": "Tokyo Tower", "涩谷": "Shibuya Crossing", "原宿": "Takeshita Street", "银座": "Ginza", "横滨": "Minato Mirai 21", "轻井泽": "Karuizawa, Nagano", "青森": "Aomori Nebuta Matsuri", "多伦多": "Toronto", "蒙特利尔": "Notre-Dame Basilica (Montreal)", "Oakville": "Oakville, Ontario", "伦敦": "Tower Bridge", "约克": "York Minster", "布莱顿": "Brighton Palace Pier", "邱园": "Kew Gardens", "牛津街天使灯": "Oxford Street", "圣保罗大教堂": "St Paul's Cathedral", "Camden Lock": "Camden Market", "贝克街": "Sherlock Holmes Museum", "大英博物馆": "British Museum", "格拉斯哥": "Glasgow", "卢斯小镇": "Luss", "罗蒙湖": "Loch Lomond", "格兰科峡谷": "Buachaille Etive Mòr", "本尼维斯山": "Ben Nevis", "格兰芬南铁路高架桥": "Glenfinnan Viaduct", "因弗内斯": "Inverness", "爱伦多纳城堡（水中城堡）": "Eilean Donan", "天空岛跨海大桥": "Skye Bridge", "波特里小镇": "Portree", "斯托老人山": "The Storr", "裙岩瀑布": "Kilt Rock", "力特瀑布": "Trotternish", "奎雷英山口": "Quiraing", "内斯塔角灯塔": "Neist Point", "奥古斯堡": "Fort Augustus", "皮特洛赫里": "Pitlochry", "凯恩戈姆斯国家公园": "Cairngorms National Park", "福斯铁桥": "Forth Bridge", "爱丁堡": "Edinburgh Castle", "南京": "Sun Yat-sen Mausoleum", "苏州": "Humble Administrator's Garden", "上海": "The Bund", "杭州": "West Lake", "无锡": "Lake Tai", "周庄": "Zhouzhuang", "哈尔滨": "Harbin International Ice and Snow Sculpture Festival", "长白山": "Heaven Lake", "兰州": "Zhongshan Bridge", "敦煌莫高窟": "Mogao Caves", "海南": "Sanya", "北京": "Temple of Heaven", "厦门": "Gulangyu", "澳门": "Ruins of St. Paul's"};
 var PM=S.get('placeMine',{}),WIKI={};
@@ -385,64 +312,9 @@ async function wikiPic(t){
     return WIKI[t]={src:ii.thumburl||ii.url,page:ii.descriptionurl,artist:txt(m.Artist&&m.Artist.value).slice(0,60),license:txt(m.LicenseShortName&&m.LicenseShortName.value)};
   }catch(e){return WIKI[t]=null}
 }
-function allPlaces(){return VISITED.map(p=>({...p,kind:'seen'})).concat(trips.filter(t=>t.lat!=null).map(t=>({...t,kind:'mine'})))}
-function showTip(ev,text){const r=$('mapWrap').getBoundingClientRect(),tip=$('mapTip');tip.textContent=text;tip.style.display='block';tip.style.left=Math.min(ev.clientX-r.left+12,r.width-tip.offsetWidth-6)+'px';tip.style.top=(ev.clientY-r.top+14)+'px'}
-function hideTip(){$('mapTip').style.display='none'}
-function showPop(d){
-  const p=$('mapPop'),mine=PM[d.name]||{},img=mine.img||d.img,note=mine.note!=null?mine.note:(d.note||''),tok=M.popTok=(M.popTok||0)+1;
-  p.innerHTML=`<button class="x" id="popX" aria-label="关闭">✕</button><b>📍 ${esc(d.name)}</b>${d.date?`<br><small style="color:var(--soft)">${esc(d.date)}</small>`:''}${note?`<div>${esc(note)}</div>`:''}<div id="popImg">${img?`<img src="${img}" alt="${esc(d.name)}">${d.own&&!mine.img?'<small class="credit">📷 我拍的</small>':''}`:(WIKI_T[d.name]?'<small style="color:var(--soft)">正在找图…</small>':'')}</div><div class="popact"><label class="lnk">📷 换成我的照片<input type="file" accept="image/*" id="popFile" hidden></label>${mine.img?'<button class="lnk" id="popReset">用回原来的图</button>':''}<button class="lnk" id="popEdit">✎ 写一句</button></div><div id="popNote" hidden><textarea id="popTxt" placeholder="写一句这次旅行：和谁去的、吃了什么、最难忘的是什么">${esc(note)}</textarea><button class="b g" id="popSave">保存</button></div>`;
-  p.style.display='block';
-  const save=m=>{PM[d.name]=m;S.set('placeMine',PM);showPop(d)};
-  $('popX').onclick=()=>p.style.display='none';
-  $('popFile').onchange=async e=>{const im=await shrink(e.target.files[0]);if(im)save({...(PM[d.name]||{}),img:im})};
-  if($('popReset'))$('popReset').onclick=()=>{const m={...(PM[d.name]||{})};delete m.img;save(m)};
-  $('popEdit').onclick=()=>{$('popNote').hidden=false;$('popTxt').focus()};
-  $('popSave').onclick=()=>save({...(PM[d.name]||{}),note:$('popTxt').value.trim()});
-  if(!img&&WIKI_T[d.name])wikiPic(WIKI_T[d.name]).then(w=>{const box=$('popImg');if(M.popTok!==tok||!box)return;box.innerHTML=w?`<img src="${esc(w.src)}" alt="${esc(d.name)}"><small class="credit"><a href="${esc(w.page)}" target="_blank" rel="noopener">照片来源</a>${w.artist?' · '+esc(w.artist):''}${w.license?' · '+esc(w.license):''}</small>`:'<small style="color:var(--soft)">暂时没找到图，可以换成自己的照片</small>'});
-}
-function pinR(d){return (d.kind==='temp'?7:5.5)/M.k}
-function flyTo(lng,lat,k){if(!M.ready||!M.svg)return;const [x,y]=M.proj([lng,lat]);M.svg.transition().duration(700).call(M.zoom.transform,d3.zoomIdentity.translate(480-k*x,250-k*y).scale(k))}
-function drawPins(){
-  const real=allPlaces();
-  if(!M.ready||!M.pins){$('tStat').textContent=`已经点亮 ${trips.length} 个地方 ✨`;return}
-  const pts=real.concat(M.pick?[{...M.pick,name:$('tName').value.trim()||'新地点',kind:'temp'}]:[]).map(p=>({...p,xy:M.proj([p.lng,p.lat])})).filter(p=>p.xy);
-  M.routes.selectAll('path').data(d3.groups(VISITED.filter(p=>p.route),p=>p.route)).join('path').attr('class','route').attr('d',([,ps])=>d3.line()(ps.map(p=>M.proj([p.lng,p.lat]))));
-  M.pins.selectAll('circle').data(pts).join('circle').attr('class',d=>'pin '+d.kind).attr('cx',d=>d.xy[0]).attr('cy',d=>d.xy[1]).attr('r',pinR).attr('stroke-width',1.4/M.k)
-    .on('mousemove',(ev,d)=>showTip(ev,d.name)).on('mouseleave',hideTip).on('click',(ev,d)=>{ev.stopPropagation();showPop(d)});
-  const seen=new Set();
-  for(const p of real){const f=M.feats.find(f=>d3.geoContains(f,[p.lng,p.lat]));if(f)seen.add(f.id)}
-  M.land.classed('seen',d=>seen.has(d.id));
-  $('tStat').textContent=`去过 ${seen.size} 个国家 · ${real.length} 个地方 ✨`;
-}
-async function initMap(){
-  if(M.ready||M.loading)return;
-  if(!window.d3||!window.topojson){$('mapMsg').textContent='地图没加载出来，刷新一下试试';return}
-  M.loading=true;
-  let world;try{world=await (await fetch('lib/world-50m.json')).json()}catch(e){M.loading=false;$('mapMsg').textContent='地图没加载出来，刷新一下试试';return}
-  const svg=d3.select('#map'),root=svg.append('g');
-  M.proj=d3.geoNaturalEarth1().fitExtent([[12,12],[948,488]],{type:'Sphere'});
-  M.path=d3.geoPath(M.proj);
-  root.append('path').attr('class','ocean').attr('d',M.path({type:'Sphere'}));
-  root.append('path').attr('class','grat').attr('d',M.path(d3.geoGraticule10()));
-  M.feats=topojson.feature(world,world.objects.countries).features;
-  M.land=root.append('g').selectAll('path').data(M.feats).join('path').attr('class','land').attr('d',M.path)
-    .on('mousemove',(ev,d)=>showTip(ev,ZH[d.id]||d.properties.name)).on('mouseleave',hideTip);
-  M.routes=root.append('g');
-  M.pins=root.append('g');
-  M.zoom=d3.zoom().scaleExtent([1,80]).translateExtent([[0,0],[960,500]]).on('zoom',ev=>{M.k=ev.transform.k;root.attr('transform',ev.transform);M.pins.selectAll('circle').attr('r',pinR).attr('stroke-width',1.4/M.k);hideTip()});
-  svg.call(M.zoom);
-  svg.on('click',ev=>{if(!M.picking)return;const ll=M.proj.invert(d3.pointer(ev,root.node()));if(!ll)return;M.pick={lng:+ll[0].toFixed(4),lat:+ll[1].toFixed(4)};M.picking=false;svg.classed('picking',false);$('tPick').textContent='📍 重新选位置';$('tPickMsg').textContent='位置选好了，填好名字点「点亮这个地方」';drawPins()});
-  M.svg=svg;M.ready=true;M.loading=false;
-  $('mIn').onclick=()=>svg.transition().duration(300).call(M.zoom.scaleBy,2);
-  $('mOut').onclick=()=>svg.transition().duration(300).call(M.zoom.scaleBy,.5);
-  $('mAll').onclick=()=>svg.transition().duration(500).call(M.zoom.transform,d3.zoomIdentity);
-  $('mUK').onclick=()=>{const f=M.feats.find(f=>f.id==='826');const [[x0,y0],[x1,y1]]=M.path.bounds(f);const k=Math.min(80,.8/Math.max((x1-x0)/960,(y1-y0)/500));svg.transition().duration(700).call(M.zoom.transform,d3.zoomIdentity.translate(480-k*(x0+x1)/2,250-k*(y0+y1)/2).scale(k))};
-  drawPins();
-  const qp=new URLSearchParams(location.search).get('place');
-  if(qp){const d=allPlaces().find(p=>p.name===qp);if(d){flyTo(d.lng,d.lat,7);showPop(d)}}
-}
-$('tPick').onclick=()=>{M.picking=true;$('map').classList.add('picking');$('tPick').textContent='在地图上点一下…';$('tPickMsg').textContent='可以先放大再点，位置更准';initMap()};
-$('tName').addEventListener('input',()=>{if(M.pick)drawPins()});
+function drawPins(){ATLAS.pins()}
+function initMap(){ATLAS.init()}
+$('tPick').onclick=()=>{ATLAS.pick();$('tPick').textContent='在地图上点一下…';$('tPickMsg').textContent='可以先换图、放大再点，位置更准';$('aWrap').scrollIntoView({block:'center',behavior:'smooth'})};
 tRender();
 
 /* 速写 */
