@@ -114,8 +114,8 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 @media (max-width:600px){.today{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="studio.css?v=8">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="atlas.css?v=1">
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="atlas.css?v=2">
 </head>
 <body>
 <header>
@@ -149,15 +149,13 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
   <div class="atabs" id="aTabs"></div>
   <div class="atlas" id="aWrap" role="application" aria-label="旅行地图，点地标看照片">
     <canvas id="aCv"></canvas><div id="aPins"></div>
-    <div class="aframe" aria-hidden="true"><s></s><s></s><s></s><s></s></div>
-    <div class="acar" id="aCar"></div>
-    <svg class="arose" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="34"/><circle r="30"/><g id="roseA"><path class="f" d="M0-46L6-7 0 0z"/><path class="d" d="M0-46L-6-7 0 0z"/></g><use href="#roseA" transform="rotate(90)"/><use href="#roseA" transform="rotate(180)"/><use href="#roseA" transform="rotate(270)"/><g id="roseB"><path class="f" d="M0-28L5-9 0 0z"/><path class="d" d="M0-28L-5-9 0 0z"/></g><use href="#roseB" transform="rotate(45)"/><use href="#roseB" transform="rotate(135)"/><use href="#roseB" transform="rotate(225)"/><use href="#roseB" transform="rotate(315)"/><text y="-47.5">N</text></svg>
     <svg id="aStr" aria-hidden="true"></svg><div id="aTip"></div>
     <div class="actl"><button id="aIn" aria-label="放大">＋</button><button id="aOut" aria-label="缩小">－</button><button id="aFit" aria-label="看整张图">⤢</button></div>
     <div class="aload" id="aLoad">正在展开地图…</div>
     <div class="acard" id="aCard" hidden></div>
   </div>
   <p class="tip amsg">点地标，旁边会出来照片 · 点照片看大图 · 右上角 ＋ － 放大 · 点过地图后也可以用滚轮</p>
+  <details class="aroster" open><summary>全部地标</summary><div id="aAll"></div></details>
   <div class="row"><input id="tName" class="grow" placeholder="地点，比如：Bath"><input id="tDate" type="date"></div>
   <textarea id="tNote" placeholder="一句话记录：吃了什么、拍了什么、什么最难忘"></textarea>
   <div class="row" style="margin-top:8px"><button class="b g" id="tPick">📍 在地图上选位置</button><span id="tPickMsg" style="color:var(--soft);font-size:13px"></span></div>
@@ -206,7 +204,7 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 </footer>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="atlas.js?v=1"></script>
+<script src="atlas.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -373,8 +371,8 @@ $('kSave').onclick=()=>{klog.unshift({t:kCur,d:today(),c:$('kC').value,f:$('kF')
 kRender();
 </script>
 <script src="games.js?v=1"></script>
-<script src="dossier.js?v=2"></script>
+<script src="dossier.js?v=3"></script>
 <script src="words.js?v=1"></script>
-<script src="studio.js?v=7"></script>
+<script src="studio.js?v=8"></script>
 </body>
 </html>

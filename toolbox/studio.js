@@ -40,7 +40,7 @@ inits.oc=async()=>{
    if(list.length<max){const d=E('button','k-pic','＋ 放图');d.onclick=async()=>{for(const fl of(await pick(k!=='art')).slice(0,max-list.length)){try{const s=await small(fl,k==='art'?1800:900);if(k==='art')o.art=s;else o[k].push({src:s,cap:''})}catch{note('这张图打不开')}}form();chg()};g.append(d)}f.append(g)};
   pics('art','立绘（透明底最好看）',1);pics('faces','表情，最多 6 个',6,'开心');pics('outs','服装，最多 4 套',4,'主战服')}
  function sel(){$('ocSel').replaceChildren(...all.map((o,n)=>new Option(o.name||'没名字',n,false,n===i)));;accent()}
- const TP=[['case'],['lab'],['blue'],['tabs'],['news'],['plate'],['game'],['film'],['pass'],['want'],['manga'],['tarot'],['v','简洁竖版'],['h','简洁横版']].map(([k,n])=>[k,n||DOSSIER.T.find(t=>t.id===k).name]),tpl=o=>TP.some(t=>t[0]===o.tpl)?o.tpl:o.lay==='h'?'h':'v';
+ const TP=[['desk'],['dress'],['case'],['lab'],['blue'],['tabs'],['news'],['plate'],['game'],['film'],['pass'],['want'],['manga'],['tarot'],['v','简洁竖版'],['h','简洁横版']].map(([k,n])=>[k,n||DOSSIER.T.find(t=>t.id===k).name]),tpl=o=>TP.some(t=>t[0]===o.tpl)?o.tpl:o.lay==='h'?'h':'v';
  /* 把一个角色按模板画到画布上 */
  async function render(o,C,scale=1,id=tpl(o)){
   if(id==='v'||id==='h'){const f=scale===1?C:E('canvas');await paint({...o,lay:id},f);if(f!==C){C.width=f.width*scale;C.height=f.height*scale;C.getContext('2d').drawImage(f,0,0,C.width,C.height)}return}

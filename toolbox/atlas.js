@@ -1,12 +1,13 @@
-/* 旅行图志：羊皮纸地图。地点和照片在 atlas/data.json，地形在 atlas/geo-*.json */
+/* 旅行地图。地点和照片在 atlas/data.json，地形在 atlas/geo-*.json */
 window.ATLAS=(()=>{
-const INK='#4b3120',RED='#a5342b',PAPER='#f3e5c4';
-let D=null,GEO={},cur=null,W=0,H=0,proj=null,T=d3.zoomIdentity,P={},zoom=null,pick=null,picking=false,openIt=null,busy=null,opts=[],own={};
+const RED='#d9678a',SEA='#dbe8f5';
+const ZH={"100":"保加利亚","104":"缅甸","108":"布隆迪","112":"白俄罗斯","116":"柬埔寨","120":"喀麦隆","124":"加拿大","132":"佛得角","136":"开曼群岛","140":"中非","144":"斯里兰卡","148":"乍得","152":"智利","156":"中国","158":"中国台湾","170":"哥伦比亚","174":"科摩罗","178":"刚果（布）","180":"刚果（金）","184":"库克群岛","188":"哥斯达黎加","191":"克罗地亚","192":"古巴","196":"塞浦路斯","203":"捷克","204":"贝宁","208":"丹麦","212":"多米尼克","214":"多米尼加","218":"厄瓜多尔","222":"萨尔瓦多","226":"赤道几内亚","231":"埃塞俄比亚","232":"厄立特里亚","233":"爱沙尼亚","234":"法罗群岛","238":"福克兰群岛","239":"南乔治亚和南桑威奇群岛","242":"斐济","246":"芬兰","248":"奥兰","250":"法国","258":"法属波利尼西亚","260":"法属南部领地","262":"吉布提","266":"加蓬","268":"格鲁吉亚","270":"冈比亚","275":"巴勒斯坦","276":"德国","288":"加纳","296":"基里巴斯","300":"希腊","304":"格陵兰","308":"格林纳达","316":"关岛","320":"危地马拉","324":"几内亚","328":"圭亚那","332":"海地","334":"赫德岛和麦克唐纳群岛","336":"梵蒂冈","340":"洪都拉斯","344":"中国香港","348":"匈牙利","352":"冰岛","356":"印度","360":"印尼","364":"伊朗","368":"伊拉克","372":"爱尔兰","376":"以色列","380":"意大利","384":"科特迪瓦","388":"牙买加","392":"日本","398":"哈萨克斯坦","400":"约旦","404":"肯尼亚","408":"朝鲜","410":"韩国","414":"科威特","417":"吉尔吉斯斯坦","418":"老挝","422":"黎巴嫩","426":"莱索托","428":"拉脱维亚","430":"利比里亚","434":"利比亚","438":"列支敦士登","440":"立陶宛","442":"卢森堡","446":"中国澳门","450":"马达加斯加","454":"马拉维","458":"马来西亚","462":"马尔代夫","466":"马里","470":"马耳他","478":"毛里塔尼亚","480":"毛里求斯","484":"墨西哥","492":"摩纳哥","496":"蒙古","498":"摩尔多瓦","499":"黑山","500":"蒙特塞拉特","504":"摩洛哥","508":"莫桑比克","512":"阿曼","516":"纳米比亚","520":"瑙鲁","524":"尼泊尔","528":"荷兰","531":"库拉索","533":"阿鲁巴","534":"荷属圣马丁","540":"新喀里多尼亚","548":"瓦努阿图","554":"新西兰","558":"尼加拉瓜","562":"尼日尔","566":"尼日利亚","570":"纽埃","574":"诺福克岛","578":"挪威","580":"北马里亚纳群岛","583":"密克罗尼西亚联邦","584":"马绍尔群岛","585":"帕劳","586":"巴基斯坦","591":"巴拿马","598":"巴布亚新几内亚","600":"巴拉圭","604":"秘鲁","608":"菲律宾","612":"皮特凯恩群岛","616":"波兰","620":"葡萄牙","624":"几内亚比绍","626":"东帝汶","630":"波多黎各","634":"卡塔尔","642":"罗马尼亚","643":"俄罗斯","646":"卢旺达","652":"圣巴泰勒米","654":"圣赫勒拿、阿森松和特里斯坦-达库尼亚","659":"圣基茨和尼维斯","660":"安圭拉","662":"圣卢西亚","663":"法属圣马丁","666":"圣皮埃尔和密克隆","670":"圣文森特和格林纳丁斯","674":"圣马力诺","678":"圣多美和普林西比","682":"沙特阿拉伯","686":"塞内加尔","688":"塞尔维亚","690":"塞舌尔","694":"塞拉利昂","702":"新加坡","703":"斯洛伐克","704":"越南","705":"斯洛文尼亚","706":"索马里","710":"南非","716":"津巴布韦","724":"西班牙","728":"南苏丹","729":"苏丹","732":"阿拉伯撒哈拉民主共和国","740":"苏里南","748":"斯威士兰","752":"瑞典","756":"瑞士","760":"叙利亚","762":"塔吉克斯坦","764":"泰国","768":"多哥","776":"汤加","780":"特立尼达和多巴哥","784":"阿联酋","788":"突尼斯","792":"土耳其","795":"土库曼斯坦","796":"特克斯和凯科斯群岛","800":"乌干达","804":"乌克兰","807":"北马其顿","818":"埃及","826":"英国","831":"根西","832":"泽西","833":"马恩岛","834":"坦桑尼亚","840":"美国","850":"美属维尔京群岛","854":"布基纳法索","858":"乌拉圭","860":"乌兹别克斯坦","862":"委内瑞拉","876":"瓦利斯和富图纳","882":"萨摩亚","887":"也门","894":"赞比亚","016":"美属萨摩亚","086":"英属印度洋领地","060":"百慕大","092":"英属维尔京群岛","090":"所罗门群岛","096":"文莱","076":"巴西","072":"博茨瓦纳","070":"波黑","068":"玻利维亚","064":"不丹","084":"伯利兹","056":"比利时","052":"巴巴多斯","050":"孟加拉国","048":"巴林","044":"巴哈马","031":"阿塞拜疆","040":"奥地利","036":"澳大利亚","051":"亚美尼亚","032":"阿根廷","028":"安提瓜和巴布达","024":"安哥拉","020":"安道尔","012":"阿尔及利亚","008":"阿尔巴尼亚","004":"阿富汗","010":"南极洲"};
+let D=null,GEO={},rep={},cur=null,W=0,H=0,proj=null,T=d3.zoomIdentity,P={},zoom=null,pick=null,picking=false,openIt=null,busy=null,opts=[],own={};
 const q=s=>document.querySelector(s),el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const ORDER=['world','london','scot','uk','kanto','japan','canada','jiang','china'];
-const MAXK={london:14,scot:14,kanto:14,canada:14,jiang:14};
+const MAXK={world:80,london:14,scot:14,kanto:14,canada:14,jiang:14};
 /* 跳到另一张图的入口 */
-const GO={world:[['不列颠',54.2,-2.5,'uk','castle'],['日本',36,138,'kanto','torii'],['加拿大',46.3,-73.5,'canada','fall'],['中国',37,106,'china','pagoda']],
+const GO={
   uk:[['伦敦',51.507,-.128,'london','clock'],['苏格兰高地',57.05,-4.9,'scot','castle']],japan:[['关东',35.75,139.2,'kanto','fujig']],china:[['江南',31,120.4,'jiang','pavilion']]};
 /* 地标小图：40×40，自己画的墨线图标 */
 const f='class="f"',G={
@@ -80,12 +81,12 @@ function photosOf(p){
   const a=(own[p.name]||[]).map((o,i)=>({src:o,th:o,own:i}));
   if(m.img)a.push({src:m.img,th:m.img,old:1});
   if(p.img)a.push({src:p.img,th:p.img});
-  return a.concat((p.ph||[]).filter(c=>!hide.has(c)).map(c=>({src:`atlas/${c}.webp`,th:`atlas/t/${c}.webp`,c})));
+  return a.concat((p.ph||[]).filter(c=>!hide.has(c)).map(c=>rep[c]?{src:rep[c],th:rep[c],c,rep:1}:{src:`atlas/${c}.webp`,th:`atlas/t/${c}.webp`,c}));
 }
 const noteOf=p=>{const m=mineOf(p);return m.note!=null?m.note:(p.note||'')};
 const inB=(b,p)=>!b||(p.lng>b[0]&&p.lng<b[2]&&p.lat>b[1]&&p.lat<b[3]);
 function itemsOf(k){
-  const b=D.sheets[k].b,a=D.places.filter(p=>k==='world'?false:p.s===k);
+  const b=D.sheets[k].b,a=D.places.filter(p=>k==='world'||p.s===k);
   const t=trips.filter(t=>t.lat!=null&&inB(b,t)).map(t=>({...t,g:'flag',mine:1,ph:[]}));
   const go=(GO[k]||[]).map(([name,lat,lng,to,g])=>({name,lat,lng,to,g,n:countIn(to)}));
   return a.concat(t,go);
@@ -98,45 +99,23 @@ const big=file=>new Promise(res=>{const u=URL.createObjectURL(file),im=new Image
 /* —— 画地形 —— */
 function geoPaths(k){
   const pathOf=(rs,close)=>{const p=new Path2D();for(const r of rs||[]){for(let i=0;i<r.length;i+=2){const c=proj([r[i],r[i+1]]);i?p.lineTo(c[0],c[1]):p.moveTo(c[0],c[1])}if(close)p.closePath()}return p};
-  if(k==='world'){const w=GEO.world,g=d3.geoPath(proj);P={land:new Path2D(g(w)),sphere:new Path2D(g({type:'Sphere'})),grat:new Path2D(g(d3.geoGraticule().step([30,30])())),deco:[]};return}
-  const g=GEO[k];P={land:pathOf(g.land,1),water:pathOf(g.water,1),riv:pathOf(g.riv,0),park:g.park?pathOf(g.park,1):null,road:g.road?pathOf(g.road,0):null,deco:g.deco.map(d=>[d[0],...proj([d[1],d[2]]),d[3],d[4]]).sort((a,b)=>a[2]-b[2])};
+  if(k==='world'){const g=d3.geoPath(proj),mk=l=>new Path2D(l.map(f=>g(f)).filter(Boolean).join(''));P={sphere:new Path2D(g({type:'Sphere'})),grat:new Path2D(g(d3.geoGraticule10())),land:mk(GEO.world.filter(f=>!SEEN.has(f.id))),seen:mk(GEO.world.filter(f=>SEEN.has(f.id)))};return}
+  const g=GEO[k];P={land:pathOf(g.land,1),seen:pathOf(g.seen,1),water:pathOf(g.water,1),riv:pathOf(g.riv,0),park:g.park?pathOf(g.park,1):null,road:g.road?pathOf(g.road,0):null};
 }
-function mountain(c,x,y,s,v){
-  const w=s*(v===1?.95:.8),h=s*(v===2?.95:1.15);c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x-w*.45,y-h*.45,x-w*.08,y-h);c.quadraticCurveTo(x+w*.25,y-h*.7,x+w*.4,y-h*.45);c.quadraticCurveTo(x+w*.6,y-h*.25,x+w,y);c.fill();c.stroke();
-  c.save();c.lineWidth*=.62;c.beginPath();c.moveTo(x-w*.08,y-h);c.quadraticCurveTo(x+w*.02,y-h*.6,x-w*.1,y-h*.35);c.quadraticCurveTo(x+w*.08,y-h*.2,x+w*.02,y-h*.05);
-  for(let i=0;i<5;i++){const t=i/5,a=x+w*(.1+t*.55),b=y-h*(.78-t*.62);c.moveTo(a,b);c.lineTo(a+w*.02+t*w*.12,b+h*(.3-.05*i))}c.stroke();c.restore()}
-function treeAt(c,x,y,s,v){c.beginPath();if(v===2){c.moveTo(x,y-s);c.lineTo(x-s*.32,y-s*.18);c.lineTo(x+s*.32,y-s*.18);c.closePath()}else c.ellipse(x,y-s*.58,s*.34,s*.4,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(x,y-s*.2);c.lineTo(x,y+s*.05);c.moveTo(x+s*.12,y-s*.7);c.lineTo(x+s*.2,y-s*.4);c.moveTo(x+s*.02,y-s*.62);c.lineTo(x+s*.1,y-s*.32);c.stroke()}
-function houseAt(c,x,y,s,v){const w=s*.42,h=s*.4;c.beginPath();c.rect(x-w,y-h,w*2,h);c.fill();c.stroke();c.beginPath();c.moveTo(x-w*1.15,y-h);c.lineTo(x-(v?w*.5:0),y-h*1.9);if(v)c.lineTo(x+w*.6,y-h*1.9);c.lineTo(x+w*1.15,y-h);c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.fillRect(x-w*.55,y-h*.65,w*.3,h*.35);c.fillRect(x+w*.2,y-h*.65,w*.3,h*.35);c.fillStyle=PAPER}
 function terrain(){
   const cv=q('#aCv'),dpr=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   cv.style.transform='';const c=cv.getContext('2d'),k=T.k,base=x=>x.setTransform(dpr*k,0,0,dpr*k,dpr*T.x,dpr*T.y),scr=x=>x.setTransform(dpr,0,0,dpr,0,0);
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);cv._t=T;
-  const S=D.sheets[cur],lw=n=>n/k;
-  /* 海：岸边一圈圈水纹 */
-  scr(c);c.fillStyle='rgba(122,104,72,.17)';c.fillRect(0,0,W,H);
-  const o=terrain.o||(terrain.o=document.createElement('canvas'));o.width=cv.width;o.height=cv.height;const w=o.getContext('2d');w.lineJoin='round';base(w);
-  if(cur!=='london'){const n=cur==='world'?3:5;for(let i=n;i>0;i--){const r=i*i*.9+i*4.2;w.globalCompositeOperation='source-over';w.strokeStyle=`rgba(75,49,32,${.62-.09*i})`;w.lineWidth=lw(2*r);w.stroke(P.land);w.globalCompositeOperation='destination-out';w.strokeStyle='#000';w.lineWidth=lw(2*r-1.5);w.stroke(P.land)}}
-  w.globalCompositeOperation='destination-out';w.fillStyle='#000';w.fill(P.land,cur==='world'?'nonzero':'evenodd');scr(c);c.drawImage(o,0,0,W,H);
-  base(c);if(P.grat){c.strokeStyle='rgba(75,49,32,.16)';c.lineWidth=lw(.7);c.stroke(P.grat)}
-  c.fillStyle='rgba(251,240,212,.78)';c.fill(P.land,'evenodd');
-  c.save();c.clip(P.land,'evenodd');c.lineJoin='round';
-  if(cur!=='london')for(const [a,b] of[[30,.05],[17,.07],[8,.1]]){c.strokeStyle=`rgba(150,96,44,${b})`;c.lineWidth=lw(a);c.stroke(P.land)}
-  if(P.park){c.fillStyle='rgba(126,132,72,.26)';c.fill(P.park);c.strokeStyle='rgba(75,49,32,.45)';c.lineWidth=lw(.8);c.setLineDash([lw(3),lw(2.5)]);c.stroke(P.park);c.setLineDash([])}
-  if(P.road){const z=Math.sqrt(k);c.strokeStyle='rgba(75,49,32,.5)';c.lineWidth=lw(4.6*z);c.stroke(P.road);c.strokeStyle='#efdfb8';c.lineWidth=lw(3*z);c.stroke(P.road)}
-  if(P.riv){c.strokeStyle='rgba(75,49,32,.55)';c.lineWidth=lw(cur==='london'?1.6:.9);c.stroke(P.riv)}
-  if(P.water){c.fillStyle='#d3bf94';c.fill(P.water);c.save();c.clip(P.water);for(const [a,b] of[[13,.32],[7,.4]]){c.strokeStyle=`rgba(75,49,32,${b})`;c.lineWidth=lw(a);c.stroke(P.water);c.strokeStyle='#d3bf94';c.lineWidth=lw(a-1.4);c.stroke(P.water)}c.restore();c.strokeStyle=INK;c.lineWidth=lw(1.1);c.stroke(P.water)}
-  c.restore();
-  if(cur!=='london'){c.strokeStyle=INK;c.lineWidth=lw(1.35);c.lineJoin='round';c.stroke(P.land)}
-  /* 山、树、房子 */
-  scr(c);const near=opts.map(p=>T.apply(p.xy)),sc=Math.pow(k,.42)*(W<600?.68:1);c.strokeStyle='rgba(75,49,32,.86)';c.fillStyle=PAPER;c.lineJoin='round';
-  for(const d of P.deco){const [x,y]=T.apply([d[1],d[2]]);if(x<-30||y<-30||x>W+30||y>H+40)continue;const s=(d[0]==='m'?15:d[0]==='t'?11:9)*d[3]*sc;if(near.some(n=>Math.abs(n[0]-x)<30+s*.4&&y-n[1]<s+16&&y-n[1]>-34))continue;c.lineWidth=d[0]==='m'?1.15:.85;(d[0]==='m'?mountain:d[0]==='t'?treeAt:houseAt)(c,x,y,s,d[4])}
-  /* 足迹 */
-  if(cur==='scot'){const ps=D.places.filter(p=>p.route).map(p=>T.apply(proj([p.lng,p.lat])));c.fillStyle='rgba(120,48,34,.85)';let acc=0,side=1;for(let i=0;i<ps.length-1;i++){const [a,b]=[ps[i],ps[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1)continue;const an=Math.atan2(b[1]-a[1],b[0]-a[0]),bend=Math.min(26,L*.13)*(i%2?1:-1);for(let t=11-acc;t<L;t+=11){const u=t/L,bb=Math.sin(u*Math.PI)*bend;side=-side;const x=a[0]+(b[0]-a[0])*u-Math.sin(an)*(bb+side*2.6),y=a[1]+(b[1]-a[1])*u+Math.cos(an)*(bb+side*2.6),r=an+Math.cos(u*Math.PI)*bend*Math.PI/L;c.save();c.translate(x,y);c.rotate(r);c.beginPath();c.ellipse(1.2,0,2.5,1.35,0,0,7);c.fill();c.beginPath();c.ellipse(-2.7,0,1.1,1,0,0,7);c.fill();c.restore();acc=L-t}}}
-  /* 字 */
-  const F='"IM Fell English","Palatino Linotype",Georgia,serif',fs=W<600?.72:1;c.textAlign='center';c.textBaseline='middle';
-  const word=(t,lng,lat,rot,px,sp,col)=>{const [x,y]=T.apply(proj([lng,lat]));c.save();c.translate(x,y);c.rotate((rot||0)*Math.PI/180);c.font=`italic ${px*fs}px ${F}`;if('letterSpacing'in c)c.letterSpacing=sp*fs+'px';c.fillStyle=col;c.lineWidth=3;c.strokeStyle='rgba(243,229,196,.55)';c.strokeText(t,0,0);c.fillText(t,0,0);c.restore()};
-  for(const l of S.lab)if(!near.some(n=>{const q=T.apply(proj([l[1],l[2]]));return Math.abs(n[0]-q[0])<66&&q[1]-n[1]<34&&q[1]-n[1]>-40}))word(l[0],l[1],l[2],0,15*Math.min(1.5,Math.sqrt(k)),4,'rgba(110,62,34,.72)');
-  for(const l of S.sea)word(l[0],l[1],l[2],l[3],(/[a-z]/.test(l[0])?16:20)*Math.min(1.5,Math.sqrt(k)),/[a-z]/.test(l[0])?1.5:6,'rgba(75,49,32,.62)');
+  const S=D.sheets[cur],lw=n=>n/k,wd=cur==='world',ld=cur==='london';
+  base(c);c.lineJoin='round';if(P.grat){c.strokeStyle='#c3d6ec';c.lineWidth=lw(.6);c.setLineDash([lw(2),lw(3)]);c.stroke(P.grat);c.setLineDash([])}
+  c.fillStyle=ld?'#fbe3e6':'#fff6ea';c.fill(P.land,wd?'nonzero':'evenodd');c.fillStyle='#f8d3dc';c.fill(P.seen,'evenodd');
+  if(P.park){c.fillStyle='#dcebd0';c.fill(P.park)}
+  if(P.road){c.strokeStyle='#fff';c.lineWidth=lw(3.4*Math.sqrt(k));c.stroke(P.road)}
+  if(P.riv){c.strokeStyle='#c3d6ec';c.lineWidth=lw(ld?2.4:1);c.stroke(P.riv)}
+  if(P.water){c.fillStyle=SEA;c.fill(P.water);c.strokeStyle='#bcd3ee';c.lineWidth=lw(.8);c.stroke(P.water)}
+  if(!ld){c.strokeStyle='#d9c6b3';c.lineWidth=lw(.8);c.stroke(P.land);if(wd)c.stroke(P.seen)}
+  scr(c);if(cur==='scot'||wd){const ps=D.places.filter(p=>p.route).map(p=>T.apply(proj([p.lng,p.lat])));c.strokeStyle='rgba(229,143,166,.85)';c.lineWidth=1.8;c.setLineDash([5,4]);c.beginPath();ps.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.setLineDash([])}
+  if(ld){const near=opts.map(p=>T.apply(p.xy)),ZL={HAMPSTEAD:'汉普斯特德',KENSINGTON:'肯辛顿',SOUTHWARK:'南华克',GREENWICH:'格林威治',RICHMOND:'里士满',ISLINGTON:'伊斯灵顿',HACKNEY:'哈克尼',BATTERSEA:'巴特西'};c.font=`${W<600?11:14}px "LXGW WenKai Screen","PingFang SC",sans-serif`;c.textAlign='center';c.fillStyle='#b58f8a';for(const l of S.lab){const [x,y]=T.apply(proj([l[1],l[2]]));if(!near.some(n=>Math.abs(n[0]-x)<60&&y-n[1]<34&&y-n[1]>-40))c.fillText(ZL[l[0]]||'',x,y)}}
 }
 /* —— 图钉 —— */
 function groups(){
@@ -144,7 +123,8 @@ function groups(){
   while(left.length){const a=left.shift(),g=[a];for(let i=0;i<left.length;){if(!a.p.to&&!left[i].p.to&&Math.hypot(left[i].s[0]-a.s[0],left[i].s[1]-a.s[1])<R)g.push(left.splice(i,1)[0]);else i++}
     const x=d3.mean(g,d=>d.s[0]),y=d3.mean(g,d=>d.s[1]);out.push({x,y,ps:g.map(d=>d.p)})}
   return out}
-function gname(ps){const c=ps[0].city;if(c&&ps.every(p=>p.city===c)&&opts.filter(p=>p.city===c).length*.55<=ps.length)return c;return ps[0].name.split(' · ')[0]+` 等 ${ps.length} 处`}
+const LAND={uk:'英国',london:'英国',scot:'英国',kanto:'日本',japan:'日本',canada:'加拿大',jiang:'中国',china:'中国'};
+function gname(ps){if(cur==='world'&&ps.length>1){const k=ps[0].s,all=f=>opts.filter(f).length*.55<=ps.length;const l=LAND[k];if(l&&ps.every(p=>LAND[p.s]===l)&&all(p=>LAND[p.s]===l))return l;if(k&&ps.every(p=>p.s===k)&&all(p=>p.s===k))return D.sheets[k].t}const c=ps[0].city;if(c&&ps.every(p=>p.city===c)&&opts.filter(p=>p.city===c).length*.55<=ps.length)return c;return ps[0].name.split(' · ')[0]+` 等 ${ps.length} 处`}
 function pins(){
   if(!cur||!proj)return stat();
   opts=itemsOf(cur).map(p=>({...p,xy:proj([p.lng,p.lat])})).filter(p=>p.xy);
@@ -161,17 +141,18 @@ function place(){
     let pos=null;for(const [x,y] of cand){const r=[x,y,x+lw,y+lh];if(x<14||x+lw>W-14||y<14||y+lh>H-14)continue;if(used.some(u=>r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1]))continue;pos=[x,y];used.push(r);break}
     if(g.x<-20||g.x>W+20||g.y<-10||g.y>H+30)continue;
     const b=el(`<button class="apin${g.many?' many':''}${g.ps[0].to?' go':''}${g.ps[0].mine?' mine':''}" style="left:${g.x}px;top:${g.y}px" aria-label="${esc(g.name)}${g.n?`，${g.n} 张照片`:''}">${svg(g.best.g,size)}<i></i>${g.many?`<em>${g.ps.length}</em>`:''}</button>`);
-    b.onclick=ev=>{ev.stopPropagation();if(picking)return choose(ev);g.ps[0].to?go(g.ps[0].to):open(g.many?{list:g.ps,name:g.name,at:proj.invert(T.invert([g.x,g.y]))}:g.ps[0])};
+    b.onclick=ev=>{ev.stopPropagation();if(picking)return choose(ev);if(g.ps[0].to)return go(g.ps[0].to);if(g.many&&g.ps.length>9){const area=k=>{const b=D.sheets[k].b;return(b[2]-b[0])*(b[3]-b[1])},k=ORDER.filter(k=>k!=='world'&&k!==cur&&g.ps.every(p=>inB(D.sheets[k].b,p))).sort((a,b)=>area(a)-area(b))[0];return k?go(k):d3.select(q('#aWrap')).transition().duration(500).call(zoom.scaleBy,3,[g.x,g.y])}open(g.many?{list:g.ps,name:g.name,at:proj.invert(T.invert([g.x,g.y]))}:g.ps[0])};
     b.onmouseenter=()=>{if(!pos){tip.textContent=g.name;tip.style.cssText=`display:block;left:${g.x}px;top:${g.y+8}px`}};b.onmouseleave=()=>tip.style.display='none';
     const tip=q('#aTip');box.append(b);
     if(pos)box.append(el(`<span class="albl${g.ps[0].to?' go':''}" style="left:${pos[0]}px;top:${pos[1]}px;width:${lw}px;font-size:${fw}px;line-height:${lh}px">${esc(short)}</span>`));
   }
-  for(const [gl,lng,lat,s] of D.sheets[cur].gl){const [x,y]=T.apply(proj([lng,lat])),z=32*s*Math.pow(T.k,.35)*(W<600?.62:1);box.prepend(el(`<span class="adeco" style="left:${x}px;top:${y}px">${svg(gl,z)}</span>`))}
   if(pick){const [x,y]=T.apply(proj([pick.lng,pick.lat]));box.append(el(`<span class="apin temp" style="left:${x}px;top:${y}px">${svg('flag',36)}<i></i></span>`))}
   string();
 }
-function stat(){if(!D)return;const n=D.places.length+trips.filter(t=>t.lat!=null).length,ph=d3.sum(D.places,p=>photosOf(p).length);$('tStat').textContent=`${n} 个地标 · ${ph} 张照片 · 点地标看照片`}
+function stat(){if(!D)return;const n=D.places.length+trips.filter(t=>t.lat!=null).length,ph=d3.sum(D.places,p=>photosOf(p).length);$('tStat').textContent=`去过 ${SEEN.size?new Set([...SEEN].map(i=>({'344':'156','446':'156'})[i]||i)).size:4} 个国家 · ${n} 个地标 · ${ph} 张照片`;roster()}
 
+/* 所有地标的清单 */
+function roster(){const b=q('#aAll');if(!b)return;b.replaceChildren(...ORDER.filter(k=>k!=='world').map(k=>{const l=D.places.filter(p=>p.s===k);if(!l.length)return'';const r=el(`<div class="arow"><b>${esc(D.sheets[k].t)} <i>${l.length}</i></b><p></p></div>`);l.forEach(p=>{const n=photosOf(p).length,x=el(`<button>${esc(p.name)}${n?`<i>${n}</i>`:''}</button>`);x.onclick=async()=>{if(cur!==k)await go(k);open(p);q('#aTabs').scrollIntoView({block:'start',behavior:'smooth'})};r.lastChild.append(x)});return r}))}
 /* —— 照片框 —— */
 function string(){
   const s=q('#aStr'),card=q('#aCard');if(!openIt||card.hidden||W<700){s.innerHTML='';return}
@@ -191,7 +172,7 @@ async function open(p,keep){
   }else{
     if(!(p.name in own)){own[p.name]=await kvGet('atlas:'+p.name)||[];if(my!==tok)return}
     const a=photosOf(p),n=noteOf(p),m=mineOf(p);
-    c.innerHTML=`<button class="acx" aria-label="关闭">✕</button>${p.from?`<button class="abk">‹ ${esc(p.from.name)}</button>`:''}<h3>${esc(p.name)}</h3><p class="ad">${esc([p.en,p.date].filter(Boolean).join('  ·  '))}</p>${n?`<p class="an">${esc(n)}</p>`:''}<div class="agrid n${Math.min(a.length,3)}">${a.map((x,i)=>`<button data-i="${i}" style="--r:${((i*37)%7-3)*.45}deg" aria-label="看第 ${i+1} 张大图"><img src="${x.th}" alt="${esc(p.name)}" loading="lazy"></button>`).join('')}</div><div class="aw"></div><div class="aact">${p.mine?'':`<label>＋ 加照片<input type="file" accept="image/*" multiple hidden></label>`}<button class="aed">✎ 写一句</button>${m.hide&&m.hide.length?'<button class="ars">找回收起的照片</button>':''}</div><div class="aen" hidden><textarea placeholder="和谁去的、吃了什么、最难忘的是什么">${esc(n)}</textarea><button class="b g">保存</button></div>`;
+    c.innerHTML=`<button class="acx" aria-label="关闭">✕</button>${p.from?`<button class="abk">‹ ${esc(p.from.name)}</button>`:''}<h3>${esc(p.name)}</h3><p class="ad">${esc([p.en,p.date].filter(Boolean).join('  ·  '))}</p>${n?`<p class="an">${esc(n)}</p>`:''}<div class="agrid n${Math.min(a.length,3)}">${a.map((x,i)=>`<button data-i="${i}" style="--r:${((i*37)%7-3)*.45}deg" aria-label="看第 ${i+1} 张大图"><img src="${x.th}" alt="${esc(p.name)}" loading="lazy"></button>`).join('')}</div><div class="aw"></div>${a.length&&!p.mine?'<p class="ah">点开一张大图，就能换掉或收起它</p>':''}<div class="aact">${p.mine?'':`<label>＋ 加照片<input type="file" accept="image/*" multiple hidden></label>`}<button class="aed">✎ 写一句</button>${m.hide&&m.hide.length?'<button class="ars">找回收起的照片</button>':''}</div><div class="aen" hidden><textarea placeholder="和谁去的、吃了什么、最难忘的是什么">${esc(n)}</textarea><button class="b g">保存</button></div>`;
     const save=o=>{const key=PM[p.name]||!p.al||!PM[p.al]?p.name:p.al;PM[key]={...(PM[key]||{}),...o};S.set('placeMine',PM);open(p,1);stat()};
     c.querySelectorAll('.agrid button').forEach(b=>b.onclick=()=>light(p,+b.dataset.i,save));
     if(p.from)c.querySelector('.abk').onclick=()=>open(p.from,1);
@@ -204,11 +185,11 @@ async function open(p,keep){
   c.querySelector('.acx').onclick=close;c.hidden=false;if(!keep||W<700)c.scrollTop=0;dock();string();
 }
 function light(p,i,save){
-  const a=photosOf(p);let box=q('#aLight');if(box)box.remove();
+  let a=photosOf(p);let box=q('#aLight');if(box)box.remove();
   box=el(`<div id="aLight" role="dialog" aria-label="大图"><button class="lx" aria-label="关闭">✕</button><button class="lp" aria-label="上一张">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="ln" aria-label="下一张">›</button></div>`);document.body.append(box);
   const im=box.querySelector('img'),cap=box.querySelector('figcaption'),
-  show=n=>{i=(n+a.length)%a.length;im.src=a[i].src;im.alt=p.name;cap.innerHTML=`<span>${esc(p.name)} · ${i+1}/${a.length}</span>${a[i].c||a[i].own!=null||a[i].old?`<button>${a[i].c?'收起这张':'删掉这张'}</button>`:''}`;
-    const b=cap.querySelector('button');if(b)b.onclick=async()=>{const x=a[i];if(x.c)save({hide:[...(mineOf(p).hide||[]),x.c]});else if(x.own!=null){own[p.name].splice(x.own,1);await kvSet('atlas:'+p.name,own[p.name]);open(p,1)}else save({img:undefined});end()}},
+  show=n=>{i=(n+a.length)%a.length;im.src=a[i].src;im.alt=p.name;cap.innerHTML=`<span>${esc(p.name)} · ${i+1}/${a.length}</span><span class="lb"><label>换成别的照片<input type="file" accept="image/*" hidden></label>${a[i].rep?'<button class="lr">用回原来的</button>':''}${a[i].c||a[i].own!=null||a[i].old?`<button class="lh">${a[i].c?'收起这张':'删掉这张'}</button>`:''}</span>`;const x0=a[i],again=()=>{a=photosOf(p);show(i);open(p,1);place()};cap.querySelector('input').onchange=async e=>{const s=await big(e.target.files[0]);if(!s)return alert('这张打不开（iPhone 的 HEIC 格式要先转成 jpg）');try{if(x0.c){rep[x0.c]=s;await kvSet('atlasRep',rep)}else if(x0.own!=null){own[p.name][x0.own]=s;await kvSet('atlas:'+p.name,own[p.name])}else{own[p.name]=[s,...(own[p.name]||[])];await kvSet('atlas:'+p.name,own[p.name]);if(x0.old)save({img:undefined})}}catch(e){return alert('没存下来，可能是浏览器空间满了')}again()};const rr=cap.querySelector('.lr');if(rr)rr.onclick=async()=>{delete rep[x0.c];await kvSet('atlasRep',rep);again()};
+    const b=cap.querySelector('.lh');if(b)b.onclick=async()=>{const x=a[i];if(x.c)save({hide:[...(mineOf(p).hide||[]),x.c]});else if(x.own!=null){own[p.name].splice(x.own,1);await kvSet('atlas:'+p.name,own[p.name]);open(p,1)}else save({img:undefined});end()}},
   key=e=>{if(e.key==='Escape')end();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)},end=()=>{box.remove();document.removeEventListener('keydown',key)};
   document.addEventListener('keydown',key);box.onclick=e=>{if(e.target===box||e.target.className==='lx')end()};box.querySelector('.lp').onclick=()=>show(i-1);box.querySelector('.ln').onclick=()=>show(i+1);show(i);box.querySelector('.lx').focus()}
 
@@ -218,35 +199,35 @@ function choose(ev){const r=q('#aWrap').getBoundingClientRect(),ll=proj.invert(T
 /* —— 换图 —— */
 async function go(k){
   close();const my=go.t=(go.t||0)+1;q('#aLoad').hidden=false;
-  try{if(!GEO[k]){const j=await (await fetch(k==='world'?'lib/world-50m.json':`atlas/geo-${k}.json?v=1`)).json();GEO[k]=k==='world'?topojson.feature(j,j.objects.countries||j.objects.land):j;if(k==='world'){GEO.world=topojson.merge(j,j.objects.countries.geometries)}}}
+  try{if(!GEO[k]){const j=await (await fetch(k==='world'?'lib/world-50m.json':`atlas/geo-${k}.json?v=2`)).json();if(k==='world'){GEO.world=topojson.feature(j,j.objects.countries).features;for(const f of GEO.world){const b=d3.geoBounds(f);if(D.places.some(p=>p.lat>=b[0][1]&&p.lat<=b[1][1]&&d3.geoContains(f,[p.lng,p.lat])))SEEN.add(f.id)}}else GEO[k]=j}}
   catch(e){q('#aLoad').textContent='这张图没加载出来，刷新一下试试';return}
-  if(my!==go.t)return;q('#aLoad').hidden=true;cur=k;S.set('atlas',k);
+  if(my!==go.t)return;q('#aLoad').hidden=true;cur=k;S.set('atlas2',k);
   document.querySelectorAll('#aTabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));layout()}
 function layout(){
-  const wr=q('#aWrap');W=wr.clientWidth;if(!W||!cur)return;H=W<700?Math.round(W*1.18):Math.min(780,Math.round(W*.68));wr.style.height=H+'px';
-  const s=D.sheets[cur],b=s.b,pad=W<700?20:44;
-  if(cur==='world')proj=d3.geoNaturalEarth1().rotate([-11,0]).fitExtent([[W<700?-W*.45:26,W<700?60:70],[W<700?W*1.45:W-26,H-(W<700?50:24)]],{type:'Sphere'});
-  else{proj=d3.geoMercator().fitExtent([[pad,pad+(W<700?34:26)],[W-pad,H-pad]],{type:'MultiPoint',coordinates:[[b[0],b[1]],[b[2],b[3]],[b[0],b[3]],[b[2],b[1]]]})}
-  geoPaths(cur);T=d3.zoomIdentity;
-  q('#aCar').innerHTML=`<b>${esc(s.t)}</b><i>${esc(s.en)}</i>`;
+  const wr=q('#aWrap');W=wr.clientWidth;if(!W||!cur)return;H=W<700?Math.round(W*(cur==='world'?.8:1.18)):cur==='world'?Math.round(W*.56):Math.min(740,Math.round(W*.66));wr.style.height=H+'px';
+  const s=D.sheets[cur],b=s.b,pad=W<700?16:30;
+  if(cur==='world')proj=d3.geoNaturalEarth1().fitExtent(W<700?[[-W*.04,44],[W*1.04,H-10]]:[[12,12],[W-12,H-12]],{type:'Sphere'});
+  else{proj=d3.geoMercator().fitExtent([[pad,pad+18],[W-pad,H-pad]],{type:'MultiPoint',coordinates:[[b[0],b[1]],[b[2],b[3]],[b[0],b[3]],[b[2],b[1]]]})}
+  geoPaths(cur);T=d3.zoomIdentity;q('#aTip').style.display='none';
   const m=W*.35,mh=H*.35;zoom=d3.zoom().scaleExtent([1,MAXK[cur]||10]).translateExtent([[-m*(cur==='world'?W<700?1.4:.1:1),-mh*(cur==='world'?.1:1)],[W+m*(cur==='world'?W<700?1.4:.1:1),H+mh*(cur==='world'?.1:1)]]).clickDistance(5)
     .filter(e=>!e.target.closest('#aCard,.actl')&&(e.type!=='wheel'||e.ctrlKey||wheelOn)&&!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&T.k===1))
     .on('zoom',e=>{T=e.transform;const cv=q('#aCv'),t=cv._t||T,r=T.k/t.k;cv.style.transform=`translate(${T.x-t.x*r}px,${T.y-t.y*r}px) scale(${r})`;place();if(openIt&&!openIt.moved){dock();string()}clearTimeout(busy);busy=setTimeout(()=>{busy=null;terrain()},90)});
   const w=d3.select(wr);w.on('.zoom',null);w.node().__zoom=T;w.call(zoom).on('dblclick.zoom',null);
-  w.on('click.pick',e=>{if(picking)choose(e);else if(!e.target.closest('#aCard,.apin,.actl')&&openIt)close()});
+  w.on('click.pick',e=>{if(picking)choose(e);else if(openIt&&!e.composedPath().some(n=>n.id==='aCard'||n.classList&&(n.classList.contains('apin')||n.classList.contains('actl'))))close()});
   pins()}
-let wheelOn=false,started=false;
+let wheelOn=false,started=false;const SEEN=new Set();
 async function init(){
   if(started)return;started=true;const wr=q('#aWrap');
-  try{D=await (await fetch('atlas/data.json?v=1')).json()}catch(e){started=false;q('#aLoad').textContent='地图没加载出来，刷新一下试试';return}
+  try{D=await (await fetch('atlas/data.json?v=2')).json()}catch(e){started=false;q('#aLoad').textContent='地图没加载出来，刷新一下试试';return}
   q('#aTabs').innerHTML=ORDER.map(k=>`<button data-k="${k}">${esc(D.sheets[k].t)}</button>`).join('');q('#aTabs').onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
   wr.addEventListener('pointerdown',()=>wheelOn=true);wr.addEventListener('pointerleave',()=>wheelOn=false);
   const by=f=>d3.select(wr).transition().duration(280).call(zoom.scaleBy,f);q('#aIn').onclick=()=>by(1.8);q('#aOut').onclick=()=>by(1/1.8);q('#aFit').onclick=()=>d3.select(wr).transition().duration(400).call(zoom.transform,d3.zoomIdentity);
   let lw=0;new ResizeObserver(()=>{if(wr.clientWidth&&wr.clientWidth!==lw){lw=wr.clientWidth;const o=openIt;layout();if(o)open(o,1)}}).observe(wr);
   const qp=new URLSearchParams(location.search).get('place');let p=qp&&D.places.find(p=>p.name===qp||p.al===qp)||qp&&D.places.find(p=>p.name.includes(qp));
   const sh={'伦敦':'london','东京':'kanto','上海':'jiang'}[qp];
-  if(document.fonts&&document.fonts.load)document.fonts.load('italic 20px "IM Fell English"').then(()=>cur&&terrain()).catch(()=>{});
-  await go(sh||p&&p.s||(ORDER.includes(S.get('atlas',''))?S.get('atlas',''):'scot'));lw=wr.clientWidth;
+  rep=await kvGet('atlasRep')||{};
+  wr.addEventListener('mousemove',e=>{if(cur!=='world'||e.target.id!=='aCv'&&e.target.id!=='aPins'){return}const t=q('#aTip'),r=wr.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;clearTimeout(wr._h);t.style.display='none';wr._h=setTimeout(()=>{const ll=proj.invert(T.invert([x,y]));if(!ll||!GEO.world)return;const f=GEO.world.find(f=>{const b=f._b||(f._b=d3.geoBounds(f));return ll[1]>=b[0][1]&&ll[1]<=b[1][1]&&d3.geoContains(f,ll)});if(f&&ZH[f.id]){t.textContent=ZH[f.id];t.style.cssText=`display:block;left:${x}px;top:${y+16}px`}},70)});wr.addEventListener('mouseleave',()=>{clearTimeout(wr._h);q('#aTip').style.display='none'});
+  await go(sh||p&&p.s||(ORDER.includes(S.get('atlas2',''))?S.get('atlas2',''):'world'));lw=wr.clientWidth;
   if(p&&!sh)open(p)}
 return{init,pins(){if(!D)return;const m=M.pick;pick=m;pins()},place(){D&&place()},pick(){init();picking=true;q('#aWrap').classList.add('picking')},
   async fly(t){await init();const w=ORDER.filter(k=>k!=='world').filter(k=>inB(D.sheets[k].b,t)).sort((a,b)=>{const s=k=>{const b=D.sheets[k].b;return(b[2]-b[0])*(b[3]-b[1])};return s(a)-s(b)})[0]||'world';await go(w);open({...t,g:'flag',mine:1,ph:[]});q('#aWrap').scrollIntoView({block:'center',behavior:'smooth'})}}
