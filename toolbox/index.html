@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fffdf9;--card:#fffaf4;--ink:#6b5548;--soft:#a8938a;--line:#e8dccd;--pink:#f3c3cf;--pink-d:#e58fa6;--blue:#bcd3ee;--blue-d:#7f9fc8;--latte:#c7a990;--cream:#fff6ea}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -113,7 +113,8 @@ footer{text-align:center;color:var(--soft);font-family:"Fredoka",sans-serif;font
 .today small a{color:var(--soft)}
 @media (max-width:600px){.today{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="studio.css?v=5">
+<link rel="stylesheet" href="studio.css?v=6">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="atlas.css?v=1">
 </head>
 <body>
@@ -372,6 +373,7 @@ $('kSave').onclick=()=>{klog.unshift({t:kCur,d:today(),c:$('kC').value,f:$('kF')
 kRender();
 </script>
 <script src="games.js?v=1"></script>
-<script src="studio.js?v=5"></script>
+<script src="dossier.js?v=1"></script>
+<script src="studio.js?v=6"></script>
 </body>
 </html>

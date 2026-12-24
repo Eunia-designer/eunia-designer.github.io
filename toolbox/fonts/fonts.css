@@ -1,0 +1,7 @@
+/* Anton, Caveat, IM Fell English, Special Elite：来自 Google Fonts 的开源字体 */
+@font-face{font-family:"Anton";src:url(anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat";font-weight:400;src:url(caveat-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat";font-weight:700;src:url(caveat-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English";src:url(im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English";font-style:italic;src:url(im-fell-english-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Special Elite";src:url(special-elite-latin-400-normal.woff2) format("woff2");font-display:swap}
