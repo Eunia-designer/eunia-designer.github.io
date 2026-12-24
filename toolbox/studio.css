@@ -80,3 +80,4 @@ nav.grp>div{justify-content:center}nav.grp small{width:auto;margin-right:6px}
 a.k-c{text-decoration:none;color:inherit;display:inline-block}a.b{display:inline-block;text-decoration:none;font:inherit;background:var(--pink-d);color:#fff;border-radius:999px;padding:8px 18px;box-shadow:0 3px 0 #d97c95}
 .wd-d{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}.wd-p{display:grid;grid-template-columns:1fr auto;gap:6px 8px;margin-bottom:14px}.wd-p textarea{grid-column:1/-1;margin:0}
 @media (max-width:760px){.wd-r{columns:1}.wd-d{grid-template-columns:1fr;gap:6px}.wd-g b{width:100%}}
+#ocAcc label{white-space:nowrap}#ocAcc input{width:52px;min-width:52px;height:34px;padding:4px;flex:none}
