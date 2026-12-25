@@ -81,3 +81,11 @@ a.k-c{text-decoration:none;color:inherit;display:inline-block}a.b{display:inline
 .wd-d{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}.wd-p{display:grid;grid-template-columns:1fr auto;gap:6px 8px;margin-bottom:14px}.wd-p textarea{grid-column:1/-1;margin:0}
 @media (max-width:760px){.wd-r{columns:1}.wd-d{grid-template-columns:1fr;gap:6px}.wd-g b{width:100%}}
 #ocAcc label{white-space:nowrap}#ocAcc input{width:52px;min-width:52px;height:34px;padding:4px;flex:none}
+/* 灵感：看物成画、小说设定 */
+.sd-c{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px 28px 20px;text-align:center;max-width:680px;margin:0 auto}
+.sd-c .tag{background:#5f82ad}.sd-c h3{margin:6px 0 2px;font-size:34px;line-height:1.35;letter-spacing:2px}
+.sd-to{margin:0 auto 16px;font-size:19px;line-height:1.7;color:#b04a65;text-wrap:balance}
+.sd-l{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;text-align:left;margin:0;padding:10px 0;border-top:2px dotted var(--line);font-size:17px}.sd-l b{color:#8b756b;font-weight:500}
+.sd-b{justify-content:center;margin-top:14px}
+.sd-me{display:grid;grid-template-columns:1fr 1.4fr 1.6fr auto;gap:8px}.sd-me input{min-width:0;width:100%}
+@media(max-width:760px){.sd-c{padding:18px 16px 12px}.sd-c h3{font-size:28px}.sd-me{grid-template-columns:1fr}.sd-l{grid-template-columns:54px minmax(0,1fr)}}
